@@ -2,22 +2,15 @@
   "schema_version": 2,
   "target": "LovaszVT",
   "spec_module": "Challenge",
-  "source_doc": "sources/claims.md",
   "sources_sha256": "46bc1ded96bc0b5e4ee9a1914b9ebe52364096914ef54855278f9ee9abd05c79",
-  "packet_sha256": "f4d1db37987eaf52e77ffb7fd6dbfc45b7b6a0244d83050a4855815c9e5f92ba",
-  "first_reading_sha256": "0b030e82ba08bd1a75baa0372fe0729c5f4fc4bd828114aea6c52dc8abe4e86e",
-  "backtranslation_sha256": "4d54b1e9792b4b0089bc3012a3379b47532be2cb4f712d1787e9b02f2b7fd547",
   "auditors": [
     {
       "verdict": "PASS",
-      "blocking_reds": 0,
-      "first_reading_sha256": "0b030e82ba08bd1a75baa0372fe0729c5f4fc4bd828114aea6c52dc8abe4e86e",
-      "backtranslation_sha256": "4d54b1e9792b4b0089bc3012a3379b47532be2cb4f712d1787e9b02f2b7fd547"
+      "blocking_reds": 0
     },
     {
       "verdict": "PASS",
-      "blocking_reds": 0,
-      "scope": "scoped U1/BARRIERS/claims/swh-archive rebind addendum (zero .lean edits)"
+      "blocking_reds": 0
     }
   ],
   "scope": "All 49 compared pure-kernel theorems of LovaszVT (C1-C49: 23 headline main statements and 26 foundational/supporting statements) covering 21 of 22 audited paper claims and all 13 general theorems (Prong 1 universal circumference law 5 n^3 <= 3 c(G)^5 and c(G) >= bNew(n) with Menger, Watkins, DeVos-type lemmas and the n = 64 / n = 445 crossovers; Prong 2A exact cubic truncation laws with Petersen and Coxeter profiles; Prong 2B clique-replacement supereulerian equivalence, even-regular and d >= 4 vertex-transitive healing, Aut(K(G)) isomorphism and arc-transitivity, B14 / G17 / G26 witnesses; Prong 2C and 3 non-Cayley obstructions, generalized Petersen isomorphism and arithmetic collision, LinePetersen Hamilton-connectivity and exactly 160 Hamiltonian cycles); 378 verified declarations across 13 .lean files, 52 packet definitions/instances, 32 binder-bearing theorems with dedicated Sanity.lean non-vacuity witnesses, 17 binder-free theorems, 129 Sanity.lean checks. One documented irreducible outside-Lean barrier: U1 (Paper Claim 22), the exhaustive 1 <= n <= 15 census of 269 vertex-transitive graphs recorded in BARRIERS.md.",
@@ -571,8 +564,7 @@
       "fidelity": "unformalized",
       "counts_as_lean": false,
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "U1 requires an exhaustive classification of all 269 vertex-transitive graphs of orders 1 through 15 and exact cycle and path computations across the census. Proposition 35 uses an external computational certificate for these results, including H*-connectedness for connected graphs of valency d ≥ 3 other than Petersen in the stated range. Lean proves the individual properties of LinePetersen in C45–C49. It is 4-regular, vertex-transitive, connected and Hamilton-connected, and C49 counts exactly 160 undirected Hamiltonian cycles. Uniqueness of this minimum among all 43 connected d ≥ 3 vertex-transitive graphs of order 15 belongs strictly to external U1.",
-      "notes": "The valency hypothesis applies to H*-connectedness. A spanning path in a cycle has adjacent endpoints, so C_3 is Hamilton-connected and odd cycles C_n with n ≥ 5, including C_5, fail Hamilton-connectedness. The census remains outside Lean."
+      "outside_lean_barrier": "U1 requires an exhaustive classification of all 269 vertex-transitive graphs of orders 1 through 15 and exact cycle and path computations across the census. Proposition 35 uses an external computational certificate for these results, including H*-connectedness for connected graphs of valency d ≥ 3 other than Petersen in the stated range. Lean proves the individual properties of LinePetersen in C45–C49. It is 4-regular, vertex-transitive, connected and Hamilton-connected, and C49 counts exactly 160 undirected Hamiltonian cycles. Uniqueness of this minimum among all 43 connected d ≥ 3 vertex-transitive graphs of order 15 belongs strictly to external U1."
     }
   ],
   "footgun_signoffs": [

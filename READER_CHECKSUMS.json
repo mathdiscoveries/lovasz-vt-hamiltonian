@@ -14,17 +14,17 @@
       "path": "LovaszVT/fidelity.json",
       "source_sha256": "f8b64f8bffd9c151ee7985cc9f3000b51f2bf5f5e60bb5a25a8a0d14e50359c4",
       "source_lines": 781,
-      "reader_sha256": "addfeefc621641ae5165248dcc3e4a1871cec4d26fa6fc73c172893853853a28",
-      "reader_lines": 720,
-      "summary": "6 internal workflow fields removed"
+      "reader_sha256": "4d72de84eeed71e3da610b461c663d0bc1c4535bdee11074cdb109bae6ae4af1",
+      "reader_lines": 712,
+      "summary": "13 internal workflow fields removed"
     },
     {
       "path": "LovaszVT/receipt.json",
       "source_sha256": "7a958d368488bb4f413535e788e8fcf447cd6b5938a38bfcc8aae0693369072c",
       "source_lines": 5008,
-      "reader_sha256": "59f3f579cfaccee3d0ff78a10f5250ef9cc2738a634ea8643402ade41bbcbde6",
-      "reader_lines": 5004,
-      "summary": "4 internal workflow fields removed"
+      "reader_sha256": "2d14ccdbb2965b67c2441d639694ab6685b6f08c83531b1d5234fde1b89e0cbe",
+      "reader_lines": 5000,
+      "summary": "8 internal workflow fields removed"
     },
     {
       "path": "README.md",
@@ -40,14 +40,6 @@
       "source_lines": 96,
       "reader_sha256": "346cf7835a692bcf9c53837f7767a4518389b340e96aa79ef9da9282c07fc7f2",
       "reader_lines": 117,
-      "summary": "1 internal workflow field removed"
-    },
-    {
-      "path": "swh-archive.json",
-      "source_sha256": "86225d21bc74364eb12ab303a304358c9046e38e63a2cd57debcda49dfeaf0f6",
-      "source_lines": 8,
-      "reader_sha256": "52d01ceae6f42bc5e2049881028e88ccbc09477864871b1fa2dc9572da67017b",
-      "reader_lines": 8,
       "summary": "1 internal workflow field removed"
     }
   ]

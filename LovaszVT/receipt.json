@@ -434,7 +434,6 @@
       }
     ]
   },
-  "fidelity_evidence_sha256": "5a5c257848245a62b9c767b23a28f090f140d1ce5afa5e6531d043d46f0a301c",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -3302,13 +3301,11 @@
         "statement": "∃ (V : Type) (x : Fintype V) (x_1 : DecidableEq V) (G : SimpleGraph V) (x_2 : DecidableRel G.Adj) (_ : LovaszVT.IsKVertexConnected G 3) (C₁ : List V) (C₂ : List V) (_ : LovaszVT.IsSimpleCycle G C₁) (_ : LovaszVT.IsSimpleCycle G C₂) (_ : C₁.length = LovaszVT.circumference G) (_ : C₂.length = LovaszVT.circumference G) (_ : C₁.toFinset ≠ C₂.toFinset), True"
       }
     ],
-    "bridges": [],
-    "packet_sha256": "f4d1db37987eaf52e77ffb7fd6dbfc45b7b6a0244d83050a4855815c9e5f92ba"
+    "bridges": []
   },
   "target": "LovaszVT",
   "spec_file": "Challenge.lean",
   "sanity_file": "LovaszVT/Sanity.lean",
-  "source_doc": "lean/sources/claims.md",
   "source_files": 11,
   "sources_sha256": "46bc1ded96bc0b5e4ee9a1914b9ebe52364096914ef54855278f9ee9abd05c79",
   "per_file_sha256": {
@@ -4858,8 +4855,7 @@
   "fidelity_mode": true,
   "fidelity_graded": true,
   "audit": {
-    "ok": true,
-    "file": "audit.md"
+    "ok": true
   },
   "sanity": {
     "ok": true,
