@@ -3,6 +3,14 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
   "files": [
     {
+      "path": "LovaszVT/fidelity-packet.json",
+      "source_sha256": "6f50c95a3f7249e084b8ea9c55c648dbea608d5470e33ee3ca241a6c5333bda4",
+      "source_lines": 897,
+      "reader_sha256": "eedb685477e1f5ddfc71b1b9b4e5129d2a80505016b507cb228afe72c7b46bc5",
+      "reader_lines": 897,
+      "summary": "1 internal workflow field removed"
+    },
+    {
       "path": "LovaszVT/fidelity.json",
       "source_sha256": "f8b64f8bffd9c151ee7985cc9f3000b51f2bf5f5e60bb5a25a8a0d14e50359c4",
       "source_lines": 781,
@@ -25,6 +33,14 @@
       "reader_sha256": "8e650cc79aa46530606cf7e877cb70614235447bfa7681720ec0ba5454eed771",
       "reader_lines": 29,
       "summary": "reader checksum note added"
+    },
+    {
+      "path": "lake-manifest.json",
+      "source_sha256": "132aae51f967c878edccc61716c0089a3dbbdf8e573777e57c615f7a9b9b2de8",
+      "source_lines": 96,
+      "reader_sha256": "346cf7835a692bcf9c53837f7767a4518389b340e96aa79ef9da9282c07fc7f2",
+      "reader_lines": 117,
+      "summary": "1 internal workflow field removed"
     },
     {
       "path": "swh-archive.json",

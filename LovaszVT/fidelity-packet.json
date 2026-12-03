@@ -638,7 +638,7 @@
       "kind": "junk_value_api"
     }
   ],
-  "kind": "ourotrix-fidelity-packet",
+  "kind": "fidelity-packet",
   "schema_version": 1,
   "spec_module": "Challenge",
   "theorems": [
