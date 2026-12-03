@@ -22,9 +22,9 @@
       "path": "LovaszVT/receipt.json",
       "source_sha256": "7a958d368488bb4f413535e788e8fcf447cd6b5938a38bfcc8aae0693369072c",
       "source_lines": 5008,
-      "reader_sha256": "96a2b4c196c03f1b110f066073068ff1eef5893346ce211ca7a84740d50e5d3b",
-      "reader_lines": 4999,
-      "summary": "9 internal workflow fields removed"
+      "reader_sha256": "932e9ebf03948f0ef46c659f5cab87aa62ce555d513ac339fb184dda407b9e78",
+      "reader_lines": 4997,
+      "summary": "11 internal workflow fields removed"
     },
     {
       "path": "README.md",

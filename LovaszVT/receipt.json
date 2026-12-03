@@ -1,6 +1,5 @@
 {
   "status": "PASS",
-  "pure_init_fast_path": false,
   "verify_file": "LovaszVT/Verify.lean",
   "declarations_verified": 378,
   "axioms_stdout_sha256": "8e9a5408bd4a971100abbd4d442f3813d3e9e9d40d07bb45a5c6579c6124c6b3",
@@ -3299,8 +3298,7 @@
         "name": "LovaszVT.Sanity.two_longest_cycles_inter_ge_three_nonvacuous",
         "statement": "∃ (V : Type) (x : Fintype V) (x_1 : DecidableEq V) (G : SimpleGraph V) (x_2 : DecidableRel G.Adj) (_ : LovaszVT.IsKVertexConnected G 3) (C₁ : List V) (C₂ : List V) (_ : LovaszVT.IsSimpleCycle G C₁) (_ : LovaszVT.IsSimpleCycle G C₂) (_ : C₁.length = LovaszVT.circumference G) (_ : C₂.length = LovaszVT.circumference G) (_ : C₁.toFinset ≠ C₂.toFinset), True"
       }
-    ],
-    "bridges": []
+    ]
   },
   "target": "LovaszVT",
   "spec_file": "Challenge.lean",
