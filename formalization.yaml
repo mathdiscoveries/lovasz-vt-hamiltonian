@@ -44,106 +44,106 @@ sources:
     id: "https://doi.org/10.4064/fm-10-1-96-115"
     type: paper
     location: "https://doi.org/10.4064/fm-10-1-96-115"
-    relationship: background
-    note: "Classical vertex-transversal theorem (Menger 1927), proved from first principles in LovaszVT.Menger."
+    relationship: independently-proves
+    note: "Classical vertex-transversal theorem (Menger 1927), independently proved from first principles in LovaszVT.Menger (compared theorem menger_vertex_transversal)."
   - title: "A non-Hamiltonian graph"
     authors: ["W. T. Tutte"]
     id: "https://doi.org/10.4153/CMB-1960-001-3"
     type: paper
     location: "https://doi.org/10.4153/CMB-1960-001-3"
-    relationship: background
-    note: "Classical non-Hamiltonicity of the Coxeter graph (Tutte 1960)."
+    relationship: independently-proves
+    note: "Classical non-Hamiltonicity of the Coxeter graph (Tutte 1960), independently proved in coxeter_and_truncCoxeter_exact."
   - title: "Edge-disjoint spanning trees of finite graphs"
     authors: ["C. St. J. A. Nash-Williams"]
     id: "https://doi.org/10.1112/jlms/s1-36.1.445"
     type: paper
     location: "https://doi.org/10.1112/jlms/s1-36.1.445"
-    relationship: background
-    note: "Tree-packing theorem (Nash-Williams 1961), k = 2 case proved from first principles in LovaszVT.CliqueReplacement."
+    relationship: independently-proves
+    note: "Tree-packing theorem (Nash-Williams 1961), k = 2 case independently proved from first principles in LovaszVT.CliqueReplacement (exists_two_edge_disjoint_spanning_trees)."
   - title: "On the problem of decomposing a graph into n connected factors"
     authors: ["W. T. Tutte"]
     id: "https://doi.org/10.1112/jlms/s1-36.1.221"
     type: paper
     location: "https://doi.org/10.1112/jlms/s1-36.1.221"
-    relationship: background
-    note: "Independent tree-packing theorem (Tutte 1961)."
+    relationship: independently-proves
+    note: "Independent tree-packing theorem (Tutte 1961), k = 2 case independently proved from first principles in exists_two_edge_disjoint_spanning_trees."
   - title: "On Eulerian and Hamiltonian graphs and line graphs"
     authors: ["Frank Harary", "C. St. J. A. Nash-Williams"]
     id: "https://doi.org/10.4153/CMB-1965-051-3"
     type: paper
     location: "https://doi.org/10.4153/CMB-1965-051-3"
-    relationship: background
-    note: "Dominating-Eulerian characterization of Hamiltonian line graphs (Harary-Nash-Williams 1965)."
+    relationship: independently-proves
+    note: "Dominating-Eulerian characterization of Hamiltonian line graphs (Harary-Nash-Williams 1965), whose clique-replacement equivalence is independently proved in cliqueReplacement_hamiltonian_iff_supereulerian."
   - title: "Connectivity of transitive graphs"
     authors: ["Mark E. Watkins"]
     id: "https://doi.org/10.1016/S0021-9800(70)80005-9"
     type: paper
     location: "https://doi.org/10.1016/S0021-9800(70)80005-9"
-    relationship: background
-    note: "3-connectivity of connected vertex-transitive graphs of degree at least 3 (Watkins 1970)."
+    relationship: independently-proves
+    note: "3-connectivity of connected vertex-transitive graphs of degree at least 3 (Watkins 1970), independently proved in vt_three_connected."
   - title: "The groups of the generalized Petersen graphs"
     authors: ["R. Frucht", "J. E. Graver", "M. E. Watkins"]
     id: "https://doi.org/10.1017/S0305004100049811"
     type: paper
     location: "https://doi.org/10.1017/S0305004100049811"
     relationship: background
-    note: "Classification of vertex-transitive generalized Petersen graphs (Frucht-Graver-Watkins 1971)."
+    note: "Contextual classification of vertex-transitive generalized Petersen graphs (Frucht-Graver-Watkins 1971) cited for the arithmetic-collision remark (classification not formalized in Lean)."
   - title: "Eine Eigenschaft der Atome endlicher Graphen"
     authors: ["W. Mader"]
     id: "https://doi.org/10.1007/BF01222585"
     type: paper
     location: "https://doi.org/10.1007/BF01222585"
-    relationship: background
-    note: "Edge-connectivity equals degree for finite connected vertex-transitive graphs (Mader 1971)."
+    relationship: independently-proves
+    note: "Edge-connectivity equals degree for finite connected vertex-transitive graphs (Mader 1971), independently proved in mader_vt_edge_connectivity."
   - title: "Tough graphs and Hamiltonian circuits"
     authors: ["Vasek Chvatal"]
     id: "https://doi.org/10.1016/0012-365X(73)90138-6"
     type: paper
     location: "https://doi.org/10.1016/0012-365X(73)90138-6"
     relationship: background
-    note: "Graph toughness obstructions for Hamiltonicity and traceability (Chvatal 1973)."
+    note: "Contextual toughness obstructions and contrast witnesses G17 and G26 for Hamiltonicity and traceability (Chvatal 1973; general toughness theory not formalized in Lean)."
   - title: "Long cycles in vertex-transitive graphs"
     authors: ["Laszlo Babai"]
     id: "https://doi.org/10.1002/jgt.3190030314"
     type: paper
     location: "https://doi.org/10.1002/jgt.3190030314"
     relationship: background
-    note: "Universal circumference bound ceil(sqrt(3n)) benchmarked against B_new(n) (Babai 1979)."
+    note: "Contextual universal circumference benchmark ceil(sqrt(3n)) compared against B_new(n) (Babai 1979; Babai's theorem is not formalized here)."
   - title: "A note on subeulerian graphs"
     authors: ["Francois Jaeger"]
     id: "https://doi.org/10.1002/jgt.3190030110"
     type: paper
     location: "https://doi.org/10.1002/jgt.3190030110"
-    relationship: background
-    note: "4-edge-connected graphs are supereulerian via parity forests (Jaeger 1979)."
+    relationship: independently-proves
+    note: "4-edge-connected graphs are supereulerian via parity forests (Jaeger 1979), independently proved in jaeger_supereulerian_of_two_spanning_trees."
   - title: "The classification of Hamiltonian generalized Petersen graphs"
     authors: ["Brian Alspach"]
     id: "https://doi.org/10.1016/0095-8956(83)90042-4"
     type: paper
     location: "https://doi.org/10.1016/0095-8956(83)90042-4"
     relationship: background
-    note: "Non-Hamiltonian generalized Petersen family GP(6m+5, 2) (Alspach 1983)."
+    note: "Contextual classification of the non-Hamiltonian generalized Petersen family GP(6m+5, 2) (Alspach 1983) cited for the arithmetic-collision remark (classification not formalized in Lean)."
   - title: "On automorphism groups of graph truncations"
     authors: ["Brian Alspach", "Edward Dobson"]
     id: "https://doi.org/10.26493/1855-3974.665.4b6"
     type: paper
     location: "https://doi.org/10.26493/1855-3974.665.4b6"
-    relationship: background
-    note: "Automorphism group and supereulerian properties of graph truncations and clique replacements (Alspach-Dobson 2015)."
+    relationship: independently-proves
+    note: "Automorphism group, vertex-transitivity, and supereulerian properties of graph truncations and clique replacements (Alspach-Dobson 2015), independently proved in cliqueReplacement_hamiltonian_iff_supereulerian, cliqueReplacement_aut_equiv, and cliqueReplacement_isVertexTransitive_iff_isArcTransitive."
   - title: "Longer cycles in vertex transitive graphs"
     authors: ["Matt DeVos"]
     id: "https://arxiv.org/abs/2302.04255"
     type: paper
     location: "https://arxiv.org/abs/2302.04255"
-    relationship: background
-    note: "Elementary n^(3/5) circumference baseline and two-cycle intersection framework (DeVos 2023)."
+    relationship: adapts
+    note: "Open-access arXiv:2302.04255v1 read in full. Lemma 1.3 (two_longest_cycles_inter_ge_three) is formalized and its elementary n^(3/5) two-cycle intersection framework is adapted and sharpened into B_new(n) (DeVos 2023)."
   - title: "Linear circumference in vertex-transitive graphs"
     authors: ["Jie Ma", "Ziyuan Zhao"]
     id: "https://arxiv.org/abs/2610.02053"
     type: paper
     location: "https://arxiv.org/abs/2610.02053"
     relationship: background
-    note: "Asymptotic linear circumference bound for sufficiently large vertex-transitive graphs (Ma-Zhao 2026)."
+    note: "Contextual asymptotic linear circumference bound for sufficiently large vertex-transitive graphs (Ma-Zhao 2026; not formalized here)."
 
 related_formalizations: []
 
