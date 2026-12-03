@@ -1,0 +1,38 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "LovaszVT/fidelity.json",
+      "source_sha256": "f8b64f8bffd9c151ee7985cc9f3000b51f2bf5f5e60bb5a25a8a0d14e50359c4",
+      "source_lines": 781,
+      "reader_sha256": "addfeefc621641ae5165248dcc3e4a1871cec4d26fa6fc73c172893853853a28",
+      "reader_lines": 720,
+      "summary": "6 internal workflow fields removed"
+    },
+    {
+      "path": "LovaszVT/receipt.json",
+      "source_sha256": "7a958d368488bb4f413535e788e8fcf447cd6b5938a38bfcc8aae0693369072c",
+      "source_lines": 5008,
+      "reader_sha256": "59f3f579cfaccee3d0ff78a10f5250ef9cc2738a634ea8643402ade41bbcbde6",
+      "reader_lines": 5004,
+      "summary": "4 internal workflow fields removed"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "29477dc554c9b38e6d73155e3c5eb4a25acdcb2a250dd0bb7faed9112d1698aa",
+      "source_lines": 27,
+      "reader_sha256": "8e650cc79aa46530606cf7e877cb70614235447bfa7681720ec0ba5454eed771",
+      "reader_lines": 29,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "swh-archive.json",
+      "source_sha256": "86225d21bc74364eb12ab303a304358c9046e38e63a2cd57debcda49dfeaf0f6",
+      "source_lines": 8,
+      "reader_sha256": "52d01ceae6f42bc5e2049881028e88ccbc09477864871b1fa2dc9572da67017b",
+      "reader_lines": 8,
+      "summary": "1 internal workflow field removed"
+    }
+  ]
+}

@@ -1,0 +1,1252 @@
+@LovaszVT.IsVertexTransitive : {V : Type u_1} → SimpleGraph V → Prop
+@LovaszVT.IsKRegular : {V : Type u_1} → (G : SimpleGraph V) → [Fintype V] → [DecidableRel G.Adj] → ℕ → Prop
+@LovaszVT.IsCubic : {V : Type u_1} → (G : SimpleGraph V) → [Fintype V] → [DecidableRel G.Adj] → Prop
+@LovaszVT.IsSimpleCycle : {V : Type u_1} → SimpleGraph V → List V → Prop
+@LovaszVT.IsSimplePath : {V : Type u_1} → SimpleGraph V → List V → Prop
+@LovaszVT.HasCycleOfLength : {V : Type u_1} → SimpleGraph V → ℕ → Prop
+@LovaszVT.HasPathOfLength : {V : Type u_1} → SimpleGraph V → ℕ → Prop
+@LovaszVT.circumference : {V : Type u_1} → SimpleGraph V → [Fintype V] → ℕ
+@LovaszVT.longestPathOrder : {V : Type u_1} → SimpleGraph V → [Fintype V] → ℕ
+@LovaszVT.IsHamiltonian : {V : Type u_1} → SimpleGraph V → [Fintype V] → Prop
+@LovaszVT.IsTraceable : {V : Type u_1} → SimpleGraph V → [Fintype V] → Prop
+@LovaszVT.isKRegular_iff_isRegularOfDegree : ∀ {V : Type u_1} {G : SimpleGraph V} [inst : Fintype V]
+  [inst_1 : DecidableRel G.Adj] {d : ℕ}, LovaszVT.IsKRegular G d ↔ G.IsRegularOfDegree d
+@LovaszVT.degree_map_iso : ∀ {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {H : SimpleGraph W} [inst : Fintype V]
+  [inst_1 : Fintype W] [inst_2 : DecidableRel G.Adj] [inst_3 : DecidableRel H.Adj] (σ : G ≃g H) (v : V),
+  H.degree (σ v) = G.degree v
+@LovaszVT.IsVertexTransitive.degree_eq : ∀ {V : Type u_1} {G : SimpleGraph V} [inst : Fintype V]
+  [inst_1 : DecidableRel G.Adj], LovaszVT.IsVertexTransitive G → ∀ (u v : V), G.degree u = G.degree v
+@LovaszVT.IsVertexTransitive.exists_isKRegular : ∀ {V : Type u_1} {G : SimpleGraph V} [inst : Fintype V] [Nonempty V]
+  [inst_2 : DecidableRel G.Adj], LovaszVT.IsVertexTransitive G → ∃ d, LovaszVT.IsKRegular G d
+@LovaszVT.IsSimpleCycle.toSimplePath : ∀ {V : Type u_1} {G : SimpleGraph V} {L : List V},
+  LovaszVT.IsSimpleCycle G L → LovaszVT.IsSimplePath G L
+@LovaszVT.IsSimplePath.length_le_card : ∀ {V : Type u_1} {G : SimpleGraph V} [inst : Fintype V] {L : List V},
+  LovaszVT.IsSimplePath G L → L.length ≤ Fintype.card V
+@LovaszVT.IsSimpleCycle.length_le_card : ∀ {V : Type u_1} {G : SimpleGraph V} [inst : Fintype V] {L : List V},
+  LovaszVT.IsSimpleCycle G L → L.length ≤ Fintype.card V
+@LovaszVT.IsSimpleCycle.map_iso : ∀ {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {H : SimpleGraph W} {L : List V}
+  (σ : G ≃g H), LovaszVT.IsSimpleCycle G L → LovaszVT.IsSimpleCycle H (List.map (⇑σ) L)
+@LovaszVT.IsSimplePath.map_iso : ∀ {V : Type u_1} {W : Type u_2} {G : SimpleGraph V} {H : SimpleGraph W} {L : List V}
+  (σ : G ≃g H), LovaszVT.IsSimplePath G L → LovaszVT.IsSimplePath H (List.map (⇑σ) L)
+@LovaszVT.IsSimpleCycle.mono : ∀ {V : Type u_1} {G₁ G₂ : SimpleGraph V},
+  G₁ ≤ G₂ → ∀ {L : List V}, LovaszVT.IsSimpleCycle G₁ L → LovaszVT.IsSimpleCycle G₂ L
+@LovaszVT.IsSimplePath.mono : ∀ {V : Type u_1} {G₁ G₂ : SimpleGraph V},
+  G₁ ≤ G₂ → ∀ {L : List V}, LovaszVT.IsSimplePath G₁ L → LovaszVT.IsSimplePath G₂ L
+@LovaszVT.IsSimpleCycle.rotate : ∀ {V : Type u_1} {G : SimpleGraph V} {L : List V},
+  LovaszVT.IsSimpleCycle G L → ∀ (r : ℕ), LovaszVT.IsSimpleCycle G (L.rotate r)
+@LovaszVT.IsSimplePath.reverse : ∀ {V : Type u_1} {G : SimpleGraph V} {L : List V},
+  LovaszVT.IsSimplePath G L → LovaszVT.IsSimplePath G L.reverse
+@LovaszVT.IsSimpleCycle.reverse : ∀ {V : Type u_1} {G : SimpleGraph V} {L : List V},
+  LovaszVT.IsSimpleCycle G L → LovaszVT.IsSimpleCycle G L.reverse
+@LovaszVT.IsSimplePath.take : ∀ {V : Type u_1} {G : SimpleGraph V} {L : List V},
+  LovaszVT.IsSimplePath G L → ∀ {k : ℕ}, 0 < k → LovaszVT.IsSimplePath G (List.take k L)
+@LovaszVT.IsSimplePath.drop : ∀ {V : Type u_1} {G : SimpleGraph V} {L : List V},
+  LovaszVT.IsSimplePath G L → ∀ {k : ℕ}, k < L.length → LovaszVT.IsSimplePath G (List.drop k L)
+@LovaszVT.circumference_le_card : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V),
+  LovaszVT.circumference G ≤ Fintype.card V
+@LovaszVT.HasCycleOfLength.le_circumference : ∀ {V : Type u_1} [inst : Fintype V] {G : SimpleGraph V} {k : ℕ},
+  LovaszVT.HasCycleOfLength G k → k ≤ LovaszVT.circumference G
+@LovaszVT.IsSimpleCycle.length_le_circumference : ∀ {V : Type u_1} [inst : Fintype V] {G : SimpleGraph V} {L : List V},
+  LovaszVT.IsSimpleCycle G L → L.length ≤ LovaszVT.circumference G
+@LovaszVT.circumference_le_iff : ∀ {V : Type u_1} [inst : Fintype V] {G : SimpleGraph V} {m : ℕ},
+  LovaszVT.circumference G ≤ m ↔ ∀ (L : List V), LovaszVT.IsSimpleCycle G L → L.length ≤ m
+@LovaszVT.hasCycleOfLength_circumference : ∀ {V : Type u_1} [inst : Fintype V] {G : SimpleGraph V},
+  0 < LovaszVT.circumference G → LovaszVT.HasCycleOfLength G (LovaszVT.circumference G)
+@LovaszVT.three_le_circumference_of_pos : ∀ {V : Type u_1} [inst : Fintype V] {G : SimpleGraph V},
+  0 < LovaszVT.circumference G → 3 ≤ LovaszVT.circumference G
+@LovaszVT.isHamiltonian_iff_circumference_eq_card : ∀ {V : Type u_1} [inst : Fintype V] {G : SimpleGraph V},
+  3 ≤ Fintype.card V → (LovaszVT.IsHamiltonian G ↔ LovaszVT.circumference G = Fintype.card V)
+@LovaszVT.longestPathOrder_le_card : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V),
+  LovaszVT.longestPathOrder G ≤ Fintype.card V
+@LovaszVT.HasPathOfLength.le_longestPathOrder : ∀ {V : Type u_1} [inst : Fintype V] {G : SimpleGraph V} {k : ℕ},
+  LovaszVT.HasPathOfLength G k → k ≤ LovaszVT.longestPathOrder G
+@LovaszVT.IsSimplePath.length_le_longestPathOrder : ∀ {V : Type u_1} [inst : Fintype V] {G : SimpleGraph V}
+  {L : List V}, LovaszVT.IsSimplePath G L → L.length ≤ LovaszVT.longestPathOrder G
+@LovaszVT.longestPathOrder_le_iff : ∀ {V : Type u_1} [inst : Fintype V] {G : SimpleGraph V} {m : ℕ},
+  LovaszVT.longestPathOrder G ≤ m ↔ ∀ (L : List V), LovaszVT.IsSimplePath G L → L.length ≤ m
+@LovaszVT.one_le_longestPathOrder : ∀ {V : Type u_1} [inst : Fintype V] [Nonempty V] (G : SimpleGraph V),
+  1 ≤ LovaszVT.longestPathOrder G
+@LovaszVT.hasPathOfLength_longestPathOrder : ∀ {V : Type u_1} [inst : Fintype V] [Nonempty V] (G : SimpleGraph V),
+  LovaszVT.HasPathOfLength G (LovaszVT.longestPathOrder G)
+@LovaszVT.circumference_le_longestPathOrder : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V),
+  LovaszVT.circumference G ≤ LovaszVT.longestPathOrder G
+@LovaszVT.isTraceable_iff_longestPathOrder_eq_card : ∀ {V : Type u_1} [inst : Fintype V] {G : SimpleGraph V}
+  [Nonempty V], LovaszVT.IsTraceable G ↔ LovaszVT.longestPathOrder G = Fintype.card V
+@LovaszVT.listToWalk : {V : Type u_1} →
+  {G : SimpleGraph V} →
+    (L : List V) →
+      (hne : L ≠ []) → (∀ (i : ℕ) (hi : i + 1 < L.length), G.Adj L[i] L[i + 1]) → G.Walk (L.head hne) (L.getLast hne)
+@LovaszVT.listToWalk_support : ∀ {V : Type u_1} {G : SimpleGraph V} (L : List V) (hne : L ≠ [])
+  (hadj : ∀ (i : ℕ) (hi : i + 1 < L.length), G.Adj L[i] L[i + 1]), (LovaszVT.listToWalk L hne hadj).support = L
+@LovaszVT.IsSimplePath.exists_walk_isPath : ∀ {V : Type u_1} {G : SimpleGraph V} {L : List V}
+  (h : LovaszVT.IsSimplePath G L), ∃ p, p.IsPath ∧ p.support = L
+@LovaszVT.IsSimplePath.reachable_induce : ∀ {V : Type u_1} {G : SimpleGraph V} {L : List V},
+  LovaszVT.IsSimplePath G L →
+    ∀ {S : Set V} (hsub : ∀ v ∈ L, v ∈ S) {u v : V} (hu : u ∈ L) (hv : v ∈ L),
+      (SimpleGraph.induce S G).Reachable ⟨u, ⋯⟩ ⟨v, ⋯⟩
+@LovaszVT.Walk.IsPath.toSimplePath : ∀ {V : Type u_1} {G : SimpleGraph V} {u v : V} {p : G.Walk u v},
+  p.IsPath → LovaszVT.IsSimplePath G p.support
+@LovaszVT.IsSimpleCycle.reachable_compl_of_inter_le_one : ∀ {V : Type u_1} {G : SimpleGraph V} [inst : DecidableEq V]
+  {L : List V},
+  LovaszVT.IsSimpleCycle G L →
+    ∀ {B : Finset V},
+      (B ∩ L.toFinset).card ≤ 1 →
+        ∀ {u v : V},
+          u ∈ L → v ∈ L → ∀ (huB : u ∉ B) (hvB : v ∉ B), (SimpleGraph.induce (↑B)ᶜ G).Reachable ⟨u, huB⟩ ⟨v, hvB⟩
+@LovaszVT.exists_simpleCycle_of_min_degree_ge_two : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] [Nonempty V],
+  (∀ (v : V), 2 ≤ G.degree v) → ∃ L, LovaszVT.IsSimpleCycle G L
+@LovaszVT.three_le_circumference_of_min_degree_ge_two : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] [Nonempty V],
+  (∀ (v : V), 2 ≤ G.degree v) → 3 ≤ LovaszVT.circumference G
+@LovaszVT.IsVertexTransitive.two_le_degree_of_connected : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj],
+  G.Connected → LovaszVT.IsVertexTransitive G → 3 ≤ Fintype.card V → ∀ (v : V), 2 ≤ G.degree v
+@LovaszVT.isHamiltonian_of_connected_two_regular : ∀ {V : Type u_1} [inst : Fintype V] {G : SimpleGraph V}
+  [inst_1 : DecidableRel G.Adj], G.Connected → LovaszVT.IsKRegular G 2 → 3 ≤ Fintype.card V → LovaszVT.IsHamiltonian G
+@LovaszVT.IsABPath : {V : Type u_1} → SimpleGraph V → Finset V → Finset V → List V → Prop
+@LovaszVT.IsABSeparator : {V : Type u_1} → SimpleGraph V → Finset V → Finset V → Finset V → Prop
+@LovaszVT.IsABPath.mono : ∀ {V : Type u_1} {A B : Finset V} {G₁ G₂ : SimpleGraph V},
+  G₁ ≤ G₂ → ∀ {P : List V}, LovaszVT.IsABPath G₁ A B P → LovaszVT.IsABPath G₂ A B P
+@LovaszVT.IsABPath.reverse : ∀ {V : Type u_1} {G : SimpleGraph V} {A B : Finset V} {P : List V},
+  LovaszVT.IsABPath G A B P → LovaszVT.IsABPath G B A P.reverse
+@LovaszVT.exists_isABPath_of_walk : ∀ {V : Type u_1} {G : SimpleGraph V} {A B : Finset V} {u v : V},
+  u ∈ A →
+    v ∈ B →
+      ∀ (p : G.Walk u v) {S : Finset V}, (∀ x ∈ p.support, x ∉ S) → ∃ P, LovaszVT.IsABPath G A B P ∧ ∀ x ∈ P, x ∉ S
+@LovaszVT.IsABSeparator.hits_walk : ∀ {V : Type u_1} {G : SimpleGraph V} {A B S : Finset V},
+  LovaszVT.IsABSeparator G A B S → ∀ {u v : V}, u ∈ A → v ∈ B → ∀ (p : G.Walk u v), ∃ x ∈ p.support, x ∈ S
+@LovaszVT.IsABPath.exists_minimal_subpath : ∀ {V : Type u_1} {G : SimpleGraph V} {A B : Finset V} [DecidableEq V]
+  {P : List V},
+  LovaszVT.IsABPath G A B P →
+    ∃ Q,
+      LovaszVT.IsABPath G A B Q ∧
+        (∀ x ∈ Q, x ∈ P) ∧
+          (∀ (i : ℕ) (hi : i < Q.length), 0 < i → Q[i] ∉ A) ∧ ∀ (i : ℕ) (hi : i < Q.length), i + 1 < Q.length → Q[i] ∉ B
+@LovaszVT.contractEdge : {V : Type u_1} → (G : SimpleGraph V) → {x y : V} → G.Adj x y → SimpleGraph { v // v ≠ y }
+@LovaszVT.contractProj : {V : Type u_1} → [DecidableEq V] → {x y : V} → x ≠ y → V → { v // v ≠ y }
+@LovaszVT.contractProj_adj_or_eq : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V} {x y : V}
+  (hxy : G.Adj x y) {u v : V},
+  G.Adj u v →
+    LovaszVT.contractProj ⋯ u = LovaszVT.contractProj ⋯ v ∨
+      (LovaszVT.contractEdge G hxy).Adj (LovaszVT.contractProj ⋯ u) (LovaszVT.contractProj ⋯ v)
+@LovaszVT.contractProj_walk_exists : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V} {x y : V}
+  (hxy : G.Adj x y) {u v : V} (p : G.Walk u v), ∃ q, ∀ z ∈ q.support, ∃ w ∈ p.support, LovaszVT.contractProj ⋯ w = z
+@LovaszVT.uncontract_abPath : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V} {A B : Finset V} {x y : V}
+  (hxy : G.Adj x y) {P' : List { v // v ≠ y }},
+  LovaszVT.IsABPath (LovaszVT.contractEdge G hxy) (Finset.image (LovaszVT.contractProj ⋯) A)
+      (Finset.image (LovaszVT.contractProj ⋯) B) P' →
+    ∃ P, LovaszVT.IsABPath G A B P ∧ ∀ v ∈ P, (∃ z ∈ P', ↑z = v) ∨ ⟨x, ⋯⟩ ∈ P' ∧ (v = x ∨ v = y)
+@LovaszVT.menger_vertex_transversal : ∀ {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (A B : Finset V)
+  (k : ℕ),
+  (∀ (S : Finset V), LovaszVT.IsABSeparator G A B S → k ≤ S.card) →
+    ∃ Ps, (∀ (i : Fin k), LovaszVT.IsABPath G A B (Ps i)) ∧ ∀ (i j : Fin k), i ≠ j → (Ps i).Disjoint (Ps j)
+@LovaszVT.autSubtypeEquiv : {V : Type u_1} →
+  (G : SimpleGraph V) → G ≃g G ≃ { σ // ∀ (u v : V), G.Adj (σ u) (σ v) ↔ G.Adj u v }
+@LovaszVT.instFintypeAut : {V : Type u_1} → [Fintype V] → (G : SimpleGraph V) → Fintype (G ≃g G)
+@LovaszVT.transitive_hitting_sum : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V}
+  [Nonempty V],
+  LovaszVT.IsVertexTransitive G →
+    ∀ (A B : Finset V), Fintype.card V * ∑ σ, (A ∩ Finset.image (⇑σ) B).card = Fintype.card (G ≃g G) * A.card * B.card
+@LovaszVT.transitive_hitting_card_mul_ge : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {G : SimpleGraph V} [Nonempty V],
+  LovaszVT.IsVertexTransitive G →
+    ∀ (A B : Finset V) (r : ℕ),
+      (∀ (σ : G ≃g G), r ≤ (A ∩ Finset.image (⇑σ) B).card) → r * Fintype.card V ≤ A.card * B.card
+@LovaszVT.exists_aut_inter_card_ge : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V}
+  [Nonempty V],
+  LovaszVT.IsVertexTransitive G →
+    ∀ (A B : Finset V), ∃ σ, A.card * B.card ≤ (A ∩ Finset.image (⇑σ) B).card * Fintype.card V
+@LovaszVT.IsKVertexConnected : {V : Type u_1} → [Fintype V] → SimpleGraph V → ℕ → Prop
+@LovaszVT.extN : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Finset V → Finset V
+@LovaszVT.mem_extN : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V}
+  [inst_2 : DecidableRel G.Adj] {A : Finset V} {u : V}, u ∈ LovaszVT.extN G A ↔ u ∉ A ∧ ∃ a ∈ A, G.Adj a u
+@LovaszVT.extN_image_iso : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V}
+  [inst_2 : DecidableRel G.Adj] (σ : G ≃g G) (A : Finset V),
+  LovaszVT.extN G (Finset.image (⇑σ) A) = Finset.image (⇑σ) (LovaszVT.extN G A)
+@LovaszVT.not_reachable_across_extN : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V}
+  [inst_2 : DecidableRel G.Adj] {A : Finset V} {a b : V} (ha : a ∈ A),
+  b ∉ A → ∀ (hbN : b ∉ LovaszVT.extN G A), ¬(SimpleGraph.induce (↑(LovaszVT.extN G A))ᶜ G).Reachable ⟨a, ⋯⟩ ⟨b, hbN⟩
+@LovaszVT.preconnected_induce_compl_image : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V} (σ : G ≃g G)
+  {S : Finset V},
+  (SimpleGraph.induce (↑S)ᶜ G).Preconnected → (SimpleGraph.induce (↑(Finset.image (⇑σ) S))ᶜ G).Preconnected
+@LovaszVT.vt_two_connected : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V},
+  G.Connected → LovaszVT.IsVertexTransitive G → 3 ≤ Fintype.card V → LovaszVT.IsKVertexConnected G 2
+@LovaszVT.vt_three_connected : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  [inst_2 : DecidableRel G.Adj],
+  G.Connected → LovaszVT.IsVertexTransitive G → (∀ (v : V), 3 ≤ G.degree v) → LovaszVT.IsKVertexConnected G 3
+@LovaszVT.isSimpleCycle_append_two : ∀ {V : Type u_1} {G : SimpleGraph V} {L₁ L₂ : List V}
+  (h₁ : LovaszVT.IsSimplePath G L₁) (h₂ : LovaszVT.IsSimplePath G L₂),
+  L₁.Disjoint L₂ →
+    G.Adj (L₁.getLast ⋯) (L₂.head ⋯) →
+      G.Adj (L₂.getLast ⋯) (L₁.head ⋯) → 3 ≤ L₁.length + L₂.length → LovaszVT.IsSimpleCycle G (L₁ ++ L₂)
+@LovaszVT.no_path_between_same_endpoint_segments_oriented : ∀ {V : Type u_1} [inst : Fintype V] {G : SimpleGraph V}
+  {C₁ C₂ : List V},
+  LovaszVT.IsSimpleCycle G C₁ →
+    LovaszVT.IsSimpleCycle G C₂ →
+      ∀ (ht₁ : C₁.length = LovaszVT.circumference G) (ht₂ : C₂.length = LovaszVT.circumference G) {L₁ L₂ p q : ℕ}
+        (hL₁_lt : L₁ < C₁.length) (hL₂_lt : L₂ < C₂.length),
+        0 < p →
+          ∀ (hpL : p < L₁),
+            0 < q →
+              ∀ (hqL : q < L₂),
+                C₁[0] = C₂[0] →
+                  C₁[L₁] = C₂[L₂] →
+                    (∀ (i : ℕ) (hi : i < C₁.length), 0 < i → i < L₁ → C₁[i] ∉ C₂) →
+                      (∀ (j : ℕ) (hj : j < C₂.length), 0 < j → j < L₂ → C₂[j] ∉ C₁) →
+                        ∀ {P : List V} (hP : LovaszVT.IsSimplePath G P),
+                          P.head ⋯ = C₁[p] →
+                            P.getLast ⋯ = C₂[q] →
+                              (∀ (i : ℕ) (hi : i < P.length), 0 < i → i + 1 < P.length → P[i] ∉ C₁ ∧ P[i] ∉ C₂) → False
+@LovaszVT.no_two_paths_same_segment_oriented : ∀ {V : Type u_1} [inst : Fintype V] {G : SimpleGraph V} {C₁ C₂ : List V},
+  LovaszVT.IsSimpleCycle G C₁ →
+    LovaszVT.IsSimpleCycle G C₂ →
+      ∀ (ht₁ : C₁.length = LovaszVT.circumference G) (ht₂ : C₂.length = LovaszVT.circumference G) {p₁ p₂ q₁ q₂ : ℕ},
+        0 < p₁ →
+          ∀ (hp12 : p₁ < p₂) (hp₂ : p₂ < C₁.length),
+            0 < q₁ →
+              ∀ (hq12 : q₁ < q₂) (hq₂ : q₂ < C₂.length),
+                (∀ (i : ℕ) (hi : i < C₁.length), p₁ ≤ i → i ≤ p₂ → C₁[i] ∉ C₂) →
+                  (∀ (j : ℕ) (hj : j < C₂.length), q₁ ≤ j → j ≤ q₂ → C₂[j] ∉ C₁) →
+                    ∀ {P P' : List V} (hP : LovaszVT.IsSimplePath G P) (hP' : LovaszVT.IsSimplePath G P'),
+                      P.Disjoint P' →
+                        P.head ⋯ = C₁[p₁] →
+                          P.getLast ⋯ = C₂[q₁] →
+                            P'.head ⋯ = C₁[p₂] →
+                              P'.getLast ⋯ = C₂[q₂] →
+                                (∀ (i : ℕ) (hi : i < P.length), 0 < i → i + 1 < P.length → P[i] ∉ C₁ ∧ P[i] ∉ C₂) →
+                                  (∀ (i : ℕ) (hi : i < P'.length),
+                                      0 < i → i + 1 < P'.length → P'[i] ∉ C₁ ∧ P'[i] ∉ C₂) →
+                                    False
+@LovaszVT.exists_cycle_segment_of_mem_sdiff : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V} {C : List V}
+  (hC : LovaszVT.IsSimpleCycle G C) {I : Finset V},
+  I ⊆ C.toFinset →
+    I.Nonempty →
+      ∀ {u : V},
+        u ∈ C →
+          u ∉ I →
+            ∃ r L p,
+              let R := C.rotate r;
+              0 < p ∧
+                p < L ∧
+                  L ≤ C.length ∧
+                    R[0] ∈ I ∧
+                      R[L % C.length] ∈ I ∧
+                        R[p % C.length] = u ∧
+                          (∀ (i : ℕ) (hi : i < R.length), 0 < i → i < L → R[i] ∉ I) ∧
+                            (2 ≤ I.card → L < C.length ∧ R[0] ≠ R[L % C.length])
+@LovaszVT.segPair : {V : Type u_1} →
+  [inst : DecidableEq V] →
+    {G : SimpleGraph V} →
+      (C : List V) →
+        LovaszVT.IsSimpleCycle G C → (I : Finset V) → I ⊆ C.toFinset → 2 ≤ I.card → (u : V) → u ∈ C → u ∉ I → Sym2 V
+@LovaszVT.two_longest_cycles_inter_ge_three : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {G : SimpleGraph V} [DecidableRel G.Adj],
+  LovaszVT.IsKVertexConnected G 3 →
+    ∀ {C₁ C₂ : List V},
+      LovaszVT.IsSimpleCycle G C₁ →
+        LovaszVT.IsSimpleCycle G C₂ →
+          C₁.length = LovaszVT.circumference G →
+            C₂.length = LovaszVT.circumference G → C₁.toFinset ≠ C₂.toFinset → 3 ≤ (C₁.toFinset ∩ C₂.toFinset).card
+LovaszVT.sElem : ℕ → ℕ
+LovaszVT.sElem_three : LovaszVT.sElem 3 = 9
+LovaszVT.sElem_four : LovaszVT.sElem 4 = 18
+@LovaszVT.sElem_ge_five : ∀ {k : ℕ}, 5 ≤ k → LovaszVT.sElem k = k * (k + 1)
+@LovaszVT.offDiagPairs : {V : Type u_1} → [DecidableEq V] → Finset V → Finset (Sym2 V)
+@LovaszVT.card_offDiagPairs : ∀ {V : Type u_1} [inst : DecidableEq V] (I : Finset V),
+  (LovaszVT.offDiagPairs I).card = I.card.choose 2
+@LovaszVT.forbidden_diag_product_bound : ∀ {V : Type u_1} [inst : DecidableEq V] {I : Finset V}
+  {E₁ E₂ U₁ U₂ : Finset (Sym2 V)},
+  3 ≤ I.card →
+    E₁ ⊆ LovaszVT.offDiagPairs I →
+      E₂ ⊆ LovaszVT.offDiagPairs I →
+        E₁.card ≤ I.card →
+          E₂.card ≤ I.card → U₁ ⊆ E₁ → U₂ ⊆ E₂ → U₁.card * U₂.card - (U₁ ∩ U₂).card ≤ LovaszVT.sElem I.card - I.card
+@LovaszVT.cycle_segment_endpoints_card_le : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V} {C : List V}
+  (hC : LovaszVT.IsSimpleCycle G C) {I : Finset V} (hI_sub : I ⊆ C.toFinset) (hI3 : 3 ≤ I.card),
+  have E :=
+    Finset.image
+      (fun x =>
+        match x with
+        | ⟨u, hu⟩ => LovaszVT.segPair C hC I hI_sub ⋯ u ⋯ ⋯)
+      (C.toFinset \ I).attach;
+  E ⊆ LovaszVT.offDiagPairs I ∧ E.card ≤ I.card
+@LovaszVT.same_segment_of_segPair_eq : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V} {C : List V}
+  (hC : LovaszVT.IsSimpleCycle G C) {I : Finset V} (hI_sub : I ⊆ C.toFinset) (hI3 : 3 ≤ I.card) {u₁ u₂ : V}
+  (hu₁C : u₁ ∈ C) (hu₁I : u₁ ∉ I) (hu₂C : u₂ ∈ C) (hu₂I : u₂ ∉ I),
+  LovaszVT.segPair C hC I hI_sub ⋯ u₁ hu₁C hu₁I = LovaszVT.segPair C hC I hI_sub ⋯ u₂ hu₂C hu₂I →
+    have h₁ := ⋯;
+    have r₁ := Classical.choose h₁;
+    have L₁ := Classical.choose ⋯;
+    ∃ p₂, 0 < p₂ ∧ p₂ < L₁ ∧ ∃ (hp₂ : p₂ < (C.rotate r₁).length), (C.rotate r₁)[p₂] = u₂
+@LovaszVT.exists_refined_separator_hit_ge_two : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {G : SimpleGraph V} [DecidableRel G.Adj],
+  LovaszVT.IsKVertexConnected G 3 →
+    ∀ {C₁ C₂ : List V},
+      LovaszVT.IsSimpleCycle G C₁ →
+        LovaszVT.IsSimpleCycle G C₂ →
+          C₁.length = LovaszVT.circumference G →
+            C₂.length = LovaszVT.circumference G →
+              C₁.toFinset ≠ C₂.toFinset →
+                (∀ (D₁ D₂ : List V),
+                    LovaszVT.IsSimpleCycle G D₁ →
+                      LovaszVT.IsSimpleCycle G D₂ →
+                        D₁.length = LovaszVT.circumference G →
+                          D₂.length = LovaszVT.circumference G →
+                            D₁.toFinset ≠ D₂.toFinset →
+                              (C₁.toFinset ∩ C₂.toFinset).card ≤ (D₁.toFinset ∩ D₂.toFinset).card) →
+                  have k := (C₁.toFinset ∩ C₂.toFinset).card;
+                  3 ≤ k ∧
+                    ∃ B,
+                      B.card ≤ LovaszVT.sElem k ∧
+                        ∀ (C₃ : List V),
+                          LovaszVT.IsSimpleCycle G C₃ →
+                            C₃.length = LovaszVT.circumference G → 2 ≤ (B ∩ C₃.toFinset).card
+LovaszVT.ceilSqrt : ℕ → ℕ
+LovaszVT.ceilDiv : ℕ → ℕ → ℕ
+@LovaszVT.le_ceilSqrt_iff : ∀ {m t : ℕ}, LovaszVT.ceilSqrt m ≤ t ↔ m ≤ t * t
+@LovaszVT.le_ceilDiv_iff : ∀ {a b t : ℕ}, 0 < b → (LovaszVT.ceilDiv a b ≤ t ↔ a ≤ b * t)
+LovaszVT.babaiBound : ℕ → ℕ
+LovaszVT.newCand : ℕ → ℕ → ℕ
+LovaszVT.devosCand : ℕ → ℕ → ℕ
+LovaszVT.bNew : ℕ → ℕ
+LovaszVT.bDevos : ℕ → ℕ
+@LovaszVT.five_n3_le_three_t5_of_k_bounds : ∀ {k n t : ℕ},
+  3 ≤ k → k * n ≤ t ^ 2 → 2 * n ≤ LovaszVT.sElem k * t → 5 * n ^ 3 ≤ 3 * t ^ 5
+@LovaszVT.theorem1A_unique_equality_1125 : ∀ {k n t : ℕ},
+  3 ≤ k →
+    1 ≤ n → 1 ≤ t → k * n ≤ t ^ 2 → 2 * n ≤ LovaszVT.sElem k * t → (3 * t ^ 5 = 5 * n ^ 3 ↔ k = 5 ∧ n = 1125 ∧ t = 75)
+LovaszVT.bNew_le_self : ∀ (n : ℕ), LovaszVT.bNew n ≤ n
+@LovaszVT.bNew_le_newCand : ∀ {n k : ℕ}, 3 ≤ k → k ≤ n + 3 → LovaszVT.bNew n ≤ LovaszVT.newCand n k
+@LovaszVT.theorem1A_universal_3c5_ge_5n3 : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V)
+  [DecidableRel G.Adj],
+  G.Connected →
+    LovaszVT.IsVertexTransitive G →
+      3 ≤ Fintype.card V →
+        5 * Fintype.card V ^ 3 ≤ 3 * LovaszVT.circumference G ^ 5 ∧
+          LovaszVT.bNew (Fintype.card V) ≤ LovaszVT.circumference G
+LovaszVT.theorem1A_babai_crossover_64 : (∀ (n : Fin 64), 3 ≤ ↑n → LovaszVT.bNew ↑n = LovaszVT.babaiBound ↑n) ∧
+  LovaszVT.bNew 64 = 15 ∧
+    LovaszVT.babaiBound 64 = 14 ∧
+      LovaszVT.bDevos 444 = 37 ∧
+        LovaszVT.babaiBound 444 = 37 ∧
+          LovaszVT.bDevos 445 = 38 ∧ LovaszVT.babaiBound 445 = 37 ∧ LovaszVT.bNew 1125 = 75 ∧ 3 * 75 ^ 5 = 5 * 1125 ^ 3
+@LovaszVT.CliqueReplacement : {V : Type u_1} → (G : SimpleGraph V) → SimpleGraph G.Dart
+@LovaszVT.TriangleTruncation : {V : Type u_1} → (G : SimpleGraph V) → SimpleGraph G.Dart
+@LovaszVT.instDecidableRelCliqueReplacement : {V : Type u_1} →
+  (G : SimpleGraph V) → [DecidableEq V] → DecidableRel (LovaszVT.CliqueReplacement G).Adj
+@LovaszVT.dartFiber : {V : Type u_1} →
+  {G : SimpleGraph V} → [Fintype V] → [DecidableEq V] → [DecidableRel G.Adj] → V → Finset G.Dart
+@LovaszVT.mem_dartFiber : ∀ {V : Type u_1} {G : SimpleGraph V} [inst : Fintype V] [inst_1 : DecidableEq V]
+  [inst_2 : DecidableRel G.Adj] {v : V} {d : G.Dart}, d ∈ LovaszVT.dartFiber v ↔ d.toProd.1 = v
+@LovaszVT.card_dartFiber : ∀ {V : Type u_1} {G : SimpleGraph V} [inst : Fintype V] [inst_1 : DecidableEq V]
+  [inst_2 : DecidableRel G.Adj] (v : V), (LovaszVT.dartFiber v).card = G.degree v
+@LovaszVT.card_dart_eq_sum_degree : ∀ {V : Type u_1} {G : SimpleGraph V} [inst : Fintype V] [DecidableEq V]
+  [inst_2 : DecidableRel G.Adj], Fintype.card G.Dart = ∑ v, G.degree v
+@LovaszVT.card_dart_of_isKRegular : ∀ {V : Type u_1} {G : SimpleGraph V} [inst : Fintype V] [DecidableEq V]
+  [inst_2 : DecidableRel G.Adj] {d : ℕ}, LovaszVT.IsKRegular G d → Fintype.card G.Dart = d * Fintype.card V
+@LovaszVT.isKRegular_cliqueReplacement : ∀ {V : Type u_1} {G : SimpleGraph V} [inst : Fintype V]
+  [inst_1 : DecidableEq V] [inst_2 : DecidableRel G.Adj] {d : ℕ},
+  LovaszVT.IsKRegular G d → LovaszVT.IsKRegular (LovaszVT.CliqueReplacement G) d
+@LovaszVT.cliqueReplacement_eq_symm_of_fst_ne : ∀ {V : Type u_1} {G : SimpleGraph V} {d₁ d₂ : G.Dart},
+  (LovaszVT.CliqueReplacement G).Adj d₁ d₂ → d₁.toProd.1 ≠ d₂.toProd.1 → d₂ = d₁.symm
+@LovaszVT.adj_fst_of_cliqueReplacement_adj : ∀ {V : Type u_1} {G : SimpleGraph V} {d₁ d₂ : G.Dart},
+  (LovaszVT.CliqueReplacement G).Adj d₁ d₂ → d₁.toProd.1 ≠ d₂.toProd.1 → G.Adj d₁.toProd.1 d₂.toProd.1
+@LovaszVT.consDartRun : {V : Type u_1} →
+  [DecidableEq V] → {G : SimpleGraph V} → G.Dart → List (List G.Dart) → List (List G.Dart)
+@LovaszVT.dartRuns : {V : Type u_1} → [DecidableEq V] → {G : SimpleGraph V} → List G.Dart → List (List G.Dart)
+@LovaszVT.consDartRun_flatten : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V} (d : G.Dart)
+  (R : List (List G.Dart)), (LovaszVT.consDartRun d R).flatten = d :: R.flatten
+@LovaszVT.dartRuns_flatten : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V} (L : List G.Dart),
+  (LovaszVT.dartRuns L).flatten = L
+@LovaszVT.dartRuns_ne_nil_of_mem : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V} {L grp : List G.Dart},
+  grp ∈ LovaszVT.dartRuns L → grp ≠ []
+@LovaszVT.dartRuns_const_fst : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V} {L grp : List G.Dart},
+  grp ∈ LovaszVT.dartRuns L → ∀ d₁ ∈ grp, ∀ d₂ ∈ grp, d₁.toProd.1 = d₂.toProd.1
+@LovaszVT.dartRunVerts : {V : Type u_1} → [DecidableEq V] → {G : SimpleGraph V} → List G.Dart → List V
+@LovaszVT.dartRunVerts_length : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V} (L : List G.Dart),
+  (LovaszVT.dartRunVerts L).length = (LovaszVT.dartRuns L).length
+@LovaszVT.dartRunVerts_getElem : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V} (L : List G.Dart) (i : ℕ)
+  (hi : i < (LovaszVT.dartRuns L).length), (LovaszVT.dartRunVerts L)[i] = ((LovaszVT.dartRuns L)[i].head ⋯).toProd.1
+@LovaszVT.dartRuns_adj_fst_ne : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V} (L : List G.Dart) (i : ℕ)
+  (hi : i + 1 < (LovaszVT.dartRuns L).length),
+  ((LovaszVT.dartRuns L)[i].getLast ⋯).toProd.1 ≠ ((LovaszVT.dartRuns L)[i + 1].head ⋯).toProd.1
+@LovaszVT.flatten_getElem_of_runs : ∀ {V : Type u_1} {G : SimpleGraph V} {R : List (List G.Dart)} (i : ℕ)
+  (hi : i < R.length) (j : ℕ) (hj : j < R[i].length),
+  ∃ (hlt : (List.take i R).flatten.length + j < R.flatten.length),
+    R.flatten[(List.take i R).flatten.length + j] = R[i][j]
+@LovaszVT.dartRuns_offset_step : ∀ {V : Type u_1} {G : SimpleGraph V} {R : List (List G.Dart)} (i : ℕ)
+  (hi : i < R.length), (List.take (i + 1) R).flatten.length = (List.take i R).flatten.length + R[i].length
+@LovaszVT.dartRuns_boundary_adj_in_path : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V} {L : List G.Dart},
+  LovaszVT.IsSimplePath (LovaszVT.CliqueReplacement G) L →
+    ∀ (i : ℕ) (hi : i + 1 < (LovaszVT.dartRuns L).length),
+      (LovaszVT.CliqueReplacement G).Adj ((LovaszVT.dartRuns L)[i].getLast ⋯) ((LovaszVT.dartRuns L)[i + 1].head ⋯)
+@LovaszVT.dartRuns_interior_length_ge_two : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V}
+  {L : List G.Dart},
+  LovaszVT.IsSimplePath (LovaszVT.CliqueReplacement G) L →
+    ∀ (i : ℕ), 0 < i → ∀ (hi1 : i + 1 < (LovaszVT.dartRuns L).length), 2 ≤ (LovaszVT.dartRuns L)[i].length
+@LovaszVT.dartRuns_cycle_length_ge_two : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V} {C : List G.Dart}
+  (hC : LovaszVT.IsSimpleCycle (LovaszVT.CliqueReplacement G) C),
+  C[C.length - 1].toProd.1 ≠ C[0].toProd.1 →
+    ∀ (i : ℕ) (hi : i < (LovaszVT.dartRuns C).length), 2 ≤ (LovaszVT.dartRuns C)[i].length
+@LovaszVT.cubic_truncation_cycle_lift : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  [inst_2 : DecidableRel G.Adj],
+  LovaszVT.IsCubic G →
+    ∀ {L : List V},
+      LovaszVT.IsSimpleCycle G L → LovaszVT.HasCycleOfLength (LovaszVT.TriangleTruncation G) (3 * L.length)
+@LovaszVT.cubic_truncation_cycle_proj : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  [inst_2 : DecidableRel G.Adj],
+  LovaszVT.IsCubic G →
+    ∀ {C : List G.Dart},
+      LovaszVT.IsSimpleCycle (LovaszVT.TriangleTruncation G) C →
+        3 < C.length → ∃ W, LovaszVT.IsSimpleCycle G W ∧ C.length ≤ 3 * W.length
+@LovaszVT.cubic_truncation_circumference_eq_three_mul : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] [Nonempty V],
+  LovaszVT.IsCubic G → LovaszVT.circumference (LovaszVT.TriangleTruncation G) = 3 * LovaszVT.circumference G
+@LovaszVT.cubic_truncation_isHamiltonian_iff : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  [inst_2 : DecidableRel G.Adj] [Nonempty V],
+  LovaszVT.IsCubic G → (LovaszVT.IsHamiltonian (LovaszVT.TriangleTruncation G) ↔ LovaszVT.IsHamiltonian G)
+@LovaszVT.cubic_truncation_path_lift : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  [inst_2 : DecidableRel G.Adj],
+  LovaszVT.IsCubic G →
+    ∀ {P : List V}, LovaszVT.IsSimplePath G P → LovaszVT.HasPathOfLength (LovaszVT.TriangleTruncation G) (3 * P.length)
+@LovaszVT.cubic_truncation_path_proj : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  [inst_2 : DecidableRel G.Adj],
+  LovaszVT.IsCubic G →
+    ∀ {P' : List G.Dart},
+      LovaszVT.IsSimplePath (LovaszVT.TriangleTruncation G) P' →
+        ∃ W, LovaszVT.IsSimplePath G W ∧ P'.length ≤ 3 * W.length
+@LovaszVT.cubic_truncation_longestPathOrder_eq_three_mul : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] [Nonempty V],
+  LovaszVT.IsCubic G → LovaszVT.longestPathOrder (LovaszVT.TriangleTruncation G) = 3 * LovaszVT.longestPathOrder G
+@LovaszVT.cubic_truncation_isTraceable_iff : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  [inst_2 : DecidableRel G.Adj] [Nonempty V],
+  LovaszVT.IsCubic G → (LovaszVT.IsTraceable (LovaszVT.TriangleTruncation G) ↔ LovaszVT.IsTraceable G)
+@LovaszVT.AllEvenDegree : {V : Type u_1} → [Fintype V] → SimpleGraph V → Prop
+@LovaszVT.IsSupereulerian : {V : Type u_1} → [Fintype V] → SimpleGraph V → Prop
+@LovaszVT.allEvenDegree_iff : ∀ {V : Type u_1} [inst : Fintype V] (H : SimpleGraph V) [inst_1 : DecidableRel H.Adj],
+  LovaszVT.AllEvenDegree H ↔ ∀ (v : V), Even (H.degree v)
+@LovaszVT.exists_nonnil_closed_trail_at : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {H : SimpleGraph V}
+  [inst_2 : DecidableRel H.Adj], (∀ (v : V), Even (H.degree v)) → ∀ {u : V}, 0 < H.degree u → ∃ q, q.IsTrail ∧ ¬q.Nil
+@LovaszVT.exists_eulerian_circuit : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {H : SimpleGraph V}
+  [inst_2 : DecidableRel H.Adj], H.Connected → (∀ (v : V), Even (H.degree v)) → ∀ (u₀ : V), ∃ p, p.IsEulerian
+@LovaszVT.cliqueReplacement_hamiltonian_iff_supereulerian : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] {d : ℕ},
+  3 ≤ d →
+    LovaszVT.IsKRegular G d →
+      2 ≤ Fintype.card V → (LovaszVT.IsHamiltonian (LovaszVT.CliqueReplacement G) ↔ LovaszVT.IsSupereulerian G)
+@LovaszVT.cliqueReplacement_even_regular_hamiltonian : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] {m : ℕ},
+  2 ≤ m → G.Connected → LovaszVT.IsKRegular G (2 * m) → LovaszVT.IsHamiltonian (LovaszVT.CliqueReplacement G)
+@LovaszVT.edgeBoundary : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Finset V → Finset (Sym2 V)
+@LovaszVT.IsKEdgeCutConnected : {V : Type u_1} →
+  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → Prop
+@LovaszVT.mem_edgeBoundary_mk : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V}
+  [inst_2 : DecidableRel G.Adj] {A : Finset V} {u v : V},
+  s(u, v) ∈ LovaszVT.edgeBoundary G A ↔ G.Adj u v ∧ (u ∈ A ∧ v ∉ A ∨ v ∈ A ∧ u ∉ A)
+@LovaszVT.edgeBoundary_compl : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V}
+  [inst_2 : DecidableRel G.Adj] (A : Finset V), LovaszVT.edgeBoundary G (Finset.univ \ A) = LovaszVT.edgeBoundary G A
+@LovaszVT.edgeBoundary_singleton : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V}
+  [inst_2 : DecidableRel G.Adj] (v : V), (LovaszVT.edgeBoundary G {v}).card = G.degree v
+@LovaszVT.edgeBoundary_image_iso : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V}
+  [inst_2 : DecidableRel G.Adj] (σ : G ≃g G) (A : Finset V),
+  (LovaszVT.edgeBoundary G (Finset.image (⇑σ) A)).card = (LovaszVT.edgeBoundary G A).card
+@LovaszVT.edgeBoundary_submodular : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V}
+  [inst_2 : DecidableRel G.Adj] (A B : Finset V),
+  (LovaszVT.edgeBoundary G (A ∩ B)).card + (LovaszVT.edgeBoundary G (A ∪ B)).card ≤
+    (LovaszVT.edgeBoundary G A).card + (LovaszVT.edgeBoundary G B).card
+@LovaszVT.sum_sdiff_neighbors_eq_edgeBoundary : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] (A : Finset V),
+  ∑ a ∈ A, (G.neighborFinset a \ A).card = (LovaszVT.edgeBoundary G A).card
+@LovaszVT.mader_vt_edge_connectivity : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V}
+  [inst_2 : DecidableRel G.Adj] {d : ℕ},
+  G.Connected → LovaszVT.IsVertexTransitive G → LovaszVT.IsKRegular G d → LovaszVT.IsKEdgeCutConnected G d
+@LovaszVT.OnFundPath : {V : Type u_1} → SimpleGraph V → Sym2 V → Sym2 V → Prop
+@LovaszVT.reachable_deleteEdges_of_not_onFundPath : ∀ {V : Type u_1} {T : SimpleGraph V},
+  T.IsAcyclic →
+    ∀ {u v : V},
+      T.Reachable u v →
+        ∀ {S : Set (Sym2 V)}, (∀ f ∈ S, ¬LovaszVT.OnFundPath T s(u, v) f) → (T.deleteEdges S).Reachable u v
+@LovaszVT.acyclic_chordless_swap : ∀ {V : Type u_1} {T : SimpleGraph V},
+  T.IsAcyclic →
+    ∀ {q : ℕ} (a b : Fin q → Sym2 V),
+      (∀ (j : Fin q), ¬(a j).IsDiag) →
+        (∀ (j : Fin q), LovaszVT.OnFundPath T (a j) (b j)) →
+          (∀ (j l : Fin q), ↑j < ↑l → ¬LovaszVT.OnFundPath T (a j) (b l)) →
+            have T' := T.deleteEdges (Set.range b) ⊔ SimpleGraph.fromEdgeSet (Set.range a);
+            T'.IsAcyclic ∧ ∀ (u v : V), T'.Reachable u v → T.Reachable u v
+@LovaszVT.card_edgeFinset_acyclic_eq : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (T : SimpleGraph V)
+  [inst_2 : DecidableRel T.Adj], T.IsAcyclic → T.edgeFinset.card + Nat.card T.ConnectedComponent = Fintype.card V
+@LovaszVT.exists_two_edge_disjoint_spanning_trees : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  [Nonempty V] (G : SimpleGraph V) [inst_3 : DecidableRel G.Adj],
+  LovaszVT.IsKEdgeCutConnected G 4 → ∃ T₁ T₂, T₁ ≤ G ∧ T₂ ≤ G ∧ T₁.IsTree ∧ T₂.IsTree ∧ Disjoint T₁.edgeSet T₂.edgeSet
+@LovaszVT.jaeger_supereulerian_of_two_spanning_trees : ∀ {V : Type u_1} [inst : Fintype V] {G T₁ T₂ : SimpleGraph V},
+  T₁ ≤ G → T₂ ≤ G → T₁.IsTree → T₂.IsTree → Disjoint T₁.edgeSet T₂.edgeSet → LovaszVT.IsSupereulerian G
+@LovaszVT.vt_deg_ge_four_cliqueReplacement_hamiltonian : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] {d : ℕ},
+  4 ≤ d →
+    G.Connected →
+      LovaszVT.IsVertexTransitive G → LovaszVT.IsKRegular G d → LovaszVT.IsHamiltonian (LovaszVT.CliqueReplacement G)
+LovaszVT.gpAdjBool : (n : ℕ) → ℕ → Fin (2 * n) → Fin (2 * n) → Bool
+LovaszVT.gpAdjBool_symm : ∀ (n k : ℕ) (u v : Fin (2 * n)), LovaszVT.gpAdjBool n k u v = LovaszVT.gpAdjBool n k v u
+LovaszVT.gpAdjBool_irrefl : ∀ (n k : ℕ) (u : Fin (2 * n)), LovaszVT.gpAdjBool n k u u = false
+LovaszVT.GenPetersen : (n : ℕ) → ℕ → SimpleGraph (Fin (2 * n))
+LovaszVT.instDecidableRelGenPetersen : (n k : ℕ) → DecidableRel (LovaszVT.GenPetersen n k).Adj
+@LovaszVT.gpAdjBool_outer_outer : ∀ {n k : ℕ} {u v : Fin (2 * n)},
+  ↑u ≠ ↑v → ↑u < n → ↑v < n → (LovaszVT.gpAdjBool n k u v = true ↔ (↑u + 1) % n = ↑v ∨ (↑v + 1) % n = ↑u)
+@LovaszVT.gpAdjBool_outer_inner : ∀ {n k : ℕ} {u v : Fin (2 * n)},
+  ↑u < n → n ≤ ↑v → (LovaszVT.gpAdjBool n k u v = true ↔ ↑u + n = ↑v)
+@LovaszVT.gpAdjBool_inner_outer : ∀ {n k : ℕ} {u v : Fin (2 * n)},
+  n ≤ ↑u → ↑v < n → (LovaszVT.gpAdjBool n k u v = true ↔ ↑v + n = ↑u)
+@LovaszVT.gpAdjBool_inner_inner : ∀ {n k : ℕ} {u v : Fin (2 * n)},
+  ↑u ≠ ↑v →
+    n ≤ ↑u → n ≤ ↑v → (LovaszVT.gpAdjBool n k u v = true ↔ (↑u - n + k) % n = ↑v - n ∨ (↑v - n + k) % n = ↑u - n)
+@LovaszVT.genPetersen_isCubic : ∀ {n k : ℕ}, 3 ≤ n → 1 ≤ k → 2 * k < n → LovaszVT.IsCubic (LovaszVT.GenPetersen n k)
+LovaszVT.genPetersen_alspach_iso : (m : ℕ) →
+  LovaszVT.GenPetersen (6 * m + 5) 2 ≃g LovaszVT.GenPetersen (6 * m + 5) (3 * m + 2)
+LovaszVT.gp_fgw_alspach_arithmetic_collision : ∀ (m : ℕ),
+  have n := 6 * m + 5;
+  n ≠ 10 ∧ (2 ^ 2 % n = 1 ∨ 2 ^ 2 % n = n - 1 ↔ m = 0) ∧ ((3 * m + 2) ^ 2 % n = 1 ∨ (3 * m + 2) ^ 2 % n = n - 1 ↔ m = 0)
+LovaszVT.Petersen : SimpleGraph (Fin 10)
+LovaszVT.petersen_isCubic : LovaszVT.IsCubic LovaszVT.Petersen
+LovaszVT.petersenAutFn : Fin 10 → Fin 10 → Fin 10
+LovaszVT.petersenAutFn_inj : ∀ (i : Fin 10), Function.Injective (LovaszVT.petersenAutFn i)
+LovaszVT.petersenAutFn_adj : ∀ (i u v : Fin 10),
+  LovaszVT.gpAdjBool 5 2 (LovaszVT.petersenAutFn i u) (LovaszVT.petersenAutFn i v) = LovaszVT.gpAdjBool 5 2 u v
+LovaszVT.petersenAutFn_zero : ∀ (i : Fin 10), LovaszVT.petersenAutFn i 0 = i
+LovaszVT.petersenAut : Fin 10 → LovaszVT.Petersen ≃g LovaszVT.Petersen
+LovaszVT.petersen_isVertexTransitive : LovaszVT.IsVertexTransitive LovaszVT.Petersen
+LovaszVT.petersen_connected : LovaszVT.Petersen.Connected
+LovaszVT.petersen_girth_five : (∀ (a b c : Fin 10),
+    ¬(LovaszVT.Petersen.Adj a b ∧ LovaszVT.Petersen.Adj b c ∧ LovaszVT.Petersen.Adj c a)) ∧
+  (∀ (a b c d : Fin 10),
+      a ≠ c →
+        b ≠ d →
+          ¬(LovaszVT.Petersen.Adj a b ∧
+              LovaszVT.Petersen.Adj b c ∧ LovaszVT.Petersen.Adj c d ∧ LovaszVT.Petersen.Adj d a)) ∧
+    LovaszVT.HasCycleOfLength LovaszVT.Petersen 5
+LovaszVT.petersen_not_hamiltonian : ¬LovaszVT.IsHamiltonian LovaszVT.Petersen
+LovaszVT.petersen_circumference_eq_nine : LovaszVT.circumference LovaszVT.Petersen = 9
+LovaszVT.petersen_longestPathOrder_eq_ten : LovaszVT.longestPathOrder LovaszVT.Petersen = 10
+LovaszVT.truncPetersen_invariants : Fintype.card LovaszVT.Petersen.Dart = 30 ∧
+  LovaszVT.circumference (LovaszVT.TriangleTruncation LovaszVT.Petersen) = 27 ∧
+    ¬LovaszVT.IsHamiltonian (LovaszVT.TriangleTruncation LovaszVT.Petersen) ∧
+      LovaszVT.longestPathOrder (LovaszVT.TriangleTruncation LovaszVT.Petersen) = 30 ∧
+        LovaszVT.IsTraceable (LovaszVT.TriangleTruncation LovaszVT.Petersen)
+LovaszVT.s5_involution_fixes_pair : ∀ (σ : Equiv.Perm (Fin 5)),
+  σ * σ = 1 → σ ≠ 1 → ∃ s, s.card = 2 ∧ Finset.image (⇑σ) s = s
+LovaszVT.s5_no_regular_subgroup_order_10 : ∀ (R : Subgroup (Equiv.Perm (Fin 5))),
+  Nat.card ↥R = 10 → ¬∀ σ ∈ R, σ ≠ 1 → ∀ (s : Finset (Fin 5)), s.card = 2 → Finset.image (⇑σ) s ≠ s
+LovaszVT.s5_no_subgroup_order_30 : ∀ (R : Subgroup (Equiv.Perm (Fin 5))), Nat.card ↥R ≠ 30
+@LovaszVT.group336_no_subgroup_order_28_or_84 : ∀ {G : Type u_1} [inst : Group G] [inst_1 : Fintype G],
+  Fintype.card G = 336 →
+    (∀ (P : Sylow 7 G), Nat.card ↥(Subgroup.normalizer ↑↑P) = 42) →
+      ∀ (R : Subgroup G), Nat.card ↥R ≠ 28 ∧ Nat.card ↥R ≠ 84
+LovaszVT.petersenEdgeList : Fin 15 → Fin 10 × Fin 10
+LovaszVT.lpAdjBool : Fin 15 → Fin 15 → Bool
+LovaszVT.lpAdjBool_symm : ∀ (i j : Fin 15), LovaszVT.lpAdjBool i j = LovaszVT.lpAdjBool j i
+LovaszVT.lpAdjBool_irrefl : ∀ (i : Fin 15), LovaszVT.lpAdjBool i i = false
+LovaszVT.LinePetersen : SimpleGraph (Fin 15)
+LovaszVT.instDecidableRelLinePetersen : DecidableRel LovaszVT.LinePetersen.Adj
+LovaszVT.linePetersen_isKRegular_four : LovaszVT.IsKRegular LovaszVT.LinePetersen 4
+LovaszVT.lpAutFn : Fin 15 → Fin 15 → Fin 15
+LovaszVT.lpAutFn_inj : ∀ (i : Fin 15), Function.Injective (LovaszVT.lpAutFn i)
+LovaszVT.lpAutFn_adj : ∀ (i u v : Fin 15),
+  LovaszVT.lpAdjBool (LovaszVT.lpAutFn i u) (LovaszVT.lpAutFn i v) = LovaszVT.lpAdjBool u v
+LovaszVT.lpAutFn_zero : ∀ (i : Fin 15), LovaszVT.lpAutFn i 0 = i
+LovaszVT.lpAut : Fin 15 → LovaszVT.LinePetersen ≃g LovaszVT.LinePetersen
+LovaszVT.linePetersen_isVertexTransitive : LovaszVT.IsVertexTransitive LovaszVT.LinePetersen
+LovaszVT.lpHamCycle : List (Fin 15)
+LovaszVT.linePetersen_isHamiltonian : LovaszVT.IsHamiltonian LovaszVT.LinePetersen
+LovaszVT.linePetersen_circumference_eq_15 : LovaszVT.circumference LovaszVT.LinePetersen = 15
+LovaszVT.linePetersen_connected : LovaszVT.LinePetersen.Connected
+LovaszVT.lpHamPathFromZero : Fin 15 → List (Fin 15)
+LovaszVT.linePetersen_hamilton_connected : ∀ (u v : Fin 15),
+  u ≠ v →
+    ∃ P, LovaszVT.IsSimplePath LovaszVT.LinePetersen P ∧ P.length = 15 ∧ ∃ (h : P ≠ []), P.head h = u ∧ P.getLast h = v
+LovaszVT.lpNbrs : Fin 15 → List (Fin 15)
+LovaszVT.lpNbrs_nodup : ∀ (v : Fin 15), (LovaszVT.lpNbrs v).Nodup
+LovaszVT.mem_lpNbrs_iff : ∀ (u w : Fin 15), w ∈ LovaszVT.lpNbrs u ↔ LovaszVT.LinePetersen.Adj u w
+LovaszVT.Vis15 : Type
+LovaszVT.Vis15.get : LovaszVT.Vis15 → Fin 15 → Bool
+LovaszVT.Vis15.set : LovaszVT.Vis15 → Fin 15 → LovaszVT.Vis15
+LovaszVT.visEmpty : LovaszVT.Vis15
+LovaszVT.Vis15.get_empty : ∀ (v : Fin 15), LovaszVT.visEmpty.get v = false
+LovaszVT.Vis15.get_set_self : ∀ (m : LovaszVT.Vis15) (v : Fin 15), (m.set v).get v = true
+LovaszVT.Vis15.get_set_ne : ∀ (m : LovaszVT.Vis15) {v w : Fin 15}, w ≠ v → (m.set v).get w = m.get w
+LovaszVT.lpDfs : Fin 15 → ℕ → Fin 15 → LovaszVT.Vis15 → List (List (Fin 15))
+LovaszVT.lpDfs_head? : ∀ (t : Fin 15) (k : ℕ) (u : Fin 15) (vis : LovaszVT.Vis15) {P : List (Fin 15)},
+  P ∈ LovaszVT.lpDfs t k u vis → P.head? = some u
+LovaszVT.lpDfs_nodup : ∀ (t : Fin 15) (k : ℕ) (u : Fin 15) (vis : LovaszVT.Vis15), (LovaszVT.lpDfs t k u vis).Nodup
+LovaszVT.mem_lpDfs_iff : ∀ (t : Fin 15) (k : ℕ) (u : Fin 15) (vis : LovaszVT.Vis15),
+  vis.get u = true →
+    vis.get t = false →
+      ∀ (P : List (Fin 15)),
+        P ∈ LovaszVT.lpDfs t k u vis ↔
+          LovaszVT.IsSimplePath LovaszVT.LinePetersen P ∧
+            P.length = k + 2 ∧ P.head? = some u ∧ P.getLast? = some t ∧ ∀ x ∈ P.tail, vis.get x = false
+LovaszVT.IsCanonicalLPHamCycle : List (Fin 15) → Prop
+LovaszVT.IsLPHamCyclePair : Fin 15 → Fin 15 → List (Fin 15) → Prop
+@LovaszVT.isLPHamCyclePair_iff_mem_dfs : ∀ {s t : Fin 15},
+  LovaszVT.LinePetersen.Adj 0 s →
+    LovaszVT.LinePetersen.Adj 0 t →
+      s ≠ t →
+        ∀ (C : List (Fin 15)),
+          LovaszVT.IsLPHamCyclePair s t C ↔
+            C ∈ List.map (fun x => 0 :: x) (LovaszVT.lpDfs t 12 s ((LovaszVT.visEmpty.set 0).set s))
+LovaszVT.lpStabFn : Fin 4 → Fin 15 → Fin 15
+LovaszVT.lpStabFn_inj : ∀ (k : Fin 4), Function.Injective (LovaszVT.lpStabFn k)
+LovaszVT.lpStabFn_adj : ∀ (k : Fin 4) (u v : Fin 15),
+  LovaszVT.lpAdjBool (LovaszVT.lpStabFn k u) (LovaszVT.lpStabFn k v) = LovaszVT.lpAdjBool u v
+LovaszVT.lpStabFn_zero : ∀ (k : Fin 4), LovaszVT.lpStabFn k 0 = 0
+LovaszVT.lpStab : Fin 4 → LovaszVT.LinePetersen ≃g LovaszVT.LinePetersen
+LovaszVT.isLPHamCyclePair_map_stab : ∀ (k : Fin 4) {s₁ t₁ s₂ t₂ : Fin 15},
+  LovaszVT.lpStabFn k s₁ = s₂ →
+    LovaszVT.lpStabFn k t₁ = t₂ →
+      ∀ (C : List (Fin 15)),
+        LovaszVT.IsLPHamCyclePair s₂ t₂ C ↔
+          ∃ D, LovaszVT.IsLPHamCyclePair s₁ t₁ D ∧ List.map (LovaszVT.lpStabFn k) D = C
+LovaszVT.lpPaths12 : List (List (Fin 15))
+LovaszVT.lpPaths13 : List (List (Fin 15))
+LovaszVT.lpPaths12_length : LovaszVT.lpPaths12.length = 32
+LovaszVT.lpPaths13_length : LovaszVT.lpPaths13.length = 24
+LovaszVT.lpCanonicalHamCycles : List (List (Fin 15))
+LovaszVT.lpCycleEdgeFinset : List (Fin 15) → Finset (Sym2 (Fin 15))
+LovaszVT.linePetersen_hamCycle_count_eq_160 : LovaszVT.lpCanonicalHamCycles.length = 160 ∧
+  LovaszVT.lpCanonicalHamCycles.Nodup ∧
+    (LovaszVT.lpPaths12.length = 32 ∧
+        LovaszVT.lpPaths13.length = 24 ∧ 2 * LovaszVT.lpPaths12.length + 4 * LovaszVT.lpPaths13.length = 160) ∧
+      (∀ (C : List (Fin 15)), LovaszVT.IsCanonicalLPHamCycle C ↔ C ∈ LovaszVT.lpCanonicalHamCycles) ∧
+        (List.map LovaszVT.lpCycleEdgeFinset LovaszVT.lpCanonicalHamCycles).toFinset.card = 160 ∧
+          ∀ (C : List (Fin 15)),
+            LovaszVT.IsSimpleCycle LovaszVT.LinePetersen C →
+              C.length = 15 →
+                ∃! C₀, C₀ ∈ LovaszVT.lpCanonicalHamCycles ∧ LovaszVT.lpCycleEdgeFinset C = LovaszVT.lpCycleEdgeFinset C₀
+LovaszVT.coxeterAdjBool : Fin 28 → Fin 28 → Bool
+LovaszVT.coxeterAdjBool_symm : ∀ (u v : Fin 28), LovaszVT.coxeterAdjBool u v = LovaszVT.coxeterAdjBool v u
+LovaszVT.coxeterAdjBool_irrefl : ∀ (u : Fin 28), LovaszVT.coxeterAdjBool u u = false
+LovaszVT.Coxeter : SimpleGraph (Fin 28)
+LovaszVT.instDecidableRelCoxeter : DecidableRel LovaszVT.Coxeter.Adj
+LovaszVT.coxeter_isCubic : LovaszVT.IsCubic LovaszVT.Coxeter
+LovaszVT.coxeterCycle27 : List (Fin 28)
+LovaszVT.coxeterPath28 : List (Fin 28)
+LovaszVT.coxeter_and_truncCoxeter_invariants : Fintype.card LovaszVT.Coxeter.Dart = 84 ∧
+  27 ≤ LovaszVT.circumference LovaszVT.Coxeter ∧
+    81 ≤ LovaszVT.circumference (LovaszVT.TriangleTruncation LovaszVT.Coxeter) ∧
+      (LovaszVT.circumference LovaszVT.Coxeter = 27 →
+          LovaszVT.circumference (LovaszVT.TriangleTruncation LovaszVT.Coxeter) = 81) ∧
+        LovaszVT.IsTraceable LovaszVT.Coxeter ∧ LovaszVT.IsTraceable (LovaszVT.TriangleTruncation LovaszVT.Coxeter)
+LovaszVT.g17AdjBool : Fin 17 → Fin 17 → Bool
+LovaszVT.g17AdjBool_symm : ∀ (u v : Fin 17), LovaszVT.g17AdjBool u v = LovaszVT.g17AdjBool v u
+LovaszVT.g17AdjBool_irrefl : ∀ (u : Fin 17), LovaszVT.g17AdjBool u u = false
+LovaszVT.G17 : SimpleGraph (Fin 17)
+LovaszVT.instDecidableRelG17 : DecidableRel LovaszVT.G17.Adj
+LovaszVT.g17_heals_under_cliqueReplacement : LovaszVT.IsKRegular LovaszVT.G17 4 ∧
+  Fintype.card LovaszVT.G17.Dart = 68 ∧ LovaszVT.IsHamiltonian (LovaszVT.CliqueReplacement LovaszVT.G17)
+LovaszVT.b14AdjBool : Fin 14 → Fin 14 → Bool
+LovaszVT.b14AdjBool_symm : ∀ (u v : Fin 14), LovaszVT.b14AdjBool u v = LovaszVT.b14AdjBool v u
+LovaszVT.b14AdjBool_irrefl : ∀ (u : Fin 14), LovaszVT.b14AdjBool u u = false
+LovaszVT.B14 : SimpleGraph (Fin 14)
+LovaszVT.instDecidableRelB14 : DecidableRel LovaszVT.B14.Adj
+LovaszVT.b14_bridged_not_hamiltonian : LovaszVT.IsKRegular LovaszVT.B14 5 ∧
+  Fintype.card LovaszVT.B14.Dart = 70 ∧
+    ¬LovaszVT.IsSupereulerian LovaszVT.B14 ∧ ¬LovaszVT.IsHamiltonian (LovaszVT.CliqueReplacement LovaszVT.B14)
+@LovaszVT.AutGroup : {V : Type u_1} → SimpleGraph V → Subgroup (Equiv.Perm V)
+@LovaszVT.IsArcTransitive : {V : Type u_1} → SimpleGraph V → Prop
+@LovaszVT.IsCayleyGraph : {V : Type u_1} → SimpleGraph V → Prop
+@LovaszVT.cycleEdgeFinset : {V : Type u_1} → [DecidableEq V] → List V → Finset (Sym2 V)
+@LovaszVT.IsCayleyGraph.exists_subgroup_card_eq : ∀ {V : Type u_1} [inst : Fintype V] [Nonempty V] {G : SimpleGraph V},
+  LovaszVT.IsCayleyGraph G →
+    ∃ R, Nat.card ↥R = Fintype.card V ∧ (∀ (u v : V), ∃ σ ∈ R, ↑σ u = v) ∧ ∀ σ ∈ R, σ ≠ 1 → ∀ (u : V), ↑σ u ≠ u
+@LovaszVT.path_blocks_le_inter_cut_card_add_one : ∀ {V : Type u_1} [inst : DecidableEq V] {G : SimpleGraph V}
+  {S : Finset V} {m : ℕ} (block : V → Fin m),
+  (∀ (u v : V), u ∉ S → v ∉ S → G.Adj u v → block u = block v) →
+    ∀ {P : List V},
+      LovaszVT.IsSimplePath G P → (∀ (b : Fin m), ∃ v ∈ P, v ∉ S ∧ block v = b) → m ≤ (P.toFinset ∩ S).card + 1
+@LovaszVT.path_blocks_le_cut_card_add_one : ∀ {V : Type u_1} [DecidableEq V] {G : SimpleGraph V} {S : Finset V} {m : ℕ}
+  (block : V → Fin m),
+  (∀ (u v : V), u ∉ S → v ∉ S → G.Adj u v → block u = block v) →
+    ∀ {P : List V}, LovaszVT.IsSimplePath G P → (∀ (b : Fin m), ∃ v ∈ P, v ∉ S ∧ block v = b) → m ≤ S.card + 1
+@LovaszVT.cycle_blocks_le_cut_card : ∀ {V : Type u_1} [DecidableEq V] {G : SimpleGraph V} {S : Finset V} {m : ℕ},
+  2 ≤ m →
+    ∀ (block : V → Fin m),
+      (∀ (u v : V), u ∉ S → v ∉ S → G.Adj u v → block u = block v) →
+        ∀ {C : List V}, LovaszVT.IsSimpleCycle G C → (∀ (b : Fin m), ∃ v ∈ C, v ∉ S ∧ block v = b) → m ≤ S.card
+LovaszVT.theorem1A_devos_crossover_445 : (∀ (n : Fin 445), 3 ≤ ↑n → LovaszVT.bDevos ↑n = LovaszVT.babaiBound ↑n) ∧
+  LovaszVT.bDevos 445 = 38 ∧ LovaszVT.babaiBound 445 = 37
+LovaszVT.genPetersen_adj_iff : ∀ (n k : ℕ) (u v : Fin (2 * n)),
+  (LovaszVT.GenPetersen n k).Adj u v ↔ LovaszVT.gpAdjBool n k u v = true
+LovaszVT.linePetersen_adj_iff : ∀ (i j : Fin 15), LovaszVT.LinePetersen.Adj i j ↔ LovaszVT.lpAdjBool i j = true
+LovaszVT.coxeter_adj_iff : ∀ (u v : Fin 28), LovaszVT.Coxeter.Adj u v ↔ LovaszVT.coxeterAdjBool u v = true
+LovaszVT.g17_adj_iff : ∀ (u v : Fin 17), LovaszVT.G17.Adj u v ↔ LovaszVT.g17AdjBool u v = true
+LovaszVT.b14_adj_iff : ∀ (u v : Fin 14), LovaszVT.B14.Adj u v ↔ LovaszVT.b14AdjBool u v = true
+@LovaszVT.cliqueReplacement_same_fiber_iff_common_neighbor : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj],
+  (∀ (v : V), 3 ≤ G.degree v) →
+    ∀ {d₁ d₂ : G.Dart},
+      (LovaszVT.CliqueReplacement G).Adj d₁ d₂ →
+        (d₁.toProd.1 = d₂.toProd.1 ↔
+          ∃ w, (LovaszVT.CliqueReplacement G).Adj d₁ w ∧ (LovaszVT.CliqueReplacement G).Adj d₂ w)
+@LovaszVT.cliqueReplacement_aut_preserves_fst : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  [inst_2 : DecidableRel G.Adj],
+  (∀ (v : V), 3 ≤ G.degree v) →
+    ∀ (φ : ↥(LovaszVT.AutGroup (LovaszVT.CliqueReplacement G))) {d₁ d₂ : G.Dart},
+      d₁.toProd.1 = d₂.toProd.1 → (↑φ d₁).toProd.1 = (↑φ d₂).toProd.1
+@LovaszVT.cliqueReplacement_aut_map_symm : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  [inst_2 : DecidableRel G.Adj],
+  (∀ (v : V), 3 ≤ G.degree v) →
+    ∀ (φ : ↥(LovaszVT.AutGroup (LovaszVT.CliqueReplacement G))) (d : G.Dart), ↑φ d.symm = (↑φ d).symm
+@LovaszVT.cliqueReplacementLiftDart : {V : Type u_1} → {G : SimpleGraph V} → ↥(LovaszVT.AutGroup G) → G.Dart → G.Dart
+@LovaszVT.cliqueReplacementLiftAut : {V : Type u_1} →
+  {G : SimpleGraph V} → ↥(LovaszVT.AutGroup G) → ↥(LovaszVT.AutGroup (LovaszVT.CliqueReplacement G))
+@LovaszVT.cliqueReplacementAutEquiv : {V : Type u_1} →
+  [inst : Fintype V] →
+    [DecidableEq V] →
+      {G : SimpleGraph V} →
+        [inst_2 : DecidableRel G.Adj] →
+          (∀ (v : V), 3 ≤ G.degree v) → ↥(LovaszVT.AutGroup (LovaszVT.CliqueReplacement G)) ≃* ↥(LovaszVT.AutGroup G)
+@LovaszVT.cliqueReplacementAutEquiv_symm_eq : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] (hdeg : ∀ (v : V), 3 ≤ G.degree v) (σ : ↥(LovaszVT.AutGroup G)),
+  (LovaszVT.cliqueReplacementAutEquiv hdeg).symm σ = LovaszVT.cliqueReplacementLiftAut σ
+@LovaszVT.cliqueReplacement_aut_equiv : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V}
+  [inst_2 : DecidableRel G.Adj],
+  (∀ (v : V), 3 ≤ G.degree v) → Nonempty (↥(LovaszVT.AutGroup (LovaszVT.CliqueReplacement G)) ≃* ↥(LovaszVT.AutGroup G))
+@LovaszVT.cliqueReplacement_isVertexTransitive_iff_isArcTransitive : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj],
+  (∀ (v : V), 3 ≤ G.degree v) →
+    (LovaszVT.IsVertexTransitive (LovaszVT.CliqueReplacement G) ↔ LovaszVT.IsArcTransitive G)
+@LovaszVT.cliqueReplacement_not_cayley_of_no_subgroup : ∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V]
+  {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] [Nonempty V],
+  (∀ (v : V), 3 ≤ G.degree v) →
+    (∀ (R : Subgroup ↥(LovaszVT.AutGroup G)), Nat.card ↥R ≠ Fintype.card G.Dart) →
+      ¬LovaszVT.IsCayleyGraph (LovaszVT.CliqueReplacement G)
+LovaszVT.g17Lobe : Fin 17 → Fin 3
+LovaszVT.g17Cycle12 : List (Fin 17)
+LovaszVT.g17_not_hamiltonian : ¬LovaszVT.IsHamiltonian LovaszVT.G17
+LovaszVT.g17_circumference_eq_12 : LovaszVT.circumference LovaszVT.G17 = 12
+LovaszVT.g17_nonhamiltonian_heals_under_cliqueReplacement : LovaszVT.IsKRegular LovaszVT.G17 4 ∧
+  LovaszVT.G17.Connected ∧
+    ¬LovaszVT.IsHamiltonian LovaszVT.G17 ∧
+      LovaszVT.circumference LovaszVT.G17 = 12 ∧
+        Fintype.card LovaszVT.G17.Dart = 68 ∧ LovaszVT.IsHamiltonian (LovaszVT.CliqueReplacement LovaszVT.G17)
+LovaszVT.g26AdjBool : Fin 26 → Fin 26 → Bool
+LovaszVT.g26AdjBool_symm : ∀ (u v : Fin 26), LovaszVT.g26AdjBool u v = LovaszVT.g26AdjBool v u
+LovaszVT.g26AdjBool_irrefl : ∀ (u : Fin 26), LovaszVT.g26AdjBool u u = false
+LovaszVT.G26 : SimpleGraph (Fin 26)
+LovaszVT.instDecidableRelG26 : DecidableRel LovaszVT.G26.Adj
+LovaszVT.g26_adj_iff : ∀ (u v : Fin 26), LovaszVT.G26.Adj u v ↔ LovaszVT.g26AdjBool u v = true
+LovaszVT.g26MatchBool : Fin 26 → Fin 26 → Bool
+LovaszVT.H26 : SimpleGraph (Fin 26)
+LovaszVT.instDecidableRelH26 : DecidableRel LovaszVT.H26.Adj
+LovaszVT.g26Lobe : Fin 26 → Fin 4
+LovaszVT.g26_not_traceable : ¬LovaszVT.IsTraceable LovaszVT.G26
+LovaszVT.h26_connected : LovaszVT.H26.Connected
+LovaszVT.g26_nontraceable_heals_under_cliqueReplacement : LovaszVT.IsKRegular LovaszVT.G26 5 ∧
+  LovaszVT.G26.Connected ∧
+    ¬LovaszVT.IsTraceable LovaszVT.G26 ∧
+      LovaszVT.IsSupereulerian LovaszVT.G26 ∧
+        Fintype.card LovaszVT.G26.Dart = 130 ∧ LovaszVT.IsHamiltonian (LovaszVT.CliqueReplacement LovaszVT.G26)
+LovaszVT.coxShiftFn : Fin 7 → Fin 28 → Fin 28
+LovaszVT.coxShiftFn_inj : ∀ (b : Fin 7), Function.Injective (LovaszVT.coxShiftFn b)
+LovaszVT.coxShiftFn_adj : ∀ (b : Fin 7) (u v : Fin 28),
+  LovaszVT.coxeterAdjBool (LovaszVT.coxShiftFn b u) (LovaszVT.coxShiftFn b v) = LovaszVT.coxeterAdjBool u v
+LovaszVT.coxShiftIso : Fin 7 → LovaszVT.Coxeter ≃g LovaszVT.Coxeter
+LovaszVT.coxScaleFn : Fin 6 → Fin 28 → Fin 28
+LovaszVT.coxScaleFn_inj : ∀ (a : Fin 6), Function.Injective (LovaszVT.coxScaleFn a)
+LovaszVT.coxScaleFn_adj : ∀ (a : Fin 6) (u v : Fin 28),
+  LovaszVT.coxeterAdjBool (LovaszVT.coxScaleFn a u) (LovaszVT.coxScaleFn a v) = LovaszVT.coxeterAdjBool u v
+LovaszVT.coxScaleIso : Fin 6 → LovaszVT.Coxeter ≃g LovaszVT.Coxeter
+LovaszVT.coxMiss : Fin 64 → Fin 7 → Fin 3
+LovaszVT.coxRingVert : Fin 3 → ℕ → Fin 7
+LovaszVT.coxRingNode : Fin 3 → ℕ → Fin 28
+LovaszVT.coxRingStart : Fin 64 → Fin 3 → ℕ
+LovaszVT.coxRingEdge : Fin 64 → Fin 3 → ℕ → ℕ → Bool
+LovaszVT.coxRingValid : Fin 64 → Fin 3 → Bool
+LovaszVT.coxTwoFactorValid : Fin 64 → Bool
+LovaszVT.coxTwoFactorAdj : Fin 64 → Fin 28 → Fin 28 → Bool
+LovaszVT.coxCut : Fin 64 → Fin 28 → Bool
+LovaszVT.coxCut_valid : ∀ (mask : Fin 64),
+  LovaszVT.coxTwoFactorValid mask = true →
+    LovaszVT.coxCut mask 0 = true ∧
+      (∃ w, LovaszVT.coxCut mask w = false) ∧
+        ∀ (u v : Fin 28), LovaszVT.coxTwoFactorAdj mask u v = true → LovaszVT.coxCut mask u = LovaszVT.coxCut mask v
+LovaszVT.coxRingNode_nbrs : ∀ (r : Fin 3) (t : Fin 7) (w : Fin 28),
+  LovaszVT.Coxeter.Adj (LovaszVT.coxRingNode r ↑t) w ↔
+    w = ⟨21 + ↑(LovaszVT.coxRingVert r ↑t), ⋯⟩ ∨
+      w = LovaszVT.coxRingNode r (↑t + 1) ∨ w = LovaszVT.coxRingNode r (↑t + 6)
+LovaszVT.coxRingNode_mod7 : ∀ (r : Fin 3) (t : ℕ), LovaszVT.coxRingNode r (t % 7) = LovaszVT.coxRingNode r t
+LovaszVT.coxRingVert_mod7 : ∀ (r : Fin 3) (t : ℕ), LovaszVT.coxRingVert r (t % 7) = LovaszVT.coxRingVert r t
+LovaszVT.coxRingNode_three_distinct : ∀ (r : Fin 3) (t : Fin 7),
+  ⟨21 + ↑(LovaszVT.coxRingVert r ↑t), ⋯⟩ ≠ LovaszVT.coxRingNode r (↑t + 1) ∧
+    ⟨21 + ↑(LovaszVT.coxRingVert r ↑t), ⋯⟩ ≠ LovaszVT.coxRingNode r (↑t + 6) ∧
+      LovaszVT.coxRingNode r (↑t + 1) ≠ LovaszVT.coxRingNode r (↑t + 6)
+LovaszVT.coxHub_nbrs : ∀ (i : Fin 7) (w : Fin 28),
+  LovaszVT.Coxeter.Adj ⟨21 + ↑i, ⋯⟩ w ↔ w = ⟨↑i, ⋯⟩ ∨ w = ⟨7 + ↑i, ⋯⟩ ∨ w = ⟨14 + ↑i, ⋯⟩
+LovaszVT.coxRingNode_bijective : ∀ (r : Fin 3) (v : Fin 28), ↑v < 21 → ↑v / 7 = ↑r → ∃ t, LovaszVT.coxRingNode r ↑t = v
+LovaszVT.coxeter_not_hamiltonian : ¬LovaszVT.IsHamiltonian LovaszVT.Coxeter
+LovaszVT.coxeter_circumference_eq_27 : LovaszVT.circumference LovaszVT.Coxeter = 27
+LovaszVT.coxeter_and_truncCoxeter_exact : LovaszVT.IsCubic LovaszVT.Coxeter ∧
+  Fintype.card LovaszVT.Coxeter.Dart = 84 ∧
+    ¬LovaszVT.IsHamiltonian LovaszVT.Coxeter ∧
+      LovaszVT.circumference LovaszVT.Coxeter = 27 ∧
+        LovaszVT.longestPathOrder LovaszVT.Coxeter = 28 ∧
+          LovaszVT.IsTraceable LovaszVT.Coxeter ∧
+            ¬LovaszVT.IsHamiltonian (LovaszVT.TriangleTruncation LovaszVT.Coxeter) ∧
+              LovaszVT.circumference (LovaszVT.TriangleTruncation LovaszVT.Coxeter) = 81 ∧
+                LovaszVT.longestPathOrder (LovaszVT.TriangleTruncation LovaszVT.Coxeter) = 84 ∧
+                  LovaszVT.IsTraceable (LovaszVT.TriangleTruncation LovaszVT.Coxeter)
+LovaszVT.petersenStar : Fin 5 → Finset (Fin 10)
+LovaszVT.petersenPair : Fin 10 → Finset (Fin 5)
+LovaszVT.petersenStar_card : ∀ (a : Fin 5), (LovaszVT.petersenStar a).card = 4
+LovaszVT.petersenStar_indep : ∀ (a : Fin 5),
+  ∀ u ∈ LovaszVT.petersenStar a, ∀ v ∈ LovaszVT.petersenStar a, ¬LovaszVT.Petersen.Adj u v
+LovaszVT.petersenStar_inj : Function.Injective LovaszVT.petersenStar
+LovaszVT.petersenPair_card : ∀ (v : Fin 10), (LovaszVT.petersenPair v).card = 2
+LovaszVT.petersenPair_inj : Function.Injective LovaszVT.petersenPair
+LovaszVT.petersen_quad_is_star : ∀ (u₁ u₂ u₃ u₄ : Fin 10),
+  ↑u₁ < ↑u₂ →
+    ↑u₂ < ↑u₃ →
+      ↑u₃ < ↑u₄ →
+        ¬LovaszVT.Petersen.Adj u₁ u₂ →
+          ¬LovaszVT.Petersen.Adj u₁ u₃ →
+            ¬LovaszVT.Petersen.Adj u₁ u₄ →
+              ¬LovaszVT.Petersen.Adj u₂ u₃ →
+                ¬LovaszVT.Petersen.Adj u₂ u₄ →
+                  ¬LovaszVT.Petersen.Adj u₃ u₄ →
+                    ∃ a, ∀ (x : Fin 10), x = u₁ ∨ x = u₂ ∨ x = u₃ ∨ x = u₄ ↔ x ∈ LovaszVT.petersenStar a
+LovaszVT.petersen_indep4_eq_star : ∀ (S : Finset (Fin 10)),
+  S.card = 4 → (∀ u ∈ S, ∀ v ∈ S, ¬LovaszVT.Petersen.Adj u v) → ∃ a, S = LovaszVT.petersenStar a
+LovaszVT.petersen_aut_image_star : ∀ (σ : ↥(LovaszVT.AutGroup LovaszVT.Petersen)) (a : Fin 5),
+  ∃ b, Finset.image (⇑↑σ) (LovaszVT.petersenStar a) = LovaszVT.petersenStar b
+LovaszVT.petersenStarMap : ↥(LovaszVT.AutGroup LovaszVT.Petersen) → Fin 5 → Fin 5
+LovaszVT.petersenStarMap_spec : ∀ (σ : ↥(LovaszVT.AutGroup LovaszVT.Petersen)) (a : Fin 5),
+  Finset.image (⇑↑σ) (LovaszVT.petersenStar a) = LovaszVT.petersenStar (LovaszVT.petersenStarMap σ a)
+LovaszVT.petersenStarMap_mul : ∀ (σ τ : ↥(LovaszVT.AutGroup LovaszVT.Petersen)) (a : Fin 5),
+  LovaszVT.petersenStarMap (σ * τ) a = LovaszVT.petersenStarMap σ (LovaszVT.petersenStarMap τ a)
+LovaszVT.petersenStarMap_one : ∀ (a : Fin 5), LovaszVT.petersenStarMap 1 a = a
+LovaszVT.petersenAutToS5 : ↥(LovaszVT.AutGroup LovaszVT.Petersen) →* Equiv.Perm (Fin 5)
+LovaszVT.petersenAutToS5_star : ∀ (σ : ↥(LovaszVT.AutGroup LovaszVT.Petersen)) (a : Fin 5),
+  Finset.image (⇑↑σ) (LovaszVT.petersenStar a) = LovaszVT.petersenStar ((LovaszVT.petersenAutToS5 σ) a)
+LovaszVT.petersenAutToS5_pair : ∀ (σ : ↥(LovaszVT.AutGroup LovaszVT.Petersen)) (v : Fin 10),
+  Finset.image (⇑(LovaszVT.petersenAutToS5 σ)) (LovaszVT.petersenPair v) = LovaszVT.petersenPair (↑σ v)
+LovaszVT.petersenAutToS5_injective : Function.Injective ⇑LovaszVT.petersenAutToS5
+LovaszVT.petersen_not_cayley : ¬LovaszVT.IsCayleyGraph LovaszVT.Petersen
+LovaszVT.truncPetersen_not_cayley : ¬LovaszVT.IsCayleyGraph (LovaszVT.TriangleTruncation LovaszVT.Petersen)
+LovaszVT.coxTrans28Fn : Fin 28 → Fin 28 → Fin 28
+LovaszVT.coxStab12Fn : Fin 12 → Fin 28 → Fin 28
+LovaszVT.coxTrans28Fn_inj : ∀ (v : Fin 28), Function.Injective (LovaszVT.coxTrans28Fn v)
+LovaszVT.coxTrans28Fn_adj : ∀ (v x y : Fin 28),
+  LovaszVT.coxeterAdjBool (LovaszVT.coxTrans28Fn v x) (LovaszVT.coxTrans28Fn v y) = LovaszVT.coxeterAdjBool x y
+LovaszVT.coxTrans28Fn_21 : ∀ (v : Fin 28), LovaszVT.coxTrans28Fn v 21 = v
+LovaszVT.coxStab12Fn_inj : ∀ (j : Fin 12), Function.Injective (LovaszVT.coxStab12Fn j)
+LovaszVT.coxStab12Fn_adj : ∀ (j : Fin 12) (x y : Fin 28),
+  LovaszVT.coxeterAdjBool (LovaszVT.coxStab12Fn j x) (LovaszVT.coxStab12Fn j y) = LovaszVT.coxeterAdjBool x y
+LovaszVT.coxStab12Fn_21 : ∀ (j : Fin 12), LovaszVT.coxStab12Fn j 21 = 21
+LovaszVT.coxStab12Fn_triple_inj : ∀ (j₁ j₂ : Fin 12),
+  LovaszVT.coxStab12Fn j₁ 0 = LovaszVT.coxStab12Fn j₂ 0 →
+    LovaszVT.coxStab12Fn j₁ 7 = LovaszVT.coxStab12Fn j₂ 7 →
+      LovaszVT.coxStab12Fn j₁ 1 = LovaszVT.coxStab12Fn j₂ 1 → j₁ = j₂
+LovaszVT.coxTrans28Aut : Fin 28 → ↥(LovaszVT.AutGroup LovaszVT.Coxeter)
+LovaszVT.coxStab12Aut : Fin 12 → ↥(LovaszVT.AutGroup LovaszVT.Coxeter)
+LovaszVT.coxeter_isVertexTransitive : LovaszVT.IsVertexTransitive LovaszVT.Coxeter
+LovaszVT.coxeter_connected : LovaszVT.Coxeter.Connected
+LovaszVT.coxeter_aut_rigidity : ∀ (σ : ↥(LovaszVT.AutGroup LovaszVT.Coxeter)),
+  ↑σ 21 = 21 → ↑σ 0 = 0 → ↑σ 7 = 7 → ↑σ 1 = 1 → σ = 1
+LovaszVT.coxeter_aut_card_eq_336 : Nat.card ↥(LovaszVT.AutGroup LovaszVT.Coxeter) = 336
+LovaszVT.coxShiftAut : Fin 7 → ↥(LovaszVT.AutGroup LovaszVT.Coxeter)
+LovaszVT.coxScaleAut : Fin 6 → ↥(LovaszVT.AutGroup LovaszVT.Coxeter)
+LovaszVT.coxeter_sylow7_normalizer_card_eq_42 : ∀ (P : Sylow 7 ↥(LovaszVT.AutGroup LovaszVT.Coxeter)),
+  Nat.card ↥(Subgroup.normalizer ↑↑P) = 42
+LovaszVT.coxeter_not_cayley : ¬LovaszVT.IsCayleyGraph LovaszVT.Coxeter
+LovaszVT.truncCoxeter_not_cayley : ¬LovaszVT.IsCayleyGraph (LovaszVT.TriangleTruncation LovaszVT.Coxeter)
+LovaszVT.sporadics_not_cayley : ¬LovaszVT.IsCayleyGraph LovaszVT.Petersen ∧
+  ¬LovaszVT.IsCayleyGraph (LovaszVT.TriangleTruncation LovaszVT.Petersen) ∧
+    ¬LovaszVT.IsCayleyGraph LovaszVT.Coxeter ∧ ¬LovaszVT.IsCayleyGraph (LovaszVT.TriangleTruncation LovaszVT.Coxeter)
+LovaszVT.genPetersen_alspach_iso_exists : ∀ (m : ℕ),
+  Nonempty (LovaszVT.GenPetersen (6 * m + 5) 2 ≃g LovaszVT.GenPetersen (6 * m + 5) (3 * m + 2))
+LovaszVT.linePetersen_undirected_hamCycle_card_eq_160 : ∃ S,
+  S.card = 160 ∧
+    ∀ (E : Finset (Sym2 (Fin 15))),
+      E ∈ S ↔ ∃ C, LovaszVT.IsSimpleCycle LovaszVT.LinePetersen C ∧ C.length = 15 ∧ LovaszVT.cycleEdgeFinset C = E
+'LovaszVT.IsVertexTransitive' depends on axioms: [Quot.sound]
+'LovaszVT.IsKRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsCubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsSimpleCycle' does not depend on any axioms
+'LovaszVT.IsSimplePath' does not depend on any axioms
+'LovaszVT.HasCycleOfLength' does not depend on any axioms
+'LovaszVT.HasPathOfLength' does not depend on any axioms
+'LovaszVT.circumference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.longestPathOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsHamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsTraceable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.isKRegular_iff_isRegularOfDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.degree_map_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsVertexTransitive.degree_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsVertexTransitive.exists_isKRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsSimpleCycle.toSimplePath' depends on axioms: [propext, Quot.sound]
+'LovaszVT.IsSimplePath.length_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsSimpleCycle.length_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsSimpleCycle.map_iso' depends on axioms: [propext, Quot.sound]
+'LovaszVT.IsSimplePath.map_iso' depends on axioms: [propext, Quot.sound]
+'LovaszVT.IsSimpleCycle.mono' does not depend on any axioms
+'LovaszVT.IsSimplePath.mono' does not depend on any axioms
+'LovaszVT.IsSimpleCycle.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsSimplePath.reverse' depends on axioms: [propext, Quot.sound]
+'LovaszVT.IsSimpleCycle.reverse' depends on axioms: [propext, Quot.sound]
+'LovaszVT.IsSimplePath.take' depends on axioms: [propext, Quot.sound]
+'LovaszVT.IsSimplePath.drop' depends on axioms: [propext, Quot.sound]
+'LovaszVT.circumference_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.HasCycleOfLength.le_circumference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsSimpleCycle.length_le_circumference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.circumference_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.hasCycleOfLength_circumference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.three_le_circumference_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.isHamiltonian_iff_circumference_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.longestPathOrder_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.HasPathOfLength.le_longestPathOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsSimplePath.length_le_longestPathOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.longestPathOrder_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.one_le_longestPathOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.hasPathOfLength_longestPathOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.circumference_le_longestPathOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.isTraceable_iff_longestPathOrder_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.listToWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.listToWalk_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsSimplePath.exists_walk_isPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsSimplePath.reachable_induce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.Walk.IsPath.toSimplePath' depends on axioms: [propext, Quot.sound]
+'LovaszVT.IsSimpleCycle.reachable_compl_of_inter_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.exists_simpleCycle_of_min_degree_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.three_le_circumference_of_min_degree_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsVertexTransitive.two_le_degree_of_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.isHamiltonian_of_connected_two_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsABPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsABSeparator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsABPath.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsABPath.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.exists_isABPath_of_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsABSeparator.hits_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsABPath.exists_minimal_subpath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.contractEdge' does not depend on any axioms
+'LovaszVT.contractProj' does not depend on any axioms
+'LovaszVT.contractProj_adj_or_eq' depends on axioms: [propext]
+'LovaszVT.contractProj_walk_exists' depends on axioms: [propext]
+'LovaszVT.uncontract_abPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.menger_vertex_transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.autSubtypeEquiv' depends on axioms: [Quot.sound]
+'LovaszVT.instFintypeAut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.transitive_hitting_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.transitive_hitting_card_mul_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.exists_aut_inter_card_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsKVertexConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.extN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.mem_extN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.extN_image_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.not_reachable_across_extN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.preconnected_induce_compl_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.vt_two_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.vt_three_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.isSimpleCycle_append_two' depends on axioms: [propext, Quot.sound]
+'LovaszVT.no_path_between_same_endpoint_segments_oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.no_two_paths_same_segment_oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.exists_cycle_segment_of_mem_sdiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.segPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.two_longest_cycles_inter_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.sElem' does not depend on any axioms
+'LovaszVT.sElem_three' does not depend on any axioms
+'LovaszVT.sElem_four' does not depend on any axioms
+'LovaszVT.sElem_ge_five' depends on axioms: [propext, Quot.sound]
+'LovaszVT.offDiagPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.card_offDiagPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.forbidden_diag_product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.cycle_segment_endpoints_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.same_segment_of_segPair_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.exists_refined_separator_hit_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.ceilSqrt' does not depend on any axioms
+'LovaszVT.ceilDiv' does not depend on any axioms
+'LovaszVT.le_ceilSqrt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.le_ceilDiv_iff' depends on axioms: [propext, Quot.sound]
+'LovaszVT.babaiBound' does not depend on any axioms
+'LovaszVT.newCand' does not depend on any axioms
+'LovaszVT.devosCand' does not depend on any axioms
+'LovaszVT.bNew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.bDevos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.five_n3_le_three_t5_of_k_bounds' depends on axioms: [propext, Quot.sound]
+'LovaszVT.theorem1A_unique_equality_1125' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.bNew_le_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.bNew_le_newCand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.theorem1A_universal_3c5_ge_5n3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.theorem1A_babai_crossover_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.CliqueReplacement' depends on axioms: [propext]
+'LovaszVT.TriangleTruncation' depends on axioms: [propext]
+'LovaszVT.instDecidableRelCliqueReplacement' depends on axioms: [propext]
+'LovaszVT.dartFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.mem_dartFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.card_dartFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.card_dart_eq_sum_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.card_dart_of_isKRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.isKRegular_cliqueReplacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.cliqueReplacement_eq_symm_of_fst_ne' depends on axioms: [propext]
+'LovaszVT.adj_fst_of_cliqueReplacement_adj' depends on axioms: [propext]
+'LovaszVT.consDartRun' does not depend on any axioms
+'LovaszVT.dartRuns' does not depend on any axioms
+'LovaszVT.consDartRun_flatten' depends on axioms: [propext]
+'LovaszVT.dartRuns_flatten' depends on axioms: [propext]
+'LovaszVT.dartRuns_ne_nil_of_mem' depends on axioms: [propext]
+'LovaszVT.dartRuns_const_fst' depends on axioms: [propext]
+'LovaszVT.dartRunVerts' does not depend on any axioms
+'LovaszVT.dartRunVerts_length' depends on axioms: [propext]
+'LovaszVT.dartRunVerts_getElem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.dartRuns_adj_fst_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.flatten_getElem_of_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.dartRuns_offset_step' depends on axioms: [propext]
+'LovaszVT.dartRuns_boundary_adj_in_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.dartRuns_interior_length_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.dartRuns_cycle_length_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.cubic_truncation_cycle_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.cubic_truncation_cycle_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.cubic_truncation_circumference_eq_three_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.cubic_truncation_isHamiltonian_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.cubic_truncation_path_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.cubic_truncation_path_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.cubic_truncation_longestPathOrder_eq_three_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.cubic_truncation_isTraceable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.AllEvenDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsSupereulerian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.allEvenDegree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.exists_nonnil_closed_trail_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.exists_eulerian_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.cliqueReplacement_hamiltonian_iff_supereulerian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.cliqueReplacement_even_regular_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.edgeBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsKEdgeCutConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.mem_edgeBoundary_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.edgeBoundary_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.edgeBoundary_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.edgeBoundary_image_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.edgeBoundary_submodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.sum_sdiff_neighbors_eq_edgeBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.mader_vt_edge_connectivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.OnFundPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.reachable_deleteEdges_of_not_onFundPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.acyclic_chordless_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.card_edgeFinset_acyclic_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.exists_two_edge_disjoint_spanning_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.jaeger_supereulerian_of_two_spanning_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.vt_deg_ge_four_cliqueReplacement_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.gpAdjBool' does not depend on any axioms
+'LovaszVT.gpAdjBool_symm' depends on axioms: [propext, Quot.sound]
+'LovaszVT.gpAdjBool_irrefl' depends on axioms: [propext, Quot.sound]
+'LovaszVT.GenPetersen' does not depend on any axioms
+'LovaszVT.instDecidableRelGenPetersen' does not depend on any axioms
+'LovaszVT.gpAdjBool_outer_outer' depends on axioms: [propext, Quot.sound]
+'LovaszVT.gpAdjBool_outer_inner' depends on axioms: [propext, Quot.sound]
+'LovaszVT.gpAdjBool_inner_outer' depends on axioms: [propext, Quot.sound]
+'LovaszVT.gpAdjBool_inner_inner' depends on axioms: [propext, Quot.sound]
+'LovaszVT.genPetersen_isCubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.genPetersen_alspach_iso' depends on axioms: [propext, Quot.sound]
+'LovaszVT.gp_fgw_alspach_arithmetic_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.Petersen' does not depend on any axioms
+'LovaszVT.petersen_isCubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersenAutFn' depends on axioms: [propext]
+'LovaszVT.petersenAutFn_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersenAutFn_adj' depends on axioms: [propext]
+'LovaszVT.petersenAutFn_zero' depends on axioms: [propext]
+'LovaszVT.petersenAut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersen_isVertexTransitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersen_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersen_girth_five' depends on axioms: [propext, Quot.sound]
+'LovaszVT.petersen_not_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersen_circumference_eq_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersen_longestPathOrder_eq_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.truncPetersen_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.s5_involution_fixes_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.s5_no_regular_subgroup_order_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.s5_no_subgroup_order_30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.group336_no_subgroup_order_28_or_84' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersenEdgeList' depends on axioms: [propext]
+'LovaszVT.lpAdjBool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.lpAdjBool_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.lpAdjBool_irrefl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.LinePetersen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.instDecidableRelLinePetersen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.linePetersen_isKRegular_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.lpAutFn' depends on axioms: [propext]
+'LovaszVT.lpAutFn_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.lpAutFn_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.lpAutFn_zero' depends on axioms: [propext]
+'LovaszVT.lpAut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.linePetersen_isVertexTransitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.lpHamCycle' depends on axioms: [propext]
+'LovaszVT.linePetersen_isHamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.linePetersen_circumference_eq_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.linePetersen_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.lpHamPathFromZero' depends on axioms: [propext]
+'LovaszVT.linePetersen_hamilton_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.lpNbrs' depends on axioms: [propext]
+'LovaszVT.lpNbrs_nodup' depends on axioms: [propext]
+'LovaszVT.mem_lpNbrs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.Vis15' does not depend on any axioms
+'LovaszVT.Vis15.get' does not depend on any axioms
+'LovaszVT.Vis15.set' does not depend on any axioms
+'LovaszVT.visEmpty' does not depend on any axioms
+'LovaszVT.Vis15.get_empty' does not depend on any axioms
+'LovaszVT.Vis15.get_set_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.Vis15.get_set_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.lpDfs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.lpDfs_head?' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.lpDfs_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.mem_lpDfs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsCanonicalLPHamCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsLPHamCyclePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.isLPHamCyclePair_iff_mem_dfs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.lpStabFn' depends on axioms: [propext]
+'LovaszVT.lpStabFn_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.lpStabFn_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.lpStabFn_zero' depends on axioms: [propext]
+'LovaszVT.lpStab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.isLPHamCyclePair_map_stab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.lpPaths12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.lpPaths13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.lpPaths12_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.lpPaths13_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.lpCanonicalHamCycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.lpCycleEdgeFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.linePetersen_hamCycle_count_eq_160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxeterAdjBool' does not depend on any axioms
+'LovaszVT.coxeterAdjBool_symm' does not depend on any axioms
+'LovaszVT.coxeterAdjBool_irrefl' depends on axioms: [propext, Quot.sound]
+'LovaszVT.Coxeter' does not depend on any axioms
+'LovaszVT.instDecidableRelCoxeter' does not depend on any axioms
+'LovaszVT.coxeter_isCubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxeterCycle27' depends on axioms: [propext]
+'LovaszVT.coxeterPath28' depends on axioms: [propext]
+'LovaszVT.coxeter_and_truncCoxeter_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.g17AdjBool' does not depend on any axioms
+'LovaszVT.g17AdjBool_symm' does not depend on any axioms
+'LovaszVT.g17AdjBool_irrefl' depends on axioms: [propext, Quot.sound]
+'LovaszVT.G17' does not depend on any axioms
+'LovaszVT.instDecidableRelG17' does not depend on any axioms
+'LovaszVT.g17_heals_under_cliqueReplacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.b14AdjBool' does not depend on any axioms
+'LovaszVT.b14AdjBool_symm' does not depend on any axioms
+'LovaszVT.b14AdjBool_irrefl' depends on axioms: [propext, Quot.sound]
+'LovaszVT.B14' does not depend on any axioms
+'LovaszVT.instDecidableRelB14' does not depend on any axioms
+'LovaszVT.b14_bridged_not_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.AutGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsArcTransitive' depends on axioms: [Quot.sound]
+'LovaszVT.IsCayleyGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.cycleEdgeFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.IsCayleyGraph.exists_subgroup_card_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.path_blocks_le_inter_cut_card_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.path_blocks_le_cut_card_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.cycle_blocks_le_cut_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.theorem1A_devos_crossover_445' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.genPetersen_adj_iff' depends on axioms: [propext, Quot.sound]
+'LovaszVT.linePetersen_adj_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxeter_adj_iff' depends on axioms: [propext, Quot.sound]
+'LovaszVT.g17_adj_iff' depends on axioms: [propext, Quot.sound]
+'LovaszVT.b14_adj_iff' depends on axioms: [propext, Quot.sound]
+'LovaszVT.cliqueReplacement_same_fiber_iff_common_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.cliqueReplacement_aut_preserves_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.cliqueReplacement_aut_map_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.cliqueReplacementLiftDart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.cliqueReplacementLiftAut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.cliqueReplacementAutEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.cliqueReplacementAutEquiv_symm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.cliqueReplacement_aut_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.cliqueReplacement_isVertexTransitive_iff_isArcTransitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LovaszVT.cliqueReplacement_not_cayley_of_no_subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.g17Lobe' depends on axioms: [propext, Quot.sound]
+'LovaszVT.g17Cycle12' depends on axioms: [propext]
+'LovaszVT.g17_not_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.g17_circumference_eq_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.g17_nonhamiltonian_heals_under_cliqueReplacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.g26AdjBool' does not depend on any axioms
+'LovaszVT.g26AdjBool_symm' does not depend on any axioms
+'LovaszVT.g26AdjBool_irrefl' depends on axioms: [propext, Quot.sound]
+'LovaszVT.G26' does not depend on any axioms
+'LovaszVT.instDecidableRelG26' does not depend on any axioms
+'LovaszVT.g26_adj_iff' depends on axioms: [propext, Quot.sound]
+'LovaszVT.g26MatchBool' does not depend on any axioms
+'LovaszVT.H26' does not depend on any axioms
+'LovaszVT.instDecidableRelH26' does not depend on any axioms
+'LovaszVT.g26Lobe' depends on axioms: [propext, Quot.sound]
+'LovaszVT.g26_not_traceable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.h26_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.g26_nontraceable_heals_under_cliqueReplacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxShiftFn' depends on axioms: [propext, Quot.sound]
+'LovaszVT.coxShiftFn_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxShiftFn_adj' depends on axioms: [propext, Quot.sound]
+'LovaszVT.coxShiftIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxScaleFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxScaleFn_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxScaleFn_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxScaleIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxMiss' depends on axioms: [propext]
+'LovaszVT.coxRingVert' depends on axioms: [propext, Quot.sound]
+'LovaszVT.coxRingNode' depends on axioms: [propext, Quot.sound]
+'LovaszVT.coxRingStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxRingEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxRingValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxTwoFactorValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxTwoFactorAdj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxCut' depends on axioms: [propext, Quot.sound]
+'LovaszVT.coxCut_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxRingNode_nbrs' depends on axioms: [propext, Quot.sound]
+'LovaszVT.coxRingNode_mod7' depends on axioms: [propext, Quot.sound]
+'LovaszVT.coxRingVert_mod7' depends on axioms: [propext, Quot.sound]
+'LovaszVT.coxRingNode_three_distinct' depends on axioms: [propext, Quot.sound]
+'LovaszVT.coxHub_nbrs' depends on axioms: [propext, Quot.sound]
+'LovaszVT.coxRingNode_bijective' depends on axioms: [propext, Quot.sound]
+'LovaszVT.coxeter_not_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxeter_circumference_eq_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxeter_and_truncCoxeter_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersenStar' depends on axioms: [propext, Quot.sound]
+'LovaszVT.petersenPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersenStar_card' depends on axioms: [propext, Quot.sound]
+'LovaszVT.petersenStar_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersenStar_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersenPair_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersenPair_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersen_quad_is_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersen_indep4_eq_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersen_aut_image_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersenStarMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersenStarMap_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersenStarMap_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersenStarMap_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersenAutToS5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersenAutToS5_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersenAutToS5_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersenAutToS5_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.petersen_not_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.truncPetersen_not_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxTrans28Fn' depends on axioms: [propext]
+'LovaszVT.coxStab12Fn' depends on axioms: [propext]
+'LovaszVT.coxTrans28Fn_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxTrans28Fn_adj' depends on axioms: [propext]
+'LovaszVT.coxTrans28Fn_21' depends on axioms: [propext]
+'LovaszVT.coxStab12Fn_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxStab12Fn_adj' depends on axioms: [propext]
+'LovaszVT.coxStab12Fn_21' depends on axioms: [propext]
+'LovaszVT.coxStab12Fn_triple_inj' depends on axioms: [propext]
+'LovaszVT.coxTrans28Aut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxStab12Aut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxeter_isVertexTransitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxeter_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxeter_aut_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxeter_aut_card_eq_336' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxShiftAut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxScaleAut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxeter_sylow7_normalizer_card_eq_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.coxeter_not_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.truncCoxeter_not_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.sporadics_not_cayley' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszVT.genPetersen_alspach_iso_exists' depends on axioms: [propext, Quot.sound]
+'LovaszVT.linePetersen_undirected_hamCycle_card_eq_160' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,279 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Universal Finite-n Circumference Bounds, Exact Cubic Truncation Laws, and Clique-Replacement Healing for Vertex-Transitive Graphs"
+  description: >-
+    For every finite connected vertex-transitive simple graph G on n >= 3 vertices, this
+    Lean 4 + Mathlib formalization proves the constant-free circumference law 3 c(G)^5 >= 5 n^3
+    and sharpened finite-n envelope c(G) >= B_new(n) (unique arithmetic equality at
+    (k, n, t) = (5, 1125, 75), first strictly improving Babai's bound at n = 64 vs. DeVos's
+    n = 445), via first-principles proofs of Menger's theorem, Watkins's 3-connectivity
+    consequence, and refined two-cycle separators. For cubic graphs, it proves c(T(G)) = 3 c(G)
+    and lp_V(T(G)) = 3 lp_V(G), with exact profiles for Petersen, Coxeter (including
+    non-Hamiltonicity and c = 27), and their truncations. For d-clique replacement K(G) (d >= 3),
+    it proves Hamiltonicity iff supereulerian, healing for every connected 2m-regular graph with
+    m >= 2 and every connected vertex-transitive graph of degree d >= 4 (via Mader, k=2
+    Nash-Williams-Tutte, and Jaeger), Aut(K(G)) ≅ Aut(G), vertex-transitivity iff
+    arc-transitivity, non-Cayleyness of all four sporadic exceptions, the generalized Petersen
+    arithmetic collision, healing witnesses G17 and G26, the bridged non-healing witness B14, and
+    160 undirected Hamiltonian cycles on L(Petersen). Companion paper:
+    https://mathdiscoveries.org/results/lovasz-vt-hamiltonian
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C45", "05C38", "05C25", "05C40", "05E18"]
+
+sources:
+  - title: "Universal Finite-n Circumference Bounds, Exact Cubic Truncation Laws, and Clique-Replacement Healing for Vertex-Transitive Graphs"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/lovasz-vt-hamiltonian"
+    type: paper
+    location: "https://mathdiscoveries.org/results/lovasz-vt-hamiltonian"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper stating the results formalized here. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Zur allgemeinen Kurventheorie"
+    authors: ["Karl Menger"]
+    id: "https://doi.org/10.4064/fm-10-1-96-115"
+    type: paper
+    location: "https://doi.org/10.4064/fm-10-1-96-115"
+    relationship: background
+    note: "Classical vertex-transversal theorem (Menger 1927), proved from first principles in LovaszVT.Menger."
+  - title: "A non-Hamiltonian graph"
+    authors: ["W. T. Tutte"]
+    id: "https://doi.org/10.4153/CMB-1960-001-3"
+    type: paper
+    location: "https://doi.org/10.4153/CMB-1960-001-3"
+    relationship: background
+    note: "Classical non-Hamiltonicity of the Coxeter graph (Tutte 1960)."
+  - title: "Edge-disjoint spanning trees of finite graphs"
+    authors: ["C. St. J. A. Nash-Williams"]
+    id: "https://doi.org/10.1112/jlms/s1-36.1.445"
+    type: paper
+    location: "https://doi.org/10.1112/jlms/s1-36.1.445"
+    relationship: background
+    note: "Tree-packing theorem (Nash-Williams 1961), k = 2 case proved from first principles in LovaszVT.CliqueReplacement."
+  - title: "On the problem of decomposing a graph into n connected factors"
+    authors: ["W. T. Tutte"]
+    id: "https://doi.org/10.1112/jlms/s1-36.1.221"
+    type: paper
+    location: "https://doi.org/10.1112/jlms/s1-36.1.221"
+    relationship: background
+    note: "Independent tree-packing theorem (Tutte 1961)."
+  - title: "On Eulerian and Hamiltonian graphs and line graphs"
+    authors: ["Frank Harary", "C. St. J. A. Nash-Williams"]
+    id: "https://doi.org/10.4153/CMB-1965-051-3"
+    type: paper
+    location: "https://doi.org/10.4153/CMB-1965-051-3"
+    relationship: background
+    note: "Dominating-Eulerian characterization of Hamiltonian line graphs (Harary-Nash-Williams 1965)."
+  - title: "Connectivity of transitive graphs"
+    authors: ["Mark E. Watkins"]
+    id: "https://doi.org/10.1016/S0021-9800(70)80005-9"
+    type: paper
+    location: "https://doi.org/10.1016/S0021-9800(70)80005-9"
+    relationship: background
+    note: "3-connectivity of connected vertex-transitive graphs of degree at least 3 (Watkins 1970)."
+  - title: "The groups of the generalized Petersen graphs"
+    authors: ["R. Frucht", "J. E. Graver", "M. E. Watkins"]
+    id: "https://doi.org/10.1017/S0305004100049811"
+    type: paper
+    location: "https://doi.org/10.1017/S0305004100049811"
+    relationship: background
+    note: "Classification of vertex-transitive generalized Petersen graphs (Frucht-Graver-Watkins 1971)."
+  - title: "Eine Eigenschaft der Atome endlicher Graphen"
+    authors: ["W. Mader"]
+    id: "https://doi.org/10.1007/BF01222585"
+    type: paper
+    location: "https://doi.org/10.1007/BF01222585"
+    relationship: background
+    note: "Edge-connectivity equals degree for finite connected vertex-transitive graphs (Mader 1971)."
+  - title: "Tough graphs and Hamiltonian circuits"
+    authors: ["Vasek Chvatal"]
+    id: "https://doi.org/10.1016/0012-365X(73)90138-6"
+    type: paper
+    location: "https://doi.org/10.1016/0012-365X(73)90138-6"
+    relationship: background
+    note: "Graph toughness obstructions for Hamiltonicity and traceability (Chvatal 1973)."
+  - title: "Long cycles in vertex-transitive graphs"
+    authors: ["Laszlo Babai"]
+    id: "https://doi.org/10.1002/jgt.3190030314"
+    type: paper
+    location: "https://doi.org/10.1002/jgt.3190030314"
+    relationship: background
+    note: "Universal circumference bound ceil(sqrt(3n)) benchmarked against B_new(n) (Babai 1979)."
+  - title: "A note on subeulerian graphs"
+    authors: ["Francois Jaeger"]
+    id: "https://doi.org/10.1002/jgt.3190030110"
+    type: paper
+    location: "https://doi.org/10.1002/jgt.3190030110"
+    relationship: background
+    note: "4-edge-connected graphs are supereulerian via parity forests (Jaeger 1979)."
+  - title: "The classification of Hamiltonian generalized Petersen graphs"
+    authors: ["Brian Alspach"]
+    id: "https://doi.org/10.1016/0095-8956(83)90042-4"
+    type: paper
+    location: "https://doi.org/10.1016/0095-8956(83)90042-4"
+    relationship: background
+    note: "Non-Hamiltonian generalized Petersen family GP(6m+5, 2) (Alspach 1983)."
+  - title: "On automorphism groups of graph truncations"
+    authors: ["Brian Alspach", "Edward Dobson"]
+    id: "https://doi.org/10.26493/1855-3974.665.4b6"
+    type: paper
+    location: "https://doi.org/10.26493/1855-3974.665.4b6"
+    relationship: background
+    note: "Automorphism group and supereulerian properties of graph truncations and clique replacements (Alspach-Dobson 2015)."
+  - title: "Longer cycles in vertex transitive graphs"
+    authors: ["Matt DeVos"]
+    id: "https://arxiv.org/abs/2302.04255"
+    type: paper
+    location: "https://arxiv.org/abs/2302.04255"
+    relationship: background
+    note: "Elementary n^(3/5) circumference baseline and two-cycle intersection framework (DeVos 2023)."
+  - title: "Linear circumference in vertex-transitive graphs"
+    authors: ["Jie Ma", "Ziyuan Zhao"]
+    id: "https://arxiv.org/abs/2610.02053"
+    type: paper
+    location: "https://arxiv.org/abs/2610.02053"
+    relationship: background
+    note: "Asymptotic linear circumference bound for sufficiently large vertex-transitive graphs (Ma-Zhao 2026)."
+
+related_formalizations: []
+
+status:
+  scope: "21 of 22 audited paper claims (49 compared theorems C1-C49 in Challenge.lean/comparator.json, 378 verified declarations in LovaszVT/Verify.lean across 13 .lean files, 129 kernel-checked LovaszVT/Sanity.lean tests including 32 non-vacuity witnesses for all 32 binder-bearing theorems and 17 binder-free theorems; covering all 13 general theorems across Prongs 1, 2A, 2B, and 2C(2) plus all concrete extremal witnesses) proved in pure-kernel Lean 4 + Mathlib (0 sorry outside Challenge.lean, 0 native_decide, standard axioms only). Paper Claim 22 (U1, exhaustive 1 <= n <= 15 census of 269 vertex-transitive graphs) remains outside Lean as a reproducible computational certificate documented in BARRIERS.md."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud and local machines"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "21 of 22 audited paper claims (49 compared theorems C1-C49) are formalized exact in Lean 4 without unproved hypotheses; 1 of 22 paper claims (U1 / Paper Claim 22, exhaustive 1 <= n <= 15 enumeration and Held-Karp cycle counting across all 269 vertex-transitive graphs) is outside Lean due to pure-kernel combinatorial search scale and is documented in BARRIERS.md (only the extremal witnesses Petersen and L(Petersen) are kernel-proved in Lean). In C42-C44 (Paper Claim 20), the classical Frucht-Graver-Watkins (1971) and Alspach (1983) external classifications are cited as background context while the GP(6m+5, 2) = GP(6m+5, 3m+2) isomorphism and arithmetic collision are proved exact in Lean."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review systems"
+  notes: "Checked via LovaszVT/Verify.lean (378 verified declarations, 49/49 compared theorems, zero sorry, zero native_decide, standard axioms only) and LovaszVT/Sanity.lean (129 checks: 32 non-vacuity witnesses, 46 affirmative + 46 negative definition tests, 5 refutations). Statement-fidelity audit completed (PASS, 0 blocking reds). Independent kernel verification is recorded in Palomar's mechanical verification report. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "LovaszVT"
+  theorems:
+    - name: "menger_vertex_transversal"
+      informal: "C1 (Paper Claim 1). Menger's vertex-transversal theorem for finite simple graphs."
+    - name: "transitive_hitting_card_mul_ge"
+      informal: "C2 (Paper Claim 2, Lemma 1.1). Orbit-averaging hitting lower bound r |V| <= |A| |B| on vertex-transitive graphs."
+    - name: "vt_three_connected"
+      informal: "C3 (Paper Claim 3, Lemma 1.2). Every finite connected vertex-transitive graph of minimum degree >= 3 is 3-vertex-connected."
+    - name: "two_longest_cycles_inter_ge_three"
+      informal: "C4 (Paper Claim 4, Lemma 1.3). Any two longest cycles with distinct vertex sets in a 3-connected finite graph meet in >= 3 vertices."
+    - name: "exists_refined_separator_hit_ge_two"
+      informal: "C5 (Paper Claim 5, Lemma 1.4). Refined separator of size <= s_elem(k) hitting every longest cycle in >= 2 vertices."
+    - name: "theorem1A_universal_3c5_ge_5n3"
+      informal: "C6 (Paper Claim 6, Theorem 1(1)). Every finite connected vertex-transitive graph on n >= 3 vertices satisfies 5 n^3 <= 3 c(G)^5 and bNew(n) <= c(G)."
+    - name: "theorem1A_unique_equality_1125"
+      informal: "C7 (Paper Claim 7, Theorem 1(2)). Unique boundary equality 3 t^5 = 5 n^3 iff (k, n, t) = (5, 1125, 75)."
+    - name: "theorem1A_babai_crossover_64"
+      informal: "C8 (Paper Claim 8a, Theorem 1(3)). Exact Babai crossover at n = 64 (bNew = babaiBound on [3, 63], 15 > 14 at 64), DeVos boundary 444/445, and bNew(1125) = 75."
+    - name: "theorem1A_devos_crossover_445"
+      informal: "C9 (Paper Claim 8b, Theorem 1(3)). Exact DeVos-vs-Babai crossover at n = 445 (bDevos = babaiBound on [3, 444], 38 > 37 at 445)."
+    - name: "cubic_truncation_circumference_eq_three_mul"
+      informal: "C10 (Paper Claim 9a, Theorem 2). For every finite nonempty cubic graph G, c(T(G)) = 3 c(G)."
+    - name: "cubic_truncation_isHamiltonian_iff"
+      informal: "C11 (Paper Claim 9b, Theorem 2). For every finite nonempty cubic graph G, T(G) is Hamiltonian iff G is."
+    - name: "cubic_truncation_longestPathOrder_eq_three_mul"
+      informal: "C12 (Paper Claim 9c, Theorem 2). For every finite nonempty cubic graph G, lp_V(T(G)) = 3 lp_V(G)."
+    - name: "cubic_truncation_isTraceable_iff"
+      informal: "C13 (Paper Claim 9d, Theorem 2). For every finite nonempty cubic graph G, T(G) is traceable iff G is."
+    - name: "petersen_isCubic"
+      informal: "C14 (Paper Claim 10a). Petersen graph is cubic."
+    - name: "petersen_isVertexTransitive"
+      informal: "C15 (Paper Claim 10b). Petersen graph is vertex-transitive."
+    - name: "petersen_connected"
+      informal: "C16 (Paper Claim 10c). Petersen graph is connected."
+    - name: "petersen_girth_five"
+      informal: "C17 (Paper Claim 10d). Petersen graph has exact girth 5."
+    - name: "petersen_not_hamiltonian"
+      informal: "C18 (Paper Claim 10e). Petersen graph is not Hamiltonian."
+    - name: "petersen_circumference_eq_nine"
+      informal: "C19 (Paper Claim 10f). Petersen graph has exact circumference 9."
+    - name: "petersen_longestPathOrder_eq_ten"
+      informal: "C20 (Paper Claim 10g). Petersen graph has exact longest-path order 10."
+    - name: "truncPetersen_invariants"
+      informal: "C21 (Paper Claim 10h, Theorem 2 Cor.). Truncated Petersen (30 vertices) has c = 27, is non-Hamiltonian, and is traceable (lp_V = 30)."
+    - name: "coxeter_isVertexTransitive"
+      informal: "C22 (Paper Claim 11a). Coxeter graph is vertex-transitive."
+    - name: "coxeter_connected"
+      informal: "C23 (Paper Claim 11b). Coxeter graph is connected."
+    - name: "coxeter_and_truncCoxeter_exact"
+      informal: "C24 (Paper Claim 11c, Theorem 2 Cor.). Coxeter (28 vertices) has c = 27 and lp_V = 28, and T(Coxeter) (84 vertices) has c = 81 and lp_V = 84; both are non-Hamiltonian and traceable."
+    - name: "cliqueReplacement_hamiltonian_iff_supereulerian"
+      informal: "C25 (Paper Claim 12, Theorem 3(1)). For d-regular G (d >= 3, |V| >= 2), K(G) is Hamiltonian iff G is supereulerian."
+    - name: "cliqueReplacement_even_regular_hamiltonian"
+      informal: "C26 (Paper Claim 13, Theorem 3(2)). Every finite connected 2m-regular graph (m >= 2) has Hamiltonian K(G)."
+    - name: "mader_vt_edge_connectivity"
+      informal: "C27 (Paper Claim 14a, Mader). Every finite connected vertex-transitive d-regular graph is d-edge-cut-connected."
+    - name: "exists_two_edge_disjoint_spanning_trees"
+      informal: "C28 (Paper Claim 14b, Nash-Williams-Tutte k = 2). Every finite nonempty 4-edge-cut-connected graph has two edge-disjoint spanning trees."
+    - name: "jaeger_supereulerian_of_two_spanning_trees"
+      informal: "C29 (Paper Claim 14c, Jaeger). Every finite graph with two edge-disjoint spanning trees is supereulerian."
+    - name: "vt_deg_ge_four_cliqueReplacement_hamiltonian"
+      informal: "C30 (Paper Claim 14d, Theorem 3(3)). Every finite connected vertex-transitive graph of degree d >= 4 has Hamiltonian K(G)."
+    - name: "cliqueReplacement_aut_equiv"
+      informal: "C31 (Paper Claim 15a, Theorem 3(3) symmetry). For minimum degree >= 3, Aut(K(G)) is isomorphic to Aut(G)."
+    - name: "cliqueReplacement_isVertexTransitive_iff_isArcTransitive"
+      informal: "C32 (Paper Claim 15b, Theorem 3(3) symmetry). For minimum degree >= 3, K(G) is vertex-transitive iff G is arc-transitive."
+    - name: "b14_bridged_not_hamiltonian"
+      informal: "C33 (Paper Claim 16, Theorem 3(4)). Bridged 5-regular B14 (14 vertices) is not supereulerian and K(B14) (70 vertices) is not Hamiltonian."
+    - name: "g17_nonhamiltonian_heals_under_cliqueReplacement"
+      informal: "C34 (Paper Claim 17, Theorem 3(4)). Connected 4-regular G17 is non-Hamiltonian with c = 12 and heals to a 68-cycle in K(G17)."
+    - name: "g26_nontraceable_heals_under_cliqueReplacement"
+      informal: "C35 (Paper Claim 18, Theorem 3(4)). Connected 5-regular G26 is non-traceable, supereulerian, and heals to a 130-cycle in K(G26)."
+    - name: "s5_no_regular_subgroup_order_10"
+      informal: "C36 (Paper Claim 19a). No order-10 subgroup of S_5 acts freely on 2-subsets of Fin 5."
+    - name: "s5_no_subgroup_order_30"
+      informal: "C37 (Paper Claim 19b). S_5 has no subgroup of order 30."
+    - name: "group336_no_subgroup_order_28_or_84"
+      informal: "C38 (Paper Claim 19c). No order-336 group with Sylow-7 normalizers of order 42 has a subgroup of order 28 or 84."
+    - name: "coxeter_aut_card_eq_336"
+      informal: "C39 (Paper Claim 19d). |Aut(Coxeter)| = 336."
+    - name: "coxeter_sylow7_normalizer_card_eq_42"
+      informal: "C40 (Paper Claim 19e). Every Sylow-7 subgroup of Aut(Coxeter) has normalizer of order 42."
+    - name: "sporadics_not_cayley"
+      informal: "C41 (Paper Claim 19f, Theorem 4(1)). None of Petersen, T(Petersen), Coxeter, or T(Coxeter) is a Cayley graph."
+    - name: "genPetersen_isCubic"
+      informal: "C42 (Paper Claim 20a). Valid generalized Petersen graphs GP(n, k) are cubic."
+    - name: "genPetersen_alspach_iso_exists"
+      informal: "C43 (Paper Claim 20b, Theorem 4(2)). GP(6m+5, 2) is isomorphic to GP(6m+5, 3m+2) for all m."
+    - name: "gp_fgw_alspach_arithmetic_collision"
+      informal: "C44 (Paper Claim 20c, Theorem 4(2)). FGW vertex-transitivity congruence intersects Alspach's family iff m = 0."
+    - name: "linePetersen_isKRegular_four"
+      informal: "C45 (Paper Claim 21a). LinePetersen is 4-regular."
+    - name: "linePetersen_isVertexTransitive"
+      informal: "C46 (Paper Claim 21b). LinePetersen is vertex-transitive."
+    - name: "linePetersen_connected"
+      informal: "C47 (Paper Claim 21c). LinePetersen is connected."
+    - name: "linePetersen_hamilton_connected"
+      informal: "C48 (Paper Claim 21d, Theorem 4(3)). LinePetersen is Hamilton-connected between every pair of distinct vertices."
+    - name: "linePetersen_undirected_hamCycle_card_eq_160"
+      informal: "C49 (Paper Claim 21e, Theorem 4(3)). LinePetersen has exact undirected Hamiltonian 15-cycle count 160."

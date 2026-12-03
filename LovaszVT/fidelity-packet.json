@@ -1,0 +1,897 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "LovaszVT.AllEvenDegree",
+      "type": "{V : Type u_1} → [Fintype V] → SimpleGraph V → Prop",
+      "value": "fun {V : Type u_1} [Fintype V] (H : SimpleGraph V) => ∀ (v : V), Even (H.degree v)"
+    },
+    {
+      "equations": [
+        {
+          "name": "LovaszVT.AutGroup.eq_1",
+          "statement": "∀ {V : Type u_1} (G : SimpleGraph V), LovaszVT.AutGroup G = { carrier := {σ : Equiv.Perm V | ∀ (u v : V), G.Adj ((σ : V → V) u) ((σ : V → V) v) ↔ G.Adj u v}, mul_mem' := ⋯, one_mem' := ⋯, inv_mem' := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "LovaszVT.AutGroup",
+      "type": "{V : Type u_1} → SimpleGraph V → Subgroup (Equiv.Perm V)",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) =>\n  { carrier := {σ : Equiv.Perm V | ∀ (u v : V), G.Adj (σ u) (σ v) ↔ G.Adj u v}, mul_mem' := ⋯, one_mem' := ⋯,\n    inv_mem' := ⋯ }",
+      "value_typed": "fun {V : Type u_1} (G : SimpleGraph V) =>\n  { carrier := {σ : Equiv.Perm V | ∀ (u v : V), G.Adj ((σ : V → V) u) ((σ : V → V) v) ↔ G.Adj u v}, mul_mem' := ⋯,\n    one_mem' := ⋯, inv_mem' := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "LovaszVT.B14.eq_1",
+          "statement": "LovaszVT.B14 = { Adj := fun (u v : Fin 14) => u ≠ v ∧ (LovaszVT.b14AdjBool u v = true ∨ LovaszVT.b14AdjBool v u = true), symm := LovaszVT.B14._proof_1, loopless := LovaszVT.B14._proof_2 }"
+        }
+      ],
+      "kind": "def",
+      "name": "LovaszVT.B14",
+      "type": "SimpleGraph (Fin 14)",
+      "value": "{ Adj := fun (u v : Fin 14) => u ≠ v ∧ (LovaszVT.b14AdjBool u v = true ∨ LovaszVT.b14AdjBool v u = true),\n  symm := LovaszVT.B14._proof_1, loopless := LovaszVT.B14._proof_2 }"
+    },
+    {
+      "equations": [
+        {
+          "name": "LovaszVT.CliqueReplacement.eq_1",
+          "statement": "∀ {V : Type u_1} (G : SimpleGraph V), LovaszVT.CliqueReplacement G = { Adj := fun (d₁ d₂ : G.Dart) => d₁ ≠ d₂ ∧ (d₁.toProd.1 = d₂.toProd.1 ∨ d₁ = d₂.symm), symm := ⋯, loopless := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "LovaszVT.CliqueReplacement",
+      "type": "{V : Type u_1} → (G : SimpleGraph V) → SimpleGraph G.Dart",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) =>\n  { Adj := fun (d₁ d₂ : G.Dart) => d₁ ≠ d₂ ∧ (d₁.toProd.1 = d₂.toProd.1 ∨ d₁ = d₂.symm), symm := ⋯, loopless := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "LovaszVT.Coxeter.eq_1",
+          "statement": "LovaszVT.Coxeter = { Adj := fun (u v : Fin 28) => u ≠ v ∧ (LovaszVT.coxeterAdjBool u v = true ∨ LovaszVT.coxeterAdjBool v u = true), symm := LovaszVT.Coxeter._proof_1, loopless := LovaszVT.Coxeter._proof_2 }"
+        }
+      ],
+      "kind": "def",
+      "name": "LovaszVT.Coxeter",
+      "type": "SimpleGraph (Fin 28)",
+      "value": "{ Adj := fun (u v : Fin 28) => u ≠ v ∧ (LovaszVT.coxeterAdjBool u v = true ∨ LovaszVT.coxeterAdjBool v u = true),\n  symm := LovaszVT.Coxeter._proof_1, loopless := LovaszVT.Coxeter._proof_2 }"
+    },
+    {
+      "equations": [
+        {
+          "name": "LovaszVT.G17.eq_1",
+          "statement": "LovaszVT.G17 = { Adj := fun (u v : Fin 17) => u ≠ v ∧ (LovaszVT.g17AdjBool u v = true ∨ LovaszVT.g17AdjBool v u = true), symm := LovaszVT.G17._proof_1, loopless := LovaszVT.G17._proof_2 }"
+        }
+      ],
+      "kind": "def",
+      "name": "LovaszVT.G17",
+      "type": "SimpleGraph (Fin 17)",
+      "value": "{ Adj := fun (u v : Fin 17) => u ≠ v ∧ (LovaszVT.g17AdjBool u v = true ∨ LovaszVT.g17AdjBool v u = true),\n  symm := LovaszVT.G17._proof_1, loopless := LovaszVT.G17._proof_2 }"
+    },
+    {
+      "equations": [
+        {
+          "name": "LovaszVT.G26.eq_1",
+          "statement": "LovaszVT.G26 = { Adj := fun (u v : Fin 26) => u ≠ v ∧ (LovaszVT.g26AdjBool u v = true ∨ LovaszVT.g26AdjBool v u = true), symm := LovaszVT.G26._proof_1, loopless := LovaszVT.G26._proof_2 }"
+        }
+      ],
+      "kind": "def",
+      "name": "LovaszVT.G26",
+      "type": "SimpleGraph (Fin 26)",
+      "value": "{ Adj := fun (u v : Fin 26) => u ≠ v ∧ (LovaszVT.g26AdjBool u v = true ∨ LovaszVT.g26AdjBool v u = true),\n  symm := LovaszVT.G26._proof_1, loopless := LovaszVT.G26._proof_2 }"
+    },
+    {
+      "equations": [
+        {
+          "name": "LovaszVT.GenPetersen.eq_1",
+          "statement": "∀ (n k : ℕ), LovaszVT.GenPetersen n k = { Adj := fun (u v : Fin (2 * n)) => u ≠ v ∧ (LovaszVT.gpAdjBool n k u v = true ∨ LovaszVT.gpAdjBool n k v u = true), symm := ⋯, loopless := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "LovaszVT.GenPetersen",
+      "type": "(n : ℕ) → ℕ → SimpleGraph (Fin (2 * n))",
+      "value": "fun (n k : ℕ) =>\n  { Adj := fun (u v : Fin (2 * n)) => u ≠ v ∧ (LovaszVT.gpAdjBool n k u v = true ∨ LovaszVT.gpAdjBool n k v u = true),\n    symm := ⋯, loopless := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.HasCycleOfLength",
+      "type": "{V : Type u_1} → SimpleGraph V → ℕ → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (k : ℕ) => ∃ (L : List V), LovaszVT.IsSimpleCycle G L ∧ L.length = k"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.HasPathOfLength",
+      "type": "{V : Type u_1} → SimpleGraph V → ℕ → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (k : ℕ) => ∃ (L : List V), LovaszVT.IsSimplePath G L ∧ L.length = k"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.IsABPath",
+      "type": "{V : Type u_1} → SimpleGraph V → Finset V → Finset V → List V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (A B : Finset V) (P : List V) =>\n  LovaszVT.IsSimplePath G P ∧ ∃ (h : P ≠ []), P.head h ∈ A ∧ P.getLast h ∈ B"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.IsABSeparator",
+      "type": "{V : Type u_1} → SimpleGraph V → Finset V → Finset V → Finset V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (A B S : Finset V) => ∀ (P : List V), LovaszVT.IsABPath G A B P → ∃ v ∈ P, v ∈ S"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.IsArcTransitive",
+      "type": "{V : Type u_1} → SimpleGraph V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) =>\n  ∀ (d₁ d₂ : G.Dart), ∃ (σ : G ≃g G), σ d₁.toProd.1 = d₂.toProd.1 ∧ σ d₁.toProd.2 = d₂.toProd.2",
+      "value_typed": "fun {V : Type u_1} (G : SimpleGraph V) =>\n  ∀ (d₁ d₂ : G.Dart), ∃ (σ : G ≃g G), (σ : V → V) d₁.toProd.1 = d₂.toProd.1 ∧ (σ : V → V) d₁.toProd.2 = d₂.toProd.2"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.IsCayleyGraph",
+      "type": "{V : Type u_1} → SimpleGraph V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) =>\n  ∃ (R : Subgroup ↥(LovaszVT.AutGroup G)), (∀ (u v : V), ∃ σ ∈ R, ↑σ u = v) ∧ ∀ σ ∈ R, σ ≠ 1 → ∀ (u : V), ↑σ u ≠ u",
+      "value_typed": "fun {V : Type u_1} (G : SimpleGraph V) =>\n  ∃ (R : Subgroup ↥(LovaszVT.AutGroup G)),\n    (∀ (u v : V), ∃ σ ∈ R, ((↑σ : Equiv.Perm V) : V → V) u = v) ∧\n      ∀ σ ∈ R, σ ≠ 1 → ∀ (u : V), ((↑σ : Equiv.Perm V) : V → V) u ≠ u"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.IsCubic",
+      "type": "{V : Type u_1} → (G : SimpleGraph V) → [Fintype V] → [DecidableRel G.Adj] → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) [Fintype V] [DecidableRel G.Adj] => LovaszVT.IsKRegular G 3"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.IsHamiltonian",
+      "type": "{V : Type u_1} → SimpleGraph V → [Fintype V] → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) [Fintype V] => LovaszVT.HasCycleOfLength G (Fintype.card V)"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.IsKEdgeCutConnected",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℕ → Prop",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ) =>\n  ∀ (A : Finset V), A.Nonempty → A ≠ Finset.univ → k ≤ (LovaszVT.edgeBoundary G A).card"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.IsKRegular",
+      "type": "{V : Type u_1} → (G : SimpleGraph V) → [Fintype V] → [DecidableRel G.Adj] → ℕ → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) [Fintype V] [DecidableRel G.Adj] (d : ℕ) => ∀ (v : V), G.degree v = d"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.IsKVertexConnected",
+      "type": "{V : Type u_1} → [Fintype V] → SimpleGraph V → ℕ → Prop",
+      "value": "fun {V : Type u_1} [Fintype V] (G : SimpleGraph V) (k : ℕ) =>\n  k < Fintype.card V ∧ ∀ (S : Finset V), S.card < k → (SimpleGraph.induce (↑S)ᶜ G).Preconnected",
+      "value_typed": "fun {V : Type u_1} [Fintype V] (G : SimpleGraph V) (k : ℕ) =>\n  k < Fintype.card V ∧ ∀ (S : Finset V), S.card < k → (SimpleGraph.induce (↑S : Set V)ᶜ G).Preconnected"
+    },
+    {
+      "equations": [
+        {
+          "name": "LovaszVT.IsSimpleCycle.eq_1",
+          "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (L : List V), LovaszVT.IsSimpleCycle G L = (3 ≤ L.length ∧ L.Nodup ∧ ∀ (i : Fin L.length), G.Adj L[(↑i : ℕ)] L[((↑i : ℕ) + 1) % L.length])"
+        }
+      ],
+      "kind": "def",
+      "name": "LovaszVT.IsSimpleCycle",
+      "type": "{V : Type u_1} → SimpleGraph V → List V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (L : List V) =>\n  3 ≤ L.length ∧ L.Nodup ∧ ∀ (i : Fin L.length), G.Adj L[↑i] L[(↑i + 1) % L.length]",
+      "value_typed": "fun {V : Type u_1} (G : SimpleGraph V) (L : List V) =>\n  3 ≤ L.length ∧ L.Nodup ∧ ∀ (i : Fin L.length), G.Adj L[(↑i : ℕ)] L[((↑i : ℕ) + 1) % L.length]"
+    },
+    {
+      "equations": [
+        {
+          "name": "LovaszVT.IsSimplePath.eq_1",
+          "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (L : List V), LovaszVT.IsSimplePath G L = (L ≠ [] ∧ L.Nodup ∧ ∀ (i : ℕ) (hi : i + 1 < L.length), G.Adj L[i] L[i + 1])"
+        }
+      ],
+      "kind": "def",
+      "name": "LovaszVT.IsSimplePath",
+      "type": "{V : Type u_1} → SimpleGraph V → List V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (L : List V) =>\n  L ≠ [] ∧ L.Nodup ∧ ∀ (i : ℕ) (hi : i + 1 < L.length), G.Adj L[i] L[i + 1]"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.IsSupereulerian",
+      "type": "{V : Type u_1} → [Fintype V] → SimpleGraph V → Prop",
+      "value": "fun {V : Type u_1} [Fintype V] (G : SimpleGraph V) => ∃ H ≤ G, H.Connected ∧ LovaszVT.AllEvenDegree H"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.IsTraceable",
+      "type": "{V : Type u_1} → SimpleGraph V → [Fintype V] → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) [Fintype V] => LovaszVT.HasPathOfLength G (Fintype.card V)"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.IsVertexTransitive",
+      "type": "{V : Type u_1} → SimpleGraph V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) => ∀ (u v : V), ∃ (σ : G ≃g G), σ u = v",
+      "value_typed": "fun {V : Type u_1} (G : SimpleGraph V) => ∀ (u v : V), ∃ (σ : G ≃g G), (σ : V → V) u = v"
+    },
+    {
+      "equations": [
+        {
+          "name": "LovaszVT.LinePetersen.eq_1",
+          "statement": "LovaszVT.LinePetersen = { Adj := fun (i j : Fin 15) => i ≠ j ∧ (LovaszVT.lpAdjBool i j = true ∨ LovaszVT.lpAdjBool j i = true), symm := LovaszVT.LinePetersen._proof_1, loopless := LovaszVT.LinePetersen._proof_2 }"
+        }
+      ],
+      "kind": "def",
+      "name": "LovaszVT.LinePetersen",
+      "type": "SimpleGraph (Fin 15)",
+      "value": "{ Adj := fun (i j : Fin 15) => i ≠ j ∧ (LovaszVT.lpAdjBool i j = true ∨ LovaszVT.lpAdjBool j i = true),\n  symm := LovaszVT.LinePetersen._proof_1, loopless := LovaszVT.LinePetersen._proof_2 }"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.Petersen",
+      "type": "SimpleGraph (Fin 10)",
+      "value": "LovaszVT.GenPetersen 5 2"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.TriangleTruncation",
+      "type": "{V : Type u_1} → (G : SimpleGraph V) → SimpleGraph G.Dart",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) => LovaszVT.CliqueReplacement G"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.b14AdjBool",
+      "type": "Fin 14 → Fin 14 → Bool",
+      "value": "fun (u v : Fin 14) =>\n  if (↑u == ↑v) = true then false\n  else\n    if (↑u == 0 && ↑v == 7 || ↑u == 7 && ↑v == 0) = true then true\n    else\n      have su := ↑u / 7;\n      have sv := ↑v / 7;\n      have ou := ↑u % 7;\n      have ov := ↑v % 7;\n      su == sv &&\n        !(ou == 0 && ov == 1 || ou == 1 && ov == 0 || ou == 0 && ov == 2 || ou == 2 && ov == 0 || ou == 3 && ov == 4 ||\n                ou == 4 && ov == 3 ||\n              ou == 5 && ov == 6 ||\n            ou == 6 && ov == 5)",
+      "value_typed": "fun (u v : Fin 14) =>\n  if ((↑u : ℕ) == (↑v : ℕ)) = true then false\n  else\n    if ((↑u : ℕ) == 0 && (↑v : ℕ) == 7 || (↑u : ℕ) == 7 && (↑v : ℕ) == 0) = true then true\n    else\n      have su := (↑u : ℕ) / 7;\n      have sv := (↑v : ℕ) / 7;\n      have ou := (↑u : ℕ) % 7;\n      have ov := (↑v : ℕ) % 7;\n      su == sv &&\n        !(ou == 0 && ov == 1 || ou == 1 && ov == 0 || ou == 0 && ov == 2 || ou == 2 && ov == 0 || ou == 3 && ov == 4 ||\n                ou == 4 && ov == 3 ||\n              ou == 5 && ov == 6 ||\n            ou == 6 && ov == 5)"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.bDevos",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => Finset.fold min n id (Finset.image (LovaszVT.devosCand n) (Finset.Icc 3 (n + 3)))"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.bNew",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => Finset.fold min n id (Finset.image (LovaszVT.newCand n) (Finset.Icc 3 (n + 3)))"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.babaiBound",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => min n (LovaszVT.ceilSqrt (3 * n))"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.ceilDiv",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (a b : ℕ) => (a + b - 1) / b"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.ceilSqrt",
+      "type": "ℕ → ℕ",
+      "value": "fun (m : ℕ) => if m = 0 then 0 else (m - 1).sqrt + 1"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.circumference",
+      "type": "{V : Type u_1} → SimpleGraph V → [Fintype V] → ℕ",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) [Fintype V] =>\n  (Finset.filter (LovaszVT.HasCycleOfLength G) (Finset.range (Fintype.card V + 1))).sup id"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.coxeterAdjBool",
+      "type": "Fin 28 → Fin 28 → Bool",
+      "value": "fun (u v : Fin 28) =>\n  if (↑u == ↑v) = true then false\n  else\n    if (decide (↑u < 21) && decide (↑v < 21)) = true then\n      have ru := ↑u / 7;\n      have rv := ↑v / 7;\n      if (ru == rv) = true then\n        have step := ru + 1;\n        have iu := ↑u % 7;\n        have iv := ↑v % 7;\n        (iu + step) % 7 == iv || (iv + step) % 7 == iu\n      else false\n    else\n      if (decide (↑u < 21) && decide (21 ≤ ↑v)) = true then ↑u % 7 == ↑v - 21\n      else if (decide (21 ≤ ↑u) && decide (↑v < 21)) = true then ↑v % 7 == ↑u - 21 else false",
+      "value_typed": "fun (u v : Fin 28) =>\n  if ((↑u : ℕ) == (↑v : ℕ)) = true then false\n  else\n    if (decide ((↑u : ℕ) < 21) && decide ((↑v : ℕ) < 21)) = true then\n      have ru := (↑u : ℕ) / 7;\n      have rv := (↑v : ℕ) / 7;\n      if (ru == rv) = true then\n        have step := ru + 1;\n        have iu := (↑u : ℕ) % 7;\n        have iv := (↑v : ℕ) % 7;\n        (iu + step) % 7 == iv || (iv + step) % 7 == iu\n      else false\n    else\n      if (decide ((↑u : ℕ) < 21) && decide (21 ≤ (↑v : ℕ))) = true then (↑u : ℕ) % 7 == (↑v : ℕ) - 21\n      else if (decide (21 ≤ (↑u : ℕ)) && decide ((↑v : ℕ) < 21)) = true then (↑v : ℕ) % 7 == (↑u : ℕ) - 21 else false"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.cycleEdgeFinset",
+      "type": "{V : Type u_1} → [DecidableEq V] → List V → Finset (Sym2 V)",
+      "value": "fun {V : Type u_1} [DecidableEq V] (C : List V) =>\n  Finset.image (fun (i : Fin C.length) => s(C[↑i], C[(↑i + 1) % C.length])) Finset.univ",
+      "value_typed": "fun {V : Type u_1} [DecidableEq V] (C : List V) =>\n  Finset.image (fun (i : Fin C.length) => s(C[(↑i : ℕ)], C[((↑i : ℕ) + 1) % C.length])) Finset.univ"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.devosCand",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (n k : ℕ) => max (LovaszVT.ceilSqrt (k * n)) (LovaszVT.ceilDiv n (k * (k + 1)))"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.edgeBoundary",
+      "type": "{V : Type u_1} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Finset V → Finset (Sym2 V)",
+      "value": "fun {V : Type u_1} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (A : Finset V) =>\n  {e ∈ G.edgeFinset | ∃ u ∈ A, ∃ v ∉ A, e = s(u, v)}"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.g17AdjBool",
+      "type": "Fin 17 → Fin 17 → Bool",
+      "value": "fun (u v : Fin 17) =>\n  if (↑u == ↑v) = true then false\n  else\n    if (↑u == 0 && ↑v == 1 || ↑u == 1 && ↑v == 0) = true then true\n    else\n      if (↑u == 0) = true then ↑v == 2 || ↑v == 7 || ↑v == 12\n      else\n        if (↑v == 0) = true then ↑u == 2 || ↑u == 7 || ↑u == 12\n        else\n          if (↑u == 1) = true then ↑v == 3 || ↑v == 8 || ↑v == 13\n          else\n            if (↑v == 1) = true then ↑u == 3 || ↑u == 8 || ↑u == 13\n            else\n              have lu := (↑u - 2) / 5;\n              have lv := (↑v - 2) / 5;\n              have ou := (↑u - 2) % 5;\n              have ov := (↑v - 2) % 5;\n              lu == lv && !(ou == 0 && ov == 1 || ou == 1 && ov == 0)",
+      "value_typed": "fun (u v : Fin 17) =>\n  if ((↑u : ℕ) == (↑v : ℕ)) = true then false\n  else\n    if ((↑u : ℕ) == 0 && (↑v : ℕ) == 1 || (↑u : ℕ) == 1 && (↑v : ℕ) == 0) = true then true\n    else\n      if ((↑u : ℕ) == 0) = true then (↑v : ℕ) == 2 || (↑v : ℕ) == 7 || (↑v : ℕ) == 12\n      else\n        if ((↑v : ℕ) == 0) = true then (↑u : ℕ) == 2 || (↑u : ℕ) == 7 || (↑u : ℕ) == 12\n        else\n          if ((↑u : ℕ) == 1) = true then (↑v : ℕ) == 3 || (↑v : ℕ) == 8 || (↑v : ℕ) == 13\n          else\n            if ((↑v : ℕ) == 1) = true then (↑u : ℕ) == 3 || (↑u : ℕ) == 8 || (↑u : ℕ) == 13\n            else\n              have lu := ((↑u : ℕ) - 2) / 5;\n              have lv := ((↑v : ℕ) - 2) / 5;\n              have ou := ((↑u : ℕ) - 2) % 5;\n              have ov := ((↑v : ℕ) - 2) % 5;\n              lu == lv && !(ou == 0 && ov == 1 || ou == 1 && ov == 0)"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.g26AdjBool",
+      "type": "Fin 26 → Fin 26 → Bool",
+      "value": "fun (u v : Fin 26) =>\n  if (↑u == ↑v) = true then false\n  else\n    if (↑u == 0 && ↑v == 1 || ↑u == 1 && ↑v == 0) = true then true\n    else\n      if (↑u == 0) = true then ↑v == 2 || ↑v == 8 || ↑v == 14 || ↑v == 20\n      else\n        if (↑v == 0) = true then ↑u == 2 || ↑u == 8 || ↑u == 14 || ↑u == 20\n        else\n          if (↑u == 1) = true then ↑v == 3 || ↑v == 9 || ↑v == 15 || ↑v == 21\n          else\n            if (↑v == 1) = true then ↑u == 3 || ↑u == 9 || ↑u == 15 || ↑u == 21\n            else\n              have lu := (↑u - 2) / 6;\n              have lv := (↑v - 2) / 6;\n              have ou := (↑u - 2) % 6;\n              have ov := (↑v - 2) % 6;\n              lu == lv && !(ou == 0 && ov == 1 || ou == 1 && ov == 0)",
+      "value_typed": "fun (u v : Fin 26) =>\n  if ((↑u : ℕ) == (↑v : ℕ)) = true then false\n  else\n    if ((↑u : ℕ) == 0 && (↑v : ℕ) == 1 || (↑u : ℕ) == 1 && (↑v : ℕ) == 0) = true then true\n    else\n      if ((↑u : ℕ) == 0) = true then (↑v : ℕ) == 2 || (↑v : ℕ) == 8 || (↑v : ℕ) == 14 || (↑v : ℕ) == 20\n      else\n        if ((↑v : ℕ) == 0) = true then (↑u : ℕ) == 2 || (↑u : ℕ) == 8 || (↑u : ℕ) == 14 || (↑u : ℕ) == 20\n        else\n          if ((↑u : ℕ) == 1) = true then (↑v : ℕ) == 3 || (↑v : ℕ) == 9 || (↑v : ℕ) == 15 || (↑v : ℕ) == 21\n          else\n            if ((↑v : ℕ) == 1) = true then (↑u : ℕ) == 3 || (↑u : ℕ) == 9 || (↑u : ℕ) == 15 || (↑u : ℕ) == 21\n            else\n              have lu := ((↑u : ℕ) - 2) / 6;\n              have lv := ((↑v : ℕ) - 2) / 6;\n              have ou := ((↑u : ℕ) - 2) % 6;\n              have ov := ((↑v : ℕ) - 2) % 6;\n              lu == lv && !(ou == 0 && ov == 1 || ou == 1 && ov == 0)"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.gpAdjBool",
+      "type": "(n : ℕ) → ℕ → Fin (2 * n) → Fin (2 * n) → Bool",
+      "value": "fun (n k : ℕ) (u v : Fin (2 * n)) =>\n  if (↑u == ↑v) = true then false\n  else\n    if (decide (↑u < n) && decide (↑v < n)) = true then (↑u + 1) % n == ↑v || (↑v + 1) % n == ↑u\n    else\n      if (decide (↑u < n) && decide (n ≤ ↑v)) = true then ↑u + n == ↑v\n      else\n        if (decide (n ≤ ↑u) && decide (↑v < n)) = true then ↑v + n == ↑u\n        else\n          have a := ↑u - n;\n          have b := ↑v - n;\n          (a + k) % n == b || (b + k) % n == a",
+      "value_typed": "fun (n k : ℕ) (u v : Fin (2 * n)) =>\n  if ((↑u : ℕ) == (↑v : ℕ)) = true then false\n  else\n    if (decide ((↑u : ℕ) < n) && decide ((↑v : ℕ) < n)) = true then\n      ((↑u : ℕ) + 1) % n == (↑v : ℕ) || ((↑v : ℕ) + 1) % n == (↑u : ℕ)\n    else\n      if (decide ((↑u : ℕ) < n) && decide (n ≤ (↑v : ℕ))) = true then (↑u : ℕ) + n == (↑v : ℕ)\n      else\n        if (decide (n ≤ (↑u : ℕ)) && decide ((↑v : ℕ) < n)) = true then (↑v : ℕ) + n == (↑u : ℕ)\n        else\n          have a := (↑u : ℕ) - n;\n          have b := (↑v : ℕ) - n;\n          (a + k) % n == b || (b + k) % n == a"
+    },
+    {
+      "equations": [
+        {
+          "name": "LovaszVT.instDecidableRelB14.eq_1",
+          "statement": "∀ (u v : Fin 14), LovaszVT.instDecidableRelB14 u v = { decide := decide (u ≠ v) && decide (LovaszVT.b14AdjBool u v = true ∨ LovaszVT.b14AdjBool v u = true), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "LovaszVT.instDecidableRelB14",
+      "type": "DecidableRel LovaszVT.B14.Adj",
+      "value": "fun (u v : Fin 14) =>\n  { decide := decide (u ≠ v) && decide (LovaszVT.b14AdjBool u v = true ∨ LovaszVT.b14AdjBool v u = true),\n    reflects_decide := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "LovaszVT.instDecidableRelCoxeter.eq_1",
+          "statement": "∀ (u v : Fin 28), LovaszVT.instDecidableRelCoxeter u v = { decide := decide (u ≠ v) && decide (LovaszVT.coxeterAdjBool u v = true ∨ LovaszVT.coxeterAdjBool v u = true), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "LovaszVT.instDecidableRelCoxeter",
+      "type": "DecidableRel LovaszVT.Coxeter.Adj",
+      "value": "fun (u v : Fin 28) =>\n  { decide := decide (u ≠ v) && decide (LovaszVT.coxeterAdjBool u v = true ∨ LovaszVT.coxeterAdjBool v u = true),\n    reflects_decide := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "LovaszVT.instDecidableRelG17.eq_1",
+          "statement": "∀ (u v : Fin 17), LovaszVT.instDecidableRelG17 u v = { decide := decide (u ≠ v) && decide (LovaszVT.g17AdjBool u v = true ∨ LovaszVT.g17AdjBool v u = true), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "LovaszVT.instDecidableRelG17",
+      "type": "DecidableRel LovaszVT.G17.Adj",
+      "value": "fun (u v : Fin 17) =>\n  { decide := decide (u ≠ v) && decide (LovaszVT.g17AdjBool u v = true ∨ LovaszVT.g17AdjBool v u = true),\n    reflects_decide := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "LovaszVT.instDecidableRelG26.eq_1",
+          "statement": "∀ (u v : Fin 26), LovaszVT.instDecidableRelG26 u v = { decide := decide (u ≠ v) && decide (LovaszVT.g26AdjBool u v = true ∨ LovaszVT.g26AdjBool v u = true), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "LovaszVT.instDecidableRelG26",
+      "type": "DecidableRel LovaszVT.G26.Adj",
+      "value": "fun (u v : Fin 26) =>\n  { decide := decide (u ≠ v) && decide (LovaszVT.g26AdjBool u v = true ∨ LovaszVT.g26AdjBool v u = true),\n    reflects_decide := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "LovaszVT.instDecidableRelGenPetersen.eq_1",
+          "statement": "∀ (n k : ℕ) (u v : Fin (2 * n)), LovaszVT.instDecidableRelGenPetersen n k u v = { decide := decide (u ≠ v) && decide (LovaszVT.gpAdjBool n k u v = true ∨ LovaszVT.gpAdjBool n k v u = true), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "LovaszVT.instDecidableRelGenPetersen",
+      "type": "(n k : ℕ) → DecidableRel (LovaszVT.GenPetersen n k).Adj",
+      "value": "fun (n k : ℕ) (u v : Fin (2 * n)) =>\n  { decide := decide (u ≠ v) && decide (LovaszVT.gpAdjBool n k u v = true ∨ LovaszVT.gpAdjBool n k v u = true),\n    reflects_decide := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "LovaszVT.instDecidableRelLinePetersen.eq_1",
+          "statement": "∀ (i j : Fin 15), LovaszVT.instDecidableRelLinePetersen i j = { decide := decide (i ≠ j) && decide (LovaszVT.lpAdjBool i j = true ∨ LovaszVT.lpAdjBool j i = true), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "LovaszVT.instDecidableRelLinePetersen",
+      "type": "DecidableRel LovaszVT.LinePetersen.Adj",
+      "value": "fun (i j : Fin 15) =>\n  { decide := decide (i ≠ j) && decide (LovaszVT.lpAdjBool i j = true ∨ LovaszVT.lpAdjBool j i = true),\n    reflects_decide := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.longestPathOrder",
+      "type": "{V : Type u_1} → SimpleGraph V → [Fintype V] → ℕ",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) [Fintype V] =>\n  (Finset.filter (LovaszVT.HasPathOfLength G) (Finset.range (Fintype.card V + 1))).sup id"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.lpAdjBool",
+      "type": "Fin 15 → Fin 15 → Bool",
+      "value": "fun (i j : Fin 15) =>\n  if (i == j) = true then false\n  else\n    have e1 := LovaszVT.petersenEdgeList i;\n    have e2 := LovaszVT.petersenEdgeList j;\n    e1.1 == e2.1 || e1.1 == e2.2 || e1.2 == e2.1 || e1.2 == e2.2"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.newCand",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (n k : ℕ) => max (LovaszVT.ceilSqrt (k * n)) (LovaszVT.ceilDiv (2 * n) (LovaszVT.sElem k))"
+    },
+    {
+      "equations": [
+        {
+          "name": "LovaszVT.petersenEdgeList.eq_1",
+          "statement": "LovaszVT.petersenEdgeList = ![(0, 1), (0, 4), (0, 5), (1, 2), (1, 6), (2, 3), (2, 7), (3, 4), (3, 8), (4, 9), (5, 7), (5, 8), (6, 8), (6, 9), (7, 9)]"
+        }
+      ],
+      "kind": "def",
+      "name": "LovaszVT.petersenEdgeList",
+      "type": "Fin 15 → Fin 10 × Fin 10",
+      "value": "![(0, 1), (0, 4), (0, 5), (1, 2), (1, 6), (2, 3), (2, 7), (3, 4), (3, 8), (4, 9), (5, 7), (5, 8), (6, 8), (6, 9),\n  (7, 9)]"
+    },
+    {
+      "kind": "def",
+      "name": "LovaszVT.sElem",
+      "type": "ℕ → ℕ",
+      "value": "fun (k : ℕ) => if k = 3 then 9 else if k = 4 then 18 else k * (k + 1)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "LovaszVT.IsSimpleCycle",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LovaszVT.b14AdjBool",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LovaszVT.b14AdjBool",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LovaszVT.ceilDiv",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LovaszVT.ceilDiv",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LovaszVT.ceilSqrt",
+      "details": [
+        "Nat.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LovaszVT.ceilSqrt",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LovaszVT.circumference",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LovaszVT.coxeterAdjBool",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LovaszVT.coxeterAdjBool",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LovaszVT.coxeterAdjBool",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LovaszVT.coxeter_aut_card_eq_336",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LovaszVT.coxeter_sylow7_normalizer_card_eq_42",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LovaszVT.cycleEdgeFinset",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LovaszVT.g17AdjBool",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LovaszVT.g17AdjBool",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LovaszVT.g17AdjBool",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LovaszVT.g26AdjBool",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "LovaszVT.g26AdjBool",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LovaszVT.g26AdjBool",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LovaszVT.gpAdjBool",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LovaszVT.gpAdjBool",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LovaszVT.gp_fgw_alspach_arithmetic_collision",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "LovaszVT.gp_fgw_alspach_arithmetic_collision",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "LovaszVT.group336_no_subgroup_order_28_or_84",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LovaszVT.longestPathOrder",
+      "details": [
+        "Finset.sup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LovaszVT.s5_no_regular_subgroup_order_10",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "LovaszVT.s5_no_subgroup_order_30",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "LovaszVT.b14_bridged_not_hamiltonian",
+      "statement": "LovaszVT.IsKRegular LovaszVT.B14 5 ∧ Fintype.card LovaszVT.B14.Dart = 70 ∧ ¬LovaszVT.IsSupereulerian LovaszVT.B14 ∧ ¬LovaszVT.IsHamiltonian (LovaszVT.CliqueReplacement LovaszVT.B14)",
+      "statement_sha256": "0d5fc33ff51df91e3c8bd9497101e7961b12988759a6b4aed197b4001387149a"
+    },
+    {
+      "name": "LovaszVT.cliqueReplacement_aut_equiv",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj], (∀ (v : V), 3 ≤ G.degree v) → Nonempty (↥(LovaszVT.AutGroup (LovaszVT.CliqueReplacement G)) ≃* ↥(LovaszVT.AutGroup G))",
+      "statement_sha256": "3c249bf13a277f673680cba98b4688cbbe7a52e6acfee1d15ac55f1c91f5c558"
+    },
+    {
+      "name": "LovaszVT.cliqueReplacement_even_regular_hamiltonian",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] {m : ℕ}, 2 ≤ m → G.Connected → LovaszVT.IsKRegular G (2 * m) → LovaszVT.IsHamiltonian (LovaszVT.CliqueReplacement G)",
+      "statement_sha256": "a6db5be1b310520efb2cfd52c8a04ba2608a72c30245d3abbede7a23c1bed0b7"
+    },
+    {
+      "name": "LovaszVT.cliqueReplacement_hamiltonian_iff_supereulerian",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] {d : ℕ}, 3 ≤ d → LovaszVT.IsKRegular G d → 2 ≤ Fintype.card V → (LovaszVT.IsHamiltonian (LovaszVT.CliqueReplacement G) ↔ LovaszVT.IsSupereulerian G)",
+      "statement_sha256": "590648e003ff54d571185e115952a1322f40afad5e405bba74c63f60a2c54f9e"
+    },
+    {
+      "name": "LovaszVT.cliqueReplacement_isVertexTransitive_iff_isArcTransitive",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj], (∀ (v : V), 3 ≤ G.degree v) → (LovaszVT.IsVertexTransitive (LovaszVT.CliqueReplacement G) ↔ LovaszVT.IsArcTransitive G)",
+      "statement_sha256": "ab25f35a25042ad6aa49d1c5cbbc4eeaeb058ac0119824ec4c171cb993b36a10"
+    },
+    {
+      "name": "LovaszVT.coxeter_and_truncCoxeter_exact",
+      "statement": "LovaszVT.IsCubic LovaszVT.Coxeter ∧ Fintype.card LovaszVT.Coxeter.Dart = 84 ∧ ¬LovaszVT.IsHamiltonian LovaszVT.Coxeter ∧ LovaszVT.circumference LovaszVT.Coxeter = 27 ∧ LovaszVT.longestPathOrder LovaszVT.Coxeter = 28 ∧ LovaszVT.IsTraceable LovaszVT.Coxeter ∧ ¬LovaszVT.IsHamiltonian (LovaszVT.TriangleTruncation LovaszVT.Coxeter) ∧ LovaszVT.circumference (LovaszVT.TriangleTruncation LovaszVT.Coxeter) = 81 ∧ LovaszVT.longestPathOrder (LovaszVT.TriangleTruncation LovaszVT.Coxeter) = 84 ∧ LovaszVT.IsTraceable (LovaszVT.TriangleTruncation LovaszVT.Coxeter)",
+      "statement_sha256": "cb5542826afab2131435c530570d0aee0497779f30983d0d1d0712705db062f6"
+    },
+    {
+      "name": "LovaszVT.coxeter_aut_card_eq_336",
+      "statement": "Nat.card ↥(LovaszVT.AutGroup LovaszVT.Coxeter) = 336",
+      "statement_sha256": "62b6a9914d5e60e195b8418a8935c80d54fa66020703d23d25f4feff63da8acd"
+    },
+    {
+      "name": "LovaszVT.coxeter_connected",
+      "statement": "LovaszVT.Coxeter.Connected",
+      "statement_sha256": "74c3129c9bbbfea9ac0d48e3a34f812b15c552b8cc524a66c533d06a4905b606"
+    },
+    {
+      "name": "LovaszVT.coxeter_isVertexTransitive",
+      "statement": "LovaszVT.IsVertexTransitive LovaszVT.Coxeter",
+      "statement_sha256": "94b056b516ac968b7c64a65702d87066c89bbf77eb946a47e291eb3bf12eda25"
+    },
+    {
+      "name": "LovaszVT.coxeter_sylow7_normalizer_card_eq_42",
+      "statement": "∀ (P : Sylow 7 ↥(LovaszVT.AutGroup LovaszVT.Coxeter)), Nat.card ↥(Subgroup.normalizer ↑↑P) = 42",
+      "statement_sha256": "06432b4270067672227c0ecd8e0e0d63fa804dc8f39091021551fb9047951ccb",
+      "statement_typed": "∀ (P : Sylow 7 ↥(LovaszVT.AutGroup LovaszVT.Coxeter)), Nat.card ↥(Subgroup.normalizer (↑(↑P : Subgroup ↥(LovaszVT.AutGroup LovaszVT.Coxeter)) : Set ↥(LovaszVT.AutGroup LovaszVT.Coxeter))) = 42"
+    },
+    {
+      "name": "LovaszVT.cubic_truncation_circumference_eq_three_mul",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] [Nonempty V], LovaszVT.IsCubic G → LovaszVT.circumference (LovaszVT.TriangleTruncation G) = 3 * LovaszVT.circumference G",
+      "statement_sha256": "1a33e58e12ac50ec714292d6798cfc75e54ef33e1b6ca7de910528d755db7292"
+    },
+    {
+      "name": "LovaszVT.cubic_truncation_isHamiltonian_iff",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] [Nonempty V], LovaszVT.IsCubic G → (LovaszVT.IsHamiltonian (LovaszVT.TriangleTruncation G) ↔ LovaszVT.IsHamiltonian G)",
+      "statement_sha256": "cbf5aba9df8697f441ec84908f65d29d7d6789787a8c1cf0a3f65a1d59cb5b27"
+    },
+    {
+      "name": "LovaszVT.cubic_truncation_isTraceable_iff",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] [Nonempty V], LovaszVT.IsCubic G → (LovaszVT.IsTraceable (LovaszVT.TriangleTruncation G) ↔ LovaszVT.IsTraceable G)",
+      "statement_sha256": "beae71cd8114a327e3f5a8abdc18faf842eb192a733b12082b69477dda51d83d"
+    },
+    {
+      "name": "LovaszVT.cubic_truncation_longestPathOrder_eq_three_mul",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] [Nonempty V], LovaszVT.IsCubic G → LovaszVT.longestPathOrder (LovaszVT.TriangleTruncation G) = 3 * LovaszVT.longestPathOrder G",
+      "statement_sha256": "1d34ef145cc2dd9e318cd08833e7f7551e3ddbcea7b0d159d6b1583fc8a8648c"
+    },
+    {
+      "name": "LovaszVT.exists_refined_separator_hit_ge_two",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj],\n  LovaszVT.IsKVertexConnected G 3 →\n    ∀ {C₁ C₂ : List V},\n      LovaszVT.IsSimpleCycle G C₁ →\n        LovaszVT.IsSimpleCycle G C₂ →\n          C₁.length = LovaszVT.circumference G →\n            C₂.length = LovaszVT.circumference G →\n              C₁.toFinset ≠ C₂.toFinset →\n                (∀ (D₁ D₂ : List V), LovaszVT.IsSimpleCycle G D₁ → LovaszVT.IsSimpleCycle G D₂ → D₁.length = LovaszVT.circumference G → D₂.length = LovaszVT.circumference G → D₁.toFinset ≠ D₂.toFinset → (C₁.toFinset ∩ C₂.toFinset).card ≤ (D₁.toFinset ∩ D₂.toFinset).card) →\n                  have k := (C₁.toFinset ∩ C₂.toFinset).card;\n                  3 ≤ k ∧ ∃ (B : Finset V), B.card ≤ LovaszVT.sElem k ∧ ∀ (C₃ : List V), LovaszVT.IsSimpleCycle G C₃ → C₃.length = LovaszVT.circumference G → 2 ≤ (B ∩ C₃.toFinset).card",
+      "statement_sha256": "0de6f243c328e75cdde0d843d0646fec2d294d8f9365ad5dc83c5b141d9a2914"
+    },
+    {
+      "name": "LovaszVT.exists_two_edge_disjoint_spanning_trees",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] [Nonempty V] (G : SimpleGraph V) [inst_3 : DecidableRel G.Adj], LovaszVT.IsKEdgeCutConnected G 4 → ∃ (T₁ : SimpleGraph V) (T₂ : SimpleGraph V), T₁ ≤ G ∧ T₂ ≤ G ∧ T₁.IsTree ∧ T₂.IsTree ∧ Disjoint T₁.edgeSet T₂.edgeSet",
+      "statement_sha256": "6609e05bb6f7241b14a42591f8e509e204dc1b9091748d9bd283b01c071e3b02"
+    },
+    {
+      "name": "LovaszVT.g17_nonhamiltonian_heals_under_cliqueReplacement",
+      "statement": "LovaszVT.IsKRegular LovaszVT.G17 4 ∧ LovaszVT.G17.Connected ∧ ¬LovaszVT.IsHamiltonian LovaszVT.G17 ∧ LovaszVT.circumference LovaszVT.G17 = 12 ∧ Fintype.card LovaszVT.G17.Dart = 68 ∧ LovaszVT.IsHamiltonian (LovaszVT.CliqueReplacement LovaszVT.G17)",
+      "statement_sha256": "18de91f8490fbdc3851d5b003f16eda9abdbce1e72697679f3a3338397727ff0"
+    },
+    {
+      "name": "LovaszVT.g26_nontraceable_heals_under_cliqueReplacement",
+      "statement": "LovaszVT.IsKRegular LovaszVT.G26 5 ∧ LovaszVT.G26.Connected ∧ ¬LovaszVT.IsTraceable LovaszVT.G26 ∧ LovaszVT.IsSupereulerian LovaszVT.G26 ∧ Fintype.card LovaszVT.G26.Dart = 130 ∧ LovaszVT.IsHamiltonian (LovaszVT.CliqueReplacement LovaszVT.G26)",
+      "statement_sha256": "5ebe1adc12a6b524006e649d26f7afae100a22b0f9c9d0691c10cc284d9070ad"
+    },
+    {
+      "name": "LovaszVT.genPetersen_alspach_iso_exists",
+      "statement": "∀ (m : ℕ), Nonempty (LovaszVT.GenPetersen (6 * m + 5) 2 ≃g LovaszVT.GenPetersen (6 * m + 5) (3 * m + 2))",
+      "statement_sha256": "3a7021d63d2371a13af5fcc2a6506850116a517d6c703bf183d8846289fa4eaa"
+    },
+    {
+      "name": "LovaszVT.genPetersen_isCubic",
+      "statement": "∀ {n k : ℕ}, 3 ≤ n → 1 ≤ k → 2 * k < n → LovaszVT.IsCubic (LovaszVT.GenPetersen n k)",
+      "statement_sha256": "ee8660e5403dfa6c6b4e7e244e893d6969d8488ed20a82150af9fcce2842e2e7"
+    },
+    {
+      "name": "LovaszVT.gp_fgw_alspach_arithmetic_collision",
+      "statement": "∀ (m : ℕ),\n  have n := 6 * m + 5;\n  n ≠ 10 ∧ (2 ^ 2 % n = 1 ∨ 2 ^ 2 % n = n - 1 ↔ m = 0) ∧ ((3 * m + 2) ^ 2 % n = 1 ∨ (3 * m + 2) ^ 2 % n = n - 1 ↔ m = 0)",
+      "statement_sha256": "67454939bf2fedca1002be3c25c09e9555e990d0437dad9f2bfcccb76ad32c04"
+    },
+    {
+      "name": "LovaszVT.group336_no_subgroup_order_28_or_84",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : Fintype G], Fintype.card G = 336 → (∀ (P : Sylow 7 G), Nat.card ↥(Subgroup.normalizer ↑↑P) = 42) → ∀ (R : Subgroup G), Nat.card ↥R ≠ 28 ∧ Nat.card ↥R ≠ 84",
+      "statement_sha256": "a146e0e7cd55e8971147a36e534f1aee2f94ec5a466e43555fcb3aa9ab6b5086",
+      "statement_typed": "∀ {G : Type u_1} [inst : Group G] [inst_1 : Fintype G], Fintype.card G = 336 → (∀ (P : Sylow 7 G), Nat.card ↥(Subgroup.normalizer (↑(↑P : Subgroup G) : Set G)) = 42) → ∀ (R : Subgroup G), Nat.card ↥R ≠ 28 ∧ Nat.card ↥R ≠ 84"
+    },
+    {
+      "name": "LovaszVT.jaeger_supereulerian_of_two_spanning_trees",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] {G T₁ T₂ : SimpleGraph V}, T₁ ≤ G → T₂ ≤ G → T₁.IsTree → T₂.IsTree → Disjoint T₁.edgeSet T₂.edgeSet → LovaszVT.IsSupereulerian G",
+      "statement_sha256": "f574b0ecaa1bce02c882a2e776c17bd7e7978d5afbc6027209d4ad416b1c3b65"
+    },
+    {
+      "name": "LovaszVT.linePetersen_connected",
+      "statement": "LovaszVT.LinePetersen.Connected",
+      "statement_sha256": "c8d1645db0678eca6efa53cc37edf135286703f12ac550546583b01736d03362"
+    },
+    {
+      "name": "LovaszVT.linePetersen_hamilton_connected",
+      "statement": "∀ (u v : Fin 15), u ≠ v → ∃ (P : List (Fin 15)), LovaszVT.IsSimplePath LovaszVT.LinePetersen P ∧ P.length = 15 ∧ ∃ (h : P ≠ []), P.head h = u ∧ P.getLast h = v",
+      "statement_sha256": "fa80c07dc5678b92afe19bcb905495f1b2f2fc6bb24468c2c699067bda51e543"
+    },
+    {
+      "name": "LovaszVT.linePetersen_isKRegular_four",
+      "statement": "LovaszVT.IsKRegular LovaszVT.LinePetersen 4",
+      "statement_sha256": "c2e7c4a49e5f2e9c50a41b976ed207eff2c7ecc4070dede6a8b924ced389827e"
+    },
+    {
+      "name": "LovaszVT.linePetersen_isVertexTransitive",
+      "statement": "LovaszVT.IsVertexTransitive LovaszVT.LinePetersen",
+      "statement_sha256": "0591e196877f681782809af8ab823376c683f8c3b4bc2095f848322418be6c8a"
+    },
+    {
+      "name": "LovaszVT.linePetersen_undirected_hamCycle_card_eq_160",
+      "statement": "∃ (S : Finset (Finset (Sym2 (Fin 15)))), S.card = 160 ∧ ∀ (E : Finset (Sym2 (Fin 15))), E ∈ S ↔ ∃ (C : List (Fin 15)), LovaszVT.IsSimpleCycle LovaszVT.LinePetersen C ∧ C.length = 15 ∧ LovaszVT.cycleEdgeFinset C = E",
+      "statement_sha256": "b67c8be7339465ca28cfe152d000a91e6f00cc77ad703b9e487761c903c18840"
+    },
+    {
+      "name": "LovaszVT.mader_vt_edge_connectivity",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj] {d : ℕ}, G.Connected → LovaszVT.IsVertexTransitive G → LovaszVT.IsKRegular G d → LovaszVT.IsKEdgeCutConnected G d",
+      "statement_sha256": "9ba18c860616334266f19421598877f9fe9c7f8e81ee8b54325b1b6c39e86c33"
+    },
+    {
+      "name": "LovaszVT.menger_vertex_transversal",
+      "statement": "∀ {V : Type u} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (A B : Finset V) (k : ℕ), (∀ (S : Finset V), LovaszVT.IsABSeparator G A B S → k ≤ S.card) → ∃ (Ps : Fin k → List V), (∀ (i : Fin k), LovaszVT.IsABPath G A B (Ps i)) ∧ ∀ (i j : Fin k), i ≠ j → (Ps i).Disjoint (Ps j)",
+      "statement_sha256": "d33ff796a598019cd260aa848faf0b4faf0560b85a930e1d1d11cf06234531bd"
+    },
+    {
+      "name": "LovaszVT.petersen_circumference_eq_nine",
+      "statement": "LovaszVT.circumference LovaszVT.Petersen = 9",
+      "statement_sha256": "9b5d4f1a3f5b0eddd8e22f851140970636f2abb045394cb9dbd484bcb0bc1be6"
+    },
+    {
+      "name": "LovaszVT.petersen_connected",
+      "statement": "LovaszVT.Petersen.Connected",
+      "statement_sha256": "d24ccce213399a1fb01adae62a2fc8ea984a30976814597b8d8bee9f51496c26"
+    },
+    {
+      "name": "LovaszVT.petersen_girth_five",
+      "statement": "(∀ (a b c : Fin 10), ¬(LovaszVT.Petersen.Adj a b ∧ LovaszVT.Petersen.Adj b c ∧ LovaszVT.Petersen.Adj c a)) ∧ (∀ (a b c d : Fin 10), a ≠ c → b ≠ d → ¬(LovaszVT.Petersen.Adj a b ∧ LovaszVT.Petersen.Adj b c ∧ LovaszVT.Petersen.Adj c d ∧ LovaszVT.Petersen.Adj d a)) ∧ LovaszVT.HasCycleOfLength LovaszVT.Petersen 5",
+      "statement_sha256": "67f0697cab634f3f4c89e830e4de5a027b3588422ae7ee6bfacdd5cd8160573e"
+    },
+    {
+      "name": "LovaszVT.petersen_isCubic",
+      "statement": "LovaszVT.IsCubic LovaszVT.Petersen",
+      "statement_sha256": "58076b3f0cac4a4d995b9a46870984f1e7615fdcf6852a920353979654ecdae7"
+    },
+    {
+      "name": "LovaszVT.petersen_isVertexTransitive",
+      "statement": "LovaszVT.IsVertexTransitive LovaszVT.Petersen",
+      "statement_sha256": "180a1a44cf51861b99cd967a17152a94c3484a4c5027fe14b52bbe25c74e0f89"
+    },
+    {
+      "name": "LovaszVT.petersen_longestPathOrder_eq_ten",
+      "statement": "LovaszVT.longestPathOrder LovaszVT.Petersen = 10",
+      "statement_sha256": "b118dfe74d77452541486edb24351e7b4800b35bf37092a8dd1569c927eb9360"
+    },
+    {
+      "name": "LovaszVT.petersen_not_hamiltonian",
+      "statement": "¬LovaszVT.IsHamiltonian LovaszVT.Petersen",
+      "statement_sha256": "be4affa156f8718ee92f4a9ced85fd101f2de5d47ddc0b8ff4e86adb103d335c"
+    },
+    {
+      "name": "LovaszVT.s5_no_regular_subgroup_order_10",
+      "statement": "∀ (R : Subgroup (Equiv.Perm (Fin 5))), Nat.card ↥R = 10 → ¬∀ σ ∈ R, σ ≠ 1 → ∀ (s : Finset (Fin 5)), s.card = 2 → Finset.image (⇑σ) s ≠ s",
+      "statement_sha256": "56365326727303e9320104e6b5736174447a8acc7ca55ab35019f06cdb01a3b9",
+      "statement_typed": "∀ (R : Subgroup (Equiv.Perm (Fin 5))), Nat.card ↥R = 10 → ¬∀ σ ∈ R, σ ≠ 1 → ∀ (s : Finset (Fin 5)), s.card = 2 → Finset.image (⇑σ : Fin 5 → Fin 5) s ≠ s"
+    },
+    {
+      "name": "LovaszVT.s5_no_subgroup_order_30",
+      "statement": "∀ (R : Subgroup (Equiv.Perm (Fin 5))), Nat.card ↥R ≠ 30",
+      "statement_sha256": "a5e30367fb08975f9c5a5b00ae1f556b21013796821838cd27e6629dfe8e1d08"
+    },
+    {
+      "name": "LovaszVT.sporadics_not_cayley",
+      "statement": "¬LovaszVT.IsCayleyGraph LovaszVT.Petersen ∧ ¬LovaszVT.IsCayleyGraph (LovaszVT.TriangleTruncation LovaszVT.Petersen) ∧ ¬LovaszVT.IsCayleyGraph LovaszVT.Coxeter ∧ ¬LovaszVT.IsCayleyGraph (LovaszVT.TriangleTruncation LovaszVT.Coxeter)",
+      "statement_sha256": "7f7012d0488542d036d1a702863b0c5fd80a461f94af2353b1bbdf363fbe2aa1"
+    },
+    {
+      "name": "LovaszVT.theorem1A_babai_crossover_64",
+      "statement": "(∀ (n : Fin 64), 3 ≤ ↑n → LovaszVT.bNew ↑n = LovaszVT.babaiBound ↑n) ∧ LovaszVT.bNew 64 = 15 ∧ LovaszVT.babaiBound 64 = 14 ∧ LovaszVT.bDevos 444 = 37 ∧ LovaszVT.babaiBound 444 = 37 ∧ LovaszVT.bDevos 445 = 38 ∧ LovaszVT.babaiBound 445 = 37 ∧ LovaszVT.bNew 1125 = 75 ∧ 3 * 75 ^ 5 = 5 * 1125 ^ 3",
+      "statement_sha256": "262428222cde6f9cae78f63079ef0ee700c28ebc21bfbd4b576105be9a17525c",
+      "statement_typed": "(∀ (n : Fin 64), 3 ≤ (↑n : ℕ) → LovaszVT.bNew (↑n : ℕ) = LovaszVT.babaiBound (↑n : ℕ)) ∧ LovaszVT.bNew 64 = 15 ∧ LovaszVT.babaiBound 64 = 14 ∧ LovaszVT.bDevos 444 = 37 ∧ LovaszVT.babaiBound 444 = 37 ∧ LovaszVT.bDevos 445 = 38 ∧ LovaszVT.babaiBound 445 = 37 ∧ LovaszVT.bNew 1125 = 75 ∧ 3 * 75 ^ 5 = 5 * 1125 ^ 3"
+    },
+    {
+      "name": "LovaszVT.theorem1A_devos_crossover_445",
+      "statement": "(∀ (n : Fin 445), 3 ≤ ↑n → LovaszVT.bDevos ↑n = LovaszVT.babaiBound ↑n) ∧ LovaszVT.bDevos 445 = 38 ∧ LovaszVT.babaiBound 445 = 37",
+      "statement_sha256": "986972868ce2d77b3fb7d80f84e2545c236de8e111130db22b2a79823d775b0c",
+      "statement_typed": "(∀ (n : Fin 445), 3 ≤ (↑n : ℕ) → LovaszVT.bDevos (↑n : ℕ) = LovaszVT.babaiBound (↑n : ℕ)) ∧ LovaszVT.bDevos 445 = 38 ∧ LovaszVT.babaiBound 445 = 37"
+    },
+    {
+      "name": "LovaszVT.theorem1A_unique_equality_1125",
+      "statement": "∀ {k n t : ℕ}, 3 ≤ k → 1 ≤ n → 1 ≤ t → k * n ≤ t ^ 2 → 2 * n ≤ LovaszVT.sElem k * t → (3 * t ^ 5 = 5 * n ^ 3 ↔ k = 5 ∧ n = 1125 ∧ t = 75)",
+      "statement_sha256": "454c0dad657efaef29f0c2a0148f0d50c736d371c7dc18a751aa3995cb32295b"
+    },
+    {
+      "name": "LovaszVT.theorem1A_universal_3c5_ge_5n3",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj], G.Connected → LovaszVT.IsVertexTransitive G → 3 ≤ Fintype.card V → 5 * Fintype.card V ^ 3 ≤ 3 * LovaszVT.circumference G ^ 5 ∧ LovaszVT.bNew (Fintype.card V) ≤ LovaszVT.circumference G",
+      "statement_sha256": "27dd797c17c4056cc7246b3db90d92f76575323798e5b744484e7da1eae52bd7"
+    },
+    {
+      "name": "LovaszVT.transitive_hitting_card_mul_ge",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} [Nonempty V], LovaszVT.IsVertexTransitive G → ∀ (A B : Finset V) (r : ℕ), (∀ (σ : G ≃g G), r ≤ (A ∩ Finset.image (⇑σ) B).card) → r * Fintype.card V ≤ A.card * B.card",
+      "statement_sha256": "1d2bc9a6dc256bd4014fb1264b292a3ba551763f56f47f3ed6bb0b95d761f63b",
+      "statement_typed": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} [Nonempty V], LovaszVT.IsVertexTransitive G → ∀ (A B : Finset V) (r : ℕ), (∀ (σ : G ≃g G), r ≤ (A ∩ Finset.image (⇑σ : V → V) B).card) → r * Fintype.card V ≤ A.card * B.card"
+    },
+    {
+      "name": "LovaszVT.truncPetersen_invariants",
+      "statement": "Fintype.card LovaszVT.Petersen.Dart = 30 ∧ LovaszVT.circumference (LovaszVT.TriangleTruncation LovaszVT.Petersen) = 27 ∧ ¬LovaszVT.IsHamiltonian (LovaszVT.TriangleTruncation LovaszVT.Petersen) ∧ LovaszVT.longestPathOrder (LovaszVT.TriangleTruncation LovaszVT.Petersen) = 30 ∧ LovaszVT.IsTraceable (LovaszVT.TriangleTruncation LovaszVT.Petersen)",
+      "statement_sha256": "0799f0529d8643cbc95fbb305b699da7f1c18d8658c97641749cf1d8b47c0d52"
+    },
+    {
+      "name": "LovaszVT.two_longest_cycles_inter_ge_three",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj], LovaszVT.IsKVertexConnected G 3 → ∀ {C₁ C₂ : List V}, LovaszVT.IsSimpleCycle G C₁ → LovaszVT.IsSimpleCycle G C₂ → C₁.length = LovaszVT.circumference G → C₂.length = LovaszVT.circumference G → C₁.toFinset ≠ C₂.toFinset → 3 ≤ (C₁.toFinset ∩ C₂.toFinset).card",
+      "statement_sha256": "7fc827fe92e81b3afd3a1a2313ffe4214df0845517f0d53b3048f9d91ffe387d"
+    },
+    {
+      "name": "LovaszVT.vt_deg_ge_four_cliqueReplacement_hamiltonian",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj] {d : ℕ}, 4 ≤ d → G.Connected → LovaszVT.IsVertexTransitive G → LovaszVT.IsKRegular G d → LovaszVT.IsHamiltonian (LovaszVT.CliqueReplacement G)",
+      "statement_sha256": "35dcb005816de7f1b5c6c57aab4847f42bc06d5f3ddcd49addcb20beb4ec0153"
+    },
+    {
+      "name": "LovaszVT.vt_three_connected",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] [DecidableEq V] {G : SimpleGraph V} [inst_2 : DecidableRel G.Adj], G.Connected → LovaszVT.IsVertexTransitive G → (∀ (v : V), 3 ≤ G.degree v) → LovaszVT.IsKVertexConnected G 3",
+      "statement_sha256": "e7ddc49e6a94fad26a63d2f554b9f711d6e7a1fb0b608e238820cc8013ad2042"
+    }
+  ]
+}

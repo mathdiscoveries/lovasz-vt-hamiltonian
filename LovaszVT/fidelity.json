@@ -1,0 +1,720 @@
+{
+  "schema_version": 2,
+  "target": "LovaszVT",
+  "spec_module": "Challenge",
+  "source_doc": "sources/claims.md",
+  "sources_sha256": "46bc1ded96bc0b5e4ee9a1914b9ebe52364096914ef54855278f9ee9abd05c79",
+  "packet_sha256": "f4d1db37987eaf52e77ffb7fd6dbfc45b7b6a0244d83050a4855815c9e5f92ba",
+  "first_reading_sha256": "0b030e82ba08bd1a75baa0372fe0729c5f4fc4bd828114aea6c52dc8abe4e86e",
+  "backtranslation_sha256": "4d54b1e9792b4b0089bc3012a3379b47532be2cb4f712d1787e9b02f2b7fd547",
+  "auditors": [
+    {
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "first_reading_sha256": "0b030e82ba08bd1a75baa0372fe0729c5f4fc4bd828114aea6c52dc8abe4e86e",
+      "backtranslation_sha256": "4d54b1e9792b4b0089bc3012a3379b47532be2cb4f712d1787e9b02f2b7fd547"
+    },
+    {
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "scope": "scoped U1/BARRIERS/claims/swh-archive rebind addendum (zero .lean edits)"
+    }
+  ],
+  "scope": "All 49 compared pure-kernel theorems of LovaszVT (C1-C49: 23 headline main statements and 26 foundational/supporting statements) covering 21 of 22 audited paper claims and all 13 general theorems (Prong 1 universal circumference law 5 n^3 <= 3 c(G)^5 and c(G) >= bNew(n) with Menger, Watkins, DeVos-type lemmas and the n = 64 / n = 445 crossovers; Prong 2A exact cubic truncation laws with Petersen and Coxeter profiles; Prong 2B clique-replacement supereulerian equivalence, even-regular and d >= 4 vertex-transitive healing, Aut(K(G)) isomorphism and arc-transitivity, B14 / G17 / G26 witnesses; Prong 2C and 3 non-Cayley obstructions, generalized Petersen isomorphism and arithmetic collision, LinePetersen Hamilton-connectivity and exactly 160 Hamiltonian cycles); 378 verified declarations across 13 .lean files, 52 packet definitions/instances, 32 binder-bearing theorems with dedicated Sanity.lean non-vacuity witnesses, 17 binder-free theorems, 129 Sanity.lean checks. One documented irreducible outside-Lean barrier: U1 (Paper Claim 22), the exhaustive 1 <= n <= 15 census of 269 vertex-transitive graphs recorded in BARRIERS.md.",
+  "external_hypotheses": [],
+  "claims": [
+    {
+      "claim_id": "C1",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every finite simple graph G on a type V (with decidable equality), vertex subsets A, B : Finset V, and k : ℕ, if every (A, B)-vertex-separator S : Finset V satisfies k ≤ S.card, then there exists a family Ps : Fin k → List V of k pairwise vertex-disjoint simple (A, B)-paths in G.",
+      "lean_theorem": "LovaszVT.menger_vertex_transversal",
+      "lean_statement_sha256": "d33ff796a598019cd260aa848faf0b4faf0560b85a930e1d1d11cf06234531bd",
+      "nonvacuous_witness": "LovaszVT.Sanity.menger_vertex_transversal_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C2",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every finite nonempty vertex-transitive simple graph G on V, subsets A, B : Finset V, and r : ℕ, if r ≤ (A ∩ B.image σ).card for every graph automorphism σ : G ≃g G, then r * Fintype.card V ≤ A.card * B.card.",
+      "lean_theorem": "LovaszVT.transitive_hitting_card_mul_ge",
+      "lean_statement_sha256": "1d2bc9a6dc256bd4014fb1264b292a3ba551763f56f47f3ed6bb0b95d761f63b",
+      "nonvacuous_witness": "LovaszVT.Sanity.transitive_hitting_card_mul_ge_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C3",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Every finite connected vertex-transitive simple graph G on V in which every vertex v : V satisfies 3 ≤ G.degree v is 3-vertex-connected (IsKVertexConnected G 3).",
+      "lean_theorem": "LovaszVT.vt_three_connected",
+      "lean_statement_sha256": "e7ddc49e6a94fad26a63d2f554b9f711d6e7a1fb0b608e238820cc8013ad2042",
+      "nonvacuous_witness": "LovaszVT.Sanity.vt_three_connected_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C4",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "In every 3-vertex-connected finite simple graph G on V, any two simple cycles C₁, C₂ : List V of length equal to circumference G with distinct vertex sets C₁.toFinset ≠ C₂.toFinset satisfy 3 ≤ (C₁.toFinset ∩ C₂.toFinset).card.",
+      "lean_theorem": "LovaszVT.two_longest_cycles_inter_ge_three",
+      "lean_statement_sha256": "7fc827fe92e81b3afd3a1a2313ffe4214df0845517f0d53b3048f9d91ffe387d",
+      "nonvacuous_witness": "LovaszVT.Sanity.two_longest_cycles_inter_ge_three_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C5",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "In every 3-vertex-connected finite simple graph G on V, if C₁, C₂ : List V are two longest simple cycles (length equal to circumference G) with C₁.toFinset ≠ C₂.toFinset minimizing k := (C₁.toFinset ∩ C₂.toFinset).card among all pairs of longest simple cycles with distinct vertex sets, then 3 ≤ k and there exists B : Finset V with B.card ≤ sElem k such that 2 ≤ (B ∩ C₃.toFinset).card for every simple cycle C₃ of length equal to circumference G.",
+      "lean_theorem": "LovaszVT.exists_refined_separator_hit_ge_two",
+      "lean_statement_sha256": "0de6f243c328e75cdde0d843d0646fec2d294d8f9365ad5dc83c5b141d9a2914",
+      "nonvacuous_witness": "LovaszVT.Sanity.exists_refined_separator_hit_ge_two_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C6",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every finite connected vertex-transitive simple graph G on V with 3 ≤ Fintype.card V, we have 5 * Fintype.card V ^ 3 ≤ 3 * circumference G ^ 5 and bNew (Fintype.card V) ≤ circumference G.",
+      "lean_theorem": "LovaszVT.theorem1A_universal_3c5_ge_5n3",
+      "lean_statement_sha256": "27dd797c17c4056cc7246b3db90d92f76575323798e5b744484e7da1eae52bd7",
+      "nonvacuous_witness": "LovaszVT.Sanity.theorem1A_universal_3c5_ge_5n3_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C7",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For all natural numbers k ≥ 3, n ≥ 1, and t ≥ 1 satisfying k * n ≤ t ^ 2 and 2 * n ≤ sElem k * t, equality 3 * t ^ 5 = 5 * n ^ 3 holds if and only if k = 5, n = 1125, and t = 75.",
+      "lean_theorem": "LovaszVT.theorem1A_unique_equality_1125",
+      "lean_statement_sha256": "454c0dad657efaef29f0c2a0148f0d50c736d371c7dc18a751aa3995cb32295b",
+      "nonvacuous_witness": "LovaszVT.Sanity.theorem1A_unique_equality_1125_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C8",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For all n : Fin 64 with 3 ≤ n.1, bNew n.1 = babaiBound n.1; moreover, bNew 64 = 15, babaiBound 64 = 14, bDevos 444 = 37, babaiBound 444 = 37, bDevos 445 = 38, babaiBound 445 = 37, bNew 1125 = 75, and 3 * 75 ^ 5 = 5 * 1125 ^ 3.",
+      "lean_theorem": "LovaszVT.theorem1A_babai_crossover_64",
+      "lean_statement_sha256": "262428222cde6f9cae78f63079ef0ee700c28ebc21bfbd4b576105be9a17525c",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C9",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For all n : Fin 445 with 3 ≤ n.1, bDevos n.1 = babaiBound n.1; moreover, bDevos 445 = 38 and babaiBound 445 = 37.",
+      "lean_theorem": "LovaszVT.theorem1A_devos_crossover_445",
+      "lean_statement_sha256": "986972868ce2d77b3fb7d80f84e2545c236de8e111130db22b2a79823d775b0c",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C10",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every finite nonempty cubic simple graph G on V (IsCubic G), circumference (TriangleTruncation G) = 3 * circumference G.",
+      "lean_theorem": "LovaszVT.cubic_truncation_circumference_eq_three_mul",
+      "lean_statement_sha256": "1a33e58e12ac50ec714292d6798cfc75e54ef33e1b6ca7de910528d755db7292",
+      "nonvacuous_witness": "LovaszVT.Sanity.cubic_truncation_circumference_eq_three_mul_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C11",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every finite nonempty cubic simple graph G on V (IsCubic G), IsHamiltonian (TriangleTruncation G) holds if and only if IsHamiltonian G holds.",
+      "lean_theorem": "LovaszVT.cubic_truncation_isHamiltonian_iff",
+      "lean_statement_sha256": "cbf5aba9df8697f441ec84908f65d29d7d6789787a8c1cf0a3f65a1d59cb5b27",
+      "nonvacuous_witness": "LovaszVT.Sanity.cubic_truncation_isHamiltonian_iff_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C12",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every finite nonempty cubic simple graph G on V (IsCubic G), longestPathOrder (TriangleTruncation G) = 3 * longestPathOrder G.",
+      "lean_theorem": "LovaszVT.cubic_truncation_longestPathOrder_eq_three_mul",
+      "lean_statement_sha256": "1d34ef145cc2dd9e318cd08833e7f7551e3ddbcea7b0d159d6b1583fc8a8648c",
+      "nonvacuous_witness": "LovaszVT.Sanity.cubic_truncation_longestPathOrder_eq_three_mul_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C13",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every finite nonempty cubic simple graph G on V (IsCubic G), IsTraceable (TriangleTruncation G) holds if and only if IsTraceable G holds.",
+      "lean_theorem": "LovaszVT.cubic_truncation_isTraceable_iff",
+      "lean_statement_sha256": "beae71cd8114a327e3f5a8abdc18faf842eb192a733b12082b69477dda51d83d",
+      "nonvacuous_witness": "LovaszVT.Sanity.cubic_truncation_isTraceable_iff_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C14",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The Petersen graph Petersen = GenPetersen 5 2 on Fin 10 is cubic (IsCubic Petersen).",
+      "lean_theorem": "LovaszVT.petersen_isCubic",
+      "lean_statement_sha256": "58076b3f0cac4a4d995b9a46870984f1e7615fdcf6852a920353979654ecdae7",
+      "nonvacuous_witness": "LovaszVT.Sanity.petersen_isCubic_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C15",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The Petersen graph Petersen on Fin 10 is vertex-transitive (IsVertexTransitive Petersen).",
+      "lean_theorem": "LovaszVT.petersen_isVertexTransitive",
+      "lean_statement_sha256": "180a1a44cf51861b99cd967a17152a94c3484a4c5027fe14b52bbe25c74e0f89",
+      "nonvacuous_witness": "LovaszVT.Sanity.petersen_isVertexTransitive_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C16",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The Petersen graph Petersen on Fin 10 is connected (Petersen.Connected).",
+      "lean_theorem": "LovaszVT.petersen_connected",
+      "lean_statement_sha256": "d24ccce213399a1fb01adae62a2fc8ea984a30976814597b8d8bee9f51496c26",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C17",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The Petersen graph Petersen has no triangles (for all a, b, c : Fin 10, ¬ (Petersen.Adj a b ∧ Petersen.Adj b c ∧ Petersen.Adj c a)), no 4-cycles (for all a, b, c, d : Fin 10 with a ≠ c and b ≠ d, ¬ (Petersen.Adj a b ∧ Petersen.Adj b c ∧ Petersen.Adj c d ∧ Petersen.Adj d a)), and contains a simple cycle of length 5 (HasCycleOfLength Petersen 5).",
+      "lean_theorem": "LovaszVT.petersen_girth_five",
+      "lean_statement_sha256": "67f0697cab634f3f4c89e830e4de5a027b3588422ae7ee6bfacdd5cd8160573e",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C18",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The Petersen graph Petersen is not Hamiltonian (¬ IsHamiltonian Petersen).",
+      "lean_theorem": "LovaszVT.petersen_not_hamiltonian",
+      "lean_statement_sha256": "be4affa156f8718ee92f4a9ced85fd101f2de5d47ddc0b8ff4e86adb103d335c",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C19",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The Petersen graph Petersen has exact circumference 9 (circumference Petersen = 9).",
+      "lean_theorem": "LovaszVT.petersen_circumference_eq_nine",
+      "lean_statement_sha256": "9b5d4f1a3f5b0eddd8e22f851140970636f2abb045394cb9dbd484bcb0bc1be6",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C20",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The Petersen graph Petersen has exact longest-path order 10 (longestPathOrder Petersen = 10).",
+      "lean_theorem": "LovaszVT.petersen_longestPathOrder_eq_ten",
+      "lean_statement_sha256": "b118dfe74d77452541486edb24351e7b4800b35bf37092a8dd1569c927eb9360",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C21",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "TriangleTruncation Petersen satisfies Fintype.card Petersen.Dart = 30, circumference (TriangleTruncation Petersen) = 27, ¬ IsHamiltonian (TriangleTruncation Petersen), longestPathOrder (TriangleTruncation Petersen) = 30, and IsTraceable (TriangleTruncation Petersen).",
+      "lean_theorem": "LovaszVT.truncPetersen_invariants",
+      "lean_statement_sha256": "0799f0529d8643cbc95fbb305b699da7f1c18d8658c97641749cf1d8b47c0d52",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C22",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The Coxeter graph Coxeter on Fin 28 is vertex-transitive (IsVertexTransitive Coxeter).",
+      "lean_theorem": "LovaszVT.coxeter_isVertexTransitive",
+      "lean_statement_sha256": "94b056b516ac968b7c64a65702d87066c89bbf77eb946a47e291eb3bf12eda25",
+      "nonvacuous_witness": "LovaszVT.Sanity.coxeter_isVertexTransitive_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C23",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The Coxeter graph Coxeter on Fin 28 is connected (Coxeter.Connected).",
+      "lean_theorem": "LovaszVT.coxeter_connected",
+      "lean_statement_sha256": "74c3129c9bbbfea9ac0d48e3a34f812b15c552b8cc524a66c533d06a4905b606",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C24",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "Coxeter and TriangleTruncation Coxeter satisfy IsCubic Coxeter, Fintype.card Coxeter.Dart = 84, ¬ IsHamiltonian Coxeter, circumference Coxeter = 27, longestPathOrder Coxeter = 28, IsTraceable Coxeter, ¬ IsHamiltonian (TriangleTruncation Coxeter), circumference (TriangleTruncation Coxeter) = 81, longestPathOrder (TriangleTruncation Coxeter) = 84, and IsTraceable (TriangleTruncation Coxeter).",
+      "lean_theorem": "LovaszVT.coxeter_and_truncCoxeter_exact",
+      "lean_statement_sha256": "cb5542826afab2131435c530570d0aee0497779f30983d0d1d0712705db062f6",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C25",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every finite d-regular simple graph G on V with 3 ≤ d and 2 ≤ Fintype.card V, IsHamiltonian (CliqueReplacement G) holds if and only if IsSupereulerian G holds.",
+      "lean_theorem": "LovaszVT.cliqueReplacement_hamiltonian_iff_supereulerian",
+      "lean_statement_sha256": "590648e003ff54d571185e115952a1322f40afad5e405bba74c63f60a2c54f9e",
+      "nonvacuous_witness": "LovaszVT.Sanity.cliqueReplacement_hamiltonian_iff_supereulerian_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C26",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every finite connected (2 * m)-regular simple graph G on V with 2 ≤ m, CliqueReplacement G is Hamiltonian (IsHamiltonian (CliqueReplacement G)).",
+      "lean_theorem": "LovaszVT.cliqueReplacement_even_regular_hamiltonian",
+      "lean_statement_sha256": "a6db5be1b310520efb2cfd52c8a04ba2608a72c30245d3abbede7a23c1bed0b7",
+      "nonvacuous_witness": "LovaszVT.Sanity.cliqueReplacement_even_regular_hamiltonian_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C27",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Every finite connected vertex-transitive d-regular simple graph G on V is d-edge-cut-connected (IsKEdgeCutConnected G d).",
+      "lean_theorem": "LovaszVT.mader_vt_edge_connectivity",
+      "lean_statement_sha256": "9ba18c860616334266f19421598877f9fe9c7f8e81ee8b54325b1b6c39e86c33",
+      "nonvacuous_witness": "LovaszVT.Sanity.mader_vt_edge_connectivity_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C28",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Every finite nonempty 4-edge-cut-connected simple graph G on V (IsKEdgeCutConnected G 4) admits two spanning subgraphs T₁, T₂ : SimpleGraph V with T₁ ≤ G, T₂ ≤ G, T₁.IsTree, T₂.IsTree, and Disjoint T₁.edgeSet T₂.edgeSet.",
+      "lean_theorem": "LovaszVT.exists_two_edge_disjoint_spanning_trees",
+      "lean_statement_sha256": "6609e05bb6f7241b14a42591f8e509e204dc1b9091748d9bd283b01c071e3b02",
+      "nonvacuous_witness": "LovaszVT.Sanity.exists_two_edge_disjoint_spanning_trees_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C29",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every finite simple graph G on V, if there exist spanning trees T₁, T₂ : SimpleGraph V with T₁ ≤ G, T₂ ≤ G, T₁.IsTree, T₂.IsTree, and Disjoint T₁.edgeSet T₂.edgeSet, then G is supereulerian (IsSupereulerian G).",
+      "lean_theorem": "LovaszVT.jaeger_supereulerian_of_two_spanning_trees",
+      "lean_statement_sha256": "f574b0ecaa1bce02c882a2e776c17bd7e7978d5afbc6027209d4ad416b1c3b65",
+      "nonvacuous_witness": "LovaszVT.Sanity.jaeger_supereulerian_of_two_spanning_trees_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C30",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every finite connected vertex-transitive d-regular simple graph G on V with 4 ≤ d, CliqueReplacement G is Hamiltonian (IsHamiltonian (CliqueReplacement G)).",
+      "lean_theorem": "LovaszVT.vt_deg_ge_four_cliqueReplacement_hamiltonian",
+      "lean_statement_sha256": "35dcb005816de7f1b5c6c57aab4847f42bc06d5f3ddcd49addcb20beb4ec0153",
+      "nonvacuous_witness": "LovaszVT.Sanity.vt_deg_ge_four_cliqueReplacement_hamiltonian_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C31",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every finite simple graph G on V in which every vertex v : V satisfies 3 ≤ G.degree v, there exists a group isomorphism between AutGroup (CliqueReplacement G) and AutGroup G (Nonempty (AutGroup (CliqueReplacement G) ≃* AutGroup G)).",
+      "lean_theorem": "LovaszVT.cliqueReplacement_aut_equiv",
+      "lean_statement_sha256": "3c249bf13a277f673680cba98b4688cbbe7a52e6acfee1d15ac55f1c91f5c558",
+      "nonvacuous_witness": "LovaszVT.Sanity.cliqueReplacement_aut_equiv_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C32",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every finite simple graph G on V in which every vertex v : V satisfies 3 ≤ G.degree v, IsVertexTransitive (CliqueReplacement G) holds if and only if IsArcTransitive G holds.",
+      "lean_theorem": "LovaszVT.cliqueReplacement_isVertexTransitive_iff_isArcTransitive",
+      "lean_statement_sha256": "ab25f35a25042ad6aa49d1c5cbbc4eeaeb058ac0119824ec4c171cb993b36a10",
+      "nonvacuous_witness": "LovaszVT.Sanity.cliqueReplacement_isVertexTransitive_iff_isArcTransitive_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C33",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "The graph B14 on Fin 14 satisfies IsKRegular B14 5, Fintype.card B14.Dart = 70, ¬ IsSupereulerian B14, and ¬ IsHamiltonian (CliqueReplacement B14).",
+      "lean_theorem": "LovaszVT.b14_bridged_not_hamiltonian",
+      "lean_statement_sha256": "0d5fc33ff51df91e3c8bd9497101e7961b12988759a6b4aed197b4001387149a",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C34",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "The graph G17 on Fin 17 satisfies IsKRegular G17 4, G17.Connected, ¬ IsHamiltonian G17, circumference G17 = 12, Fintype.card G17.Dart = 68, and IsHamiltonian (CliqueReplacement G17).",
+      "lean_theorem": "LovaszVT.g17_nonhamiltonian_heals_under_cliqueReplacement",
+      "lean_statement_sha256": "18de91f8490fbdc3851d5b003f16eda9abdbce1e72697679f3a3338397727ff0",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C35",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "The graph G26 on Fin 26 satisfies IsKRegular G26 5, G26.Connected, ¬ IsTraceable G26, IsSupereulerian G26, Fintype.card G26.Dart = 130, and IsHamiltonian (CliqueReplacement G26).",
+      "lean_theorem": "LovaszVT.g26_nontraceable_heals_under_cliqueReplacement",
+      "lean_statement_sha256": "5ebe1adc12a6b524006e649d26f7afae100a22b0f9c9d0691c10cc284d9070ad",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C36",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "No subgroup R of Equiv.Perm (Fin 5) with Nat.card R = 10 acts freely on the 2-element subsets of Fin 5 (that is, ¬ (∀ σ ∈ R, σ ≠ 1 → ∀ s : Finset (Fin 5), s.card = 2 → s.image σ ≠ s)).",
+      "lean_theorem": "LovaszVT.s5_no_regular_subgroup_order_10",
+      "lean_statement_sha256": "56365326727303e9320104e6b5736174447a8acc7ca55ab35019f06cdb01a3b9",
+      "nonvacuous_witness": "LovaszVT.Sanity.s5_no_regular_subgroup_order_10_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C37",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Every subgroup R of Equiv.Perm (Fin 5) satisfies Nat.card R ≠ 30.",
+      "lean_theorem": "LovaszVT.s5_no_subgroup_order_30",
+      "lean_statement_sha256": "a5e30367fb08975f9c5a5b00ae1f556b21013796821838cd27e6629dfe8e1d08",
+      "nonvacuous_witness": "LovaszVT.Sanity.s5_no_subgroup_order_30_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C38",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every finite group G with Fintype.card G = 336 such that every Sylow 7-subgroup P : Sylow 7 G has normalizer of cardinality Nat.card (Subgroup.normalizer ((P : Subgroup G) : Set G)) = 42, every subgroup R : Subgroup G satisfies Nat.card R ≠ 28 and Nat.card R ≠ 84.",
+      "lean_theorem": "LovaszVT.group336_no_subgroup_order_28_or_84",
+      "lean_statement_sha256": "a146e0e7cd55e8971147a36e534f1aee2f94ec5a466e43555fcb3aa9ab6b5086",
+      "nonvacuous_witness": "LovaszVT.Sanity.group336_no_subgroup_order_28_or_84_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C39",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The automorphism group of the Coxeter graph has cardinality Nat.card (AutGroup Coxeter) = 336.",
+      "lean_theorem": "LovaszVT.coxeter_aut_card_eq_336",
+      "lean_statement_sha256": "62b6a9914d5e60e195b8418a8935c80d54fa66020703d23d25f4feff63da8acd",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C40",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "Every Sylow 7-subgroup P : Sylow 7 (AutGroup Coxeter) has normalizer of cardinality Nat.card (Subgroup.normalizer ((P : Subgroup (AutGroup Coxeter)) : Set (AutGroup Coxeter))) = 42.",
+      "lean_theorem": "LovaszVT.coxeter_sylow7_normalizer_card_eq_42",
+      "lean_statement_sha256": "06432b4270067672227c0ecd8e0e0d63fa804dc8f39091021551fb9047951ccb",
+      "nonvacuous_witness": "LovaszVT.Sanity.coxeter_sylow7_normalizer_card_eq_42_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C41",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "None of Petersen, TriangleTruncation Petersen, Coxeter, or TriangleTruncation Coxeter is a Cayley graph (¬ IsCayleyGraph Petersen ∧ ¬ IsCayleyGraph (TriangleTruncation Petersen) ∧ ¬ IsCayleyGraph Coxeter ∧ ¬ IsCayleyGraph (TriangleTruncation Coxeter)).",
+      "lean_theorem": "LovaszVT.sporadics_not_cayley",
+      "lean_statement_sha256": "7f7012d0488542d036d1a702863b0c5fd80a461f94af2353b1bbdf363fbe2aa1",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C42",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For all natural numbers n, k with 3 ≤ n, 1 ≤ k, and 2 * k < n, the generalized Petersen graph GenPetersen n k on Fin (2 * n) is cubic (IsCubic (GenPetersen n k)).",
+      "lean_theorem": "LovaszVT.genPetersen_isCubic",
+      "lean_statement_sha256": "ee8660e5403dfa6c6b4e7e244e893d6969d8488ed20a82150af9fcce2842e2e7",
+      "nonvacuous_witness": "LovaszVT.Sanity.genPetersen_isCubic_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C43",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every natural number m : ℕ, there exists a graph isomorphism between GenPetersen (6 * m + 5) 2 and GenPetersen (6 * m + 5) (3 * m + 2) (Nonempty (GenPetersen (6 * m + 5) 2 ≃g GenPetersen (6 * m + 5) (3 * m + 2))).",
+      "lean_theorem": "LovaszVT.genPetersen_alspach_iso_exists",
+      "lean_statement_sha256": "3a7021d63d2371a13af5fcc2a6506850116a517d6c703bf183d8846289fa4eaa",
+      "nonvacuous_witness": "LovaszVT.Sanity.genPetersen_alspach_iso_exists_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C44",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every natural number m : ℕ, letting n := 6 * m + 5, we have n ≠ 10, (2 ^ 2 % n = 1 ∨ 2 ^ 2 % n = n - 1) ↔ m = 0, and ((3 * m + 2) ^ 2 % n = 1 ∨ (3 * m + 2) ^ 2 % n = n - 1) ↔ m = 0.",
+      "lean_theorem": "LovaszVT.gp_fgw_alspach_arithmetic_collision",
+      "lean_statement_sha256": "67454939bf2fedca1002be3c25c09e9555e990d0437dad9f2bfcccb76ad32c04",
+      "nonvacuous_witness": "LovaszVT.Sanity.gp_fgw_alspach_arithmetic_collision_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C45",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The graph LinePetersen on Fin 15 is 4-regular (IsKRegular LinePetersen 4).",
+      "lean_theorem": "LovaszVT.linePetersen_isKRegular_four",
+      "lean_statement_sha256": "c2e7c4a49e5f2e9c50a41b976ed207eff2c7ecc4070dede6a8b924ced389827e",
+      "nonvacuous_witness": "LovaszVT.Sanity.linePetersen_isKRegular_four_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C46",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The graph LinePetersen on Fin 15 is vertex-transitive (IsVertexTransitive LinePetersen).",
+      "lean_theorem": "LovaszVT.linePetersen_isVertexTransitive",
+      "lean_statement_sha256": "0591e196877f681782809af8ab823376c683f8c3b4bc2095f848322418be6c8a",
+      "nonvacuous_witness": "LovaszVT.Sanity.linePetersen_isVertexTransitive_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C47",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The graph LinePetersen on Fin 15 is connected (LinePetersen.Connected).",
+      "lean_theorem": "LovaszVT.linePetersen_connected",
+      "lean_statement_sha256": "c8d1645db0678eca6efa53cc37edf135286703f12ac550546583b01736d03362",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C48",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every pair of distinct vertices u, v : Fin 15 with u ≠ v, there exists a spanning simple path P : List (Fin 15) in LinePetersen of length 15 with P ≠ [], P.head = u, and P.getLast = v.",
+      "lean_theorem": "LovaszVT.linePetersen_hamilton_connected",
+      "lean_statement_sha256": "fa80c07dc5678b92afe19bcb905495f1b2f2fc6bb24468c2c699067bda51e543",
+      "nonvacuous_witness": "LovaszVT.Sanity.linePetersen_hamilton_connected_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C49",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "There exists a finite set S : Finset (Finset (Sym2 (Fin 15))) of cardinality S.card = 160 such that for every E : Finset (Sym2 (Fin 15)), E ∈ S holds if and only if there exists a simple cycle C : List (Fin 15) in LinePetersen of length 15 with cycleEdgeFinset C = E.",
+      "lean_theorem": "LovaszVT.linePetersen_undirected_hamCycle_card_eq_160",
+      "lean_statement_sha256": "b67c8be7339465ca28cfe152d000a91e6f00cc77ad703b9e487761c903c18840",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "U1",
+      "is_main": false,
+      "role": "outside_lean_barrier",
+      "informal_statement": "Across all 269 finite vertex-transitive graphs of orders 1 ≤ n ≤ 15 (229 connected, 263 Cayley, 6 non-Cayley, matching OEIS A006799, A006800, and A185959), every connected vertex-transitive graph on 3 ≤ n ≤ 15 vertices other than Petersen (n = 10, 0 Hamiltonian cycles) is Hamiltonian (226 connected Hamiltonian graphs), and among those with valency d ≥ 3 every graph other than Petersen is H*-connected (Hamilton-connected if non-bipartite, Hamilton-laceable if bipartite; d = 2 odd cycles C_n with n ≥ 5, such as C_5, are not Hamilton-connected). Among all 43 connected d ≥ 3 vertex-transitive graphs of order 15, L(Petersen) uniquely attains the global minimum of 160 undirected Hamiltonian cycles (runner-up 325 on a 4-regular circulant; all 36 graphs with d ≥ 6 have at least 115,185 Hamiltonian cycles).",
+      "lean_theorem": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_compute_scale",
+      "outside_lean_barrier": "U1 requires an exhaustive classification of all 269 vertex-transitive graphs of orders 1 through 15 and exact cycle and path computations across the census. Proposition 35 uses an external computational certificate for these results, including H*-connectedness for connected graphs of valency d ≥ 3 other than Petersen in the stated range. Lean proves the individual properties of LinePetersen in C45–C49. It is 4-regular, vertex-transitive, connected and Hamilton-connected, and C49 counts exactly 160 undirected Hamiltonian cycles. Uniqueness of this minimum among all 43 connected d ≥ 3 vertex-transitive graphs of order 15 belongs strictly to external U1.",
+      "notes": "The valency hypothesis applies to H*-connectedness. A spanning path in a cycle has adjacent endpoints, so C_3 is Hamilton-connected and odd cycles C_n with n ≥ 5, including C_5, fail Hamilton-connectedness. The census remains outside Lean."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "modulo_operator",
+      "declaration": "LovaszVT.IsSimpleCycle",
+      "justification": "(i + 1) % L.length is evaluated only for i : Fin L.length, so L.length > 0 and the modulus is never 0; it implements the cyclic wrap-around edge from the last vertex to the first."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LovaszVT.b14AdjBool",
+      "justification": "u.1 / 7 and v.1 / 7 divide by the constant 7 to pick the side (0 or 1) of a vertex of Fin 14; no zero divisor."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "LovaszVT.b14AdjBool",
+      "justification": "u.1 % 7 and v.1 % 7 take the in-side offset 0..6 modulo the constant 7; no zero modulus. Python transcription yields the intended 5-regular two-K7-minus-matching graph with bridge 0-7."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LovaszVT.ceilDiv",
+      "justification": "(a + b - 1) / b with b = 0 returns 0, but every call site divides by sElem k >= 9 (newCand, k >= 3) or k*(k+1) >= 12 (devosCand, k >= 3), so the zero-divisor case is unreachable from any theorem."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LovaszVT.ceilDiv",
+      "justification": "a + b - 1 truncates only when a = b = 0; call sites have b >= 9, so no truncation occurs and ceilDiv is the true ceiling of a / b."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "LovaszVT.ceilSqrt",
+      "justification": "Nat.sqrt is the total floor square root; Nat.sqrt (m - 1) + 1 is the least c with m <= c^2 for m >= 1 (checked in Python for m < 20000)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LovaszVT.ceilSqrt",
+      "justification": "m - 1 sits in the else-branch of if m = 0, so m >= 1 and the subtraction is exact."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "LovaszVT.circumference",
+      "justification": "Finset.sup id over lengths in range (|V| + 1) returns 0 for acyclic graphs; range covers every Nodup cycle length. Every use is either under hypotheses that force a cycle (C4, C5 via an explicit cycle of that length; C6 connected VT on >= 3 vertices; C10 cubic) or a concrete value 9, 12, 27, 81 that excludes the junk 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LovaszVT.coxeterAdjBool",
+      "justification": "u.1 / 7 divides by the constant 7 to select ring 0, 1, 2 among vertices 0..20; no zero divisor."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "LovaszVT.coxeterAdjBool",
+      "justification": "% 7 takes positions on the three heptagons (constant modulus 7, step ru + 1 in {1, 2, 3}); Python confirms a cubic graph with |Aut| = 336 and circumference 27."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LovaszVT.coxeterAdjBool",
+      "justification": "v.1 - 21 and u.1 - 21 occur only in branches guarded by 21 <= v.1 (resp. 21 <= u.1), so they are exact centre indices 0..6."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "LovaszVT.coxeter_aut_card_eq_336",
+      "justification": "Nat.card of AutGroup Coxeter, a subgroup of Perm (Fin 28), is finite, so the infinite-type junk 0 cannot occur; 336 is the true order (Python backtracking)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "LovaszVT.coxeter_sylow7_normalizer_card_eq_42",
+      "justification": "Normaliser of a Sylow-7 subgroup inside the finite group AutGroup Coxeter; Nat.card is the genuine order 42 (Python: 8 Sylow-7 subgroups, normalisers of order 42 = 336 / 8)."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "LovaszVT.cycleEdgeFinset",
+      "justification": "(i + 1) % C.length with i : Fin C.length, so C.length > 0; produces the closing edge s(last, first) of the cyclic list."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LovaszVT.g17AdjBool",
+      "justification": "(u.1 - 2) / 5 divides by the constant 5 to select one of three K5-minus-edge blocks; no zero divisor."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "LovaszVT.g17AdjBool",
+      "justification": "(u.1 - 2) % 5 is the in-block offset (constant modulus 5); Python confirms 4-regular G17 with 68 darts."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LovaszVT.g17AdjBool",
+      "justification": "u.1 - 2 and v.1 - 2 are reached only after the branches for vertex 0 and vertex 1 on either side, so u.1, v.1 >= 2 and nothing truncates."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "LovaszVT.g26AdjBool",
+      "justification": "(u.1 - 2) / 6 divides by the constant 6 to select one of four K6-minus-edge blocks; no zero divisor."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "LovaszVT.g26AdjBool",
+      "justification": "(u.1 - 2) % 6 is the in-block offset (constant modulus 6); Python confirms 5-regular G26 with 130 darts."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LovaszVT.g26AdjBool",
+      "justification": "u.1 - 2 and v.1 - 2 are reached only after the hub branches for vertices 0 and 1, so both operands are >= 2."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "LovaszVT.gpAdjBool",
+      "justification": "% n occurs only on branches with a vertex < n or after u.1, v.1 >= n, so n >= 1 there (Fin (2 * 0) is empty); k is not reduced mod n, which only matters outside C42 (2k < n) and the named instances."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LovaszVT.gpAdjBool",
+      "justification": "u.1 - n and v.1 - n occur in the final else-branch where both vertices are >= n, giving exact inner indices."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "LovaszVT.gp_fgw_alspach_arithmetic_collision",
+      "justification": "Modulus n = 6m + 5 >= 5, never 0; the congruences are the genuine FGW test k^2 = +-1 (mod n), checked in Python for m < 20000."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "LovaszVT.gp_fgw_alspach_arithmetic_collision",
+      "justification": "n - 1 with n = 6m + 5 >= 5 is exact and encodes the residue -1 mod n."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "LovaszVT.group336_no_subgroup_order_28_or_84",
+      "justification": "G carries Fintype with card 336, so Nat.card of normalisers and of R is the true finite order; the hypothesis is satisfiable (AutGroup Coxeter, Sanity witness) and not vacuous."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "LovaszVT.longestPathOrder",
+      "justification": "Finset.sup id over range (|V| + 1) returns 0 only for empty V; all uses (C12 under Nonempty V, Petersen 10, T(P) 30, Coxeter 28, T(Coxeter) 84) exclude the junk value."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "LovaszVT.s5_no_regular_subgroup_order_10",
+      "justification": "R is a subgroup of the finite Perm (Fin 5), so Nat.card R = 10 is a genuine order; it is satisfiable (D5, Sanity witness)."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "LovaszVT.s5_no_subgroup_order_30",
+      "justification": "R is a subgroup of the finite Perm (Fin 5), so Nat.card R is its true order and the claim cannot hold via junk 0 (Python census of S5 subgroup orders omits 30)."
+    }
+  ]
+}
