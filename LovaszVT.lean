@@ -19,7 +19,7 @@ public import LovaszVT.Hardening
 
 Pure-kernel Lean 4 + Mathlib formalization of universal finite-`n` circumference bounds,
 exact cubic triangle-truncation laws, `d`-clique-replacement supereulerian healing, and
-non-Cayley extremal obstructions related to Lovász's vertex-transitive Hamiltonian conjecture.
+concrete non-Cayley witness obstructions related to Lovász's vertex-transitive Hamiltonian conjecture.
 
 Generated and checked by AI systems.
 -/

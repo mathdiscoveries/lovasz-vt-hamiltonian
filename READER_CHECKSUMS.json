@@ -14,16 +14,16 @@
       "path": "LovaszVT/fidelity.json",
       "source_sha256": "f8b64f8bffd9c151ee7985cc9f3000b51f2bf5f5e60bb5a25a8a0d14e50359c4",
       "source_lines": 781,
-      "reader_sha256": "f5f8045376628c4b1f5177518063bd6d0975f9d39c523baeb3494af338fa64f3",
-      "reader_lines": 702,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "7395efcd9a6549a875e58118be28d291ec11dc8f84ce9a09680108bf74d53baa",
+      "reader_lines": 703,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "LovaszVT/receipt.json",
-      "source_sha256": "7a958d368488bb4f413535e788e8fcf447cd6b5938a38bfcc8aae0693369072c",
-      "source_lines": 5008,
-      "reader_sha256": "47d79c413bc3671fa9279915a8fc4495b4eef1d6f2b461dd896c9e7a28ceea2b",
-      "reader_lines": 4994,
+      "source_sha256": "58943b40634c2666f7bedd5e0d2c032353a078b7266c11bfcd4dff4aa0a9e7e2",
+      "source_lines": 5020,
+      "reader_sha256": "0f3155d91634f85e031435be67a09d1cbfbde0b67c6af45df58d6878dbd974f5",
+      "reader_lines": 4995,
       "summary": "standalone reader metadata export"
     },
     {

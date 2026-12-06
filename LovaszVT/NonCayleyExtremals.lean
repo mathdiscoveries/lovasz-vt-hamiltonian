@@ -17,7 +17,7 @@ public import Mathlib.GroupTheory.Perm.Cycle.Type
 import Mathlib.Tactic
 
 /-!
-# Prong 2C & Prong 3: Concrete Non-Cayley Obstructions, Generalized Petersen Collision, & Extremal Certificates
+# Prong 2C & Prong 3: Concrete Non-Cayley Obstructions, Generalized Petersen Collision, & Witness Certificates
 
 Generated and checked by AI systems.
 
