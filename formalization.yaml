@@ -13,12 +13,12 @@ project:
     and lp_V(T(G)) = 3 lp_V(G), with exact profiles for Petersen, Coxeter (including
     non-Hamiltonicity and c = 27), and their truncations. For d-clique replacement K(G) (d >= 3),
     it proves Hamiltonicity iff supereulerian, healing for all connected 2m-regular graphs
-    (m >= 2) and connected vertex-transitive graphs of degree d >= 4 (via Mader, k=2
-    Nash-Williams-Tutte, and Jaeger), Aut(K(G)) ≅ Aut(G), vertex-transitivity iff
-    arc-transitivity, non-Cayleyness of four named examples (Petersen, Coxeter, and
-    truncations), the generalized Petersen arithmetic collision, healing witnesses G17/G26,
-    bridged non-healing witness B14, and 160 undirected Hamiltonian cycles on L(Petersen).
-    Companion paper: https://mathdiscoveries.org/results/lovasz-vt-hamiltonian
+    (m >= 2) and connected vertex-transitive graphs of degree d >= 4 (via Mader, the
+    4-edge-connectivity k=2 Nash-Williams-Tutte corollary, and Jaeger's two-tree theorem),
+    Aut(K(G)) ≅ Aut(G), vertex-transitivity iff arc-transitivity, non-Cayleyness of four
+    named examples (Petersen, Coxeter, and truncations), the generalized Petersen collision,
+    healing witnesses G17/G26, bridged witness B14, and 160 undirected Hamiltonian cycles on
+    L(Petersen). Companion paper: https://mathdiscoveries.org/results/lovasz-vt-hamiltonian
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -33,12 +33,12 @@ sources:
   - title: "Universal Finite-n Circumference Bounds, Exact Cubic Truncation Laws, and Clique-Replacement Healing for Vertex-Transitive Graphs"
     authors:
       - "Tyler B. Hughes"
-    id: "https://doi.org/10.5281/zenodo.24793930"
+    id: "https://mathdiscoveries.org/results/lovasz-vt-hamiltonian"
     type: paper
-    location: "https://doi.org/10.5281/zenodo.24793930"
+    location: "https://mathdiscoveries.org/results/lovasz-vt-hamiltonian"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper stating the results formalized here. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/lovasz-vt-hamiltonian."
+    note: "The companion paper stating the results formalized here. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "Zur allgemeinen Kurventheorie"
     authors: ["Karl Menger"]
     id: "https://doi.org/10.4064/fm-10-1-96-115"
@@ -58,22 +58,22 @@ sources:
     id: "https://doi.org/10.1112/jlms/s1-36.1.445"
     type: paper
     location: "https://doi.org/10.1112/jlms/s1-36.1.445"
-    relationship: independently-proves
-    note: "Tree-packing theorem (Nash-Williams 1961), k = 2 case independently proved from first principles in LovaszVT.CliqueReplacement (exists_two_edge_disjoint_spanning_trees)."
+    relationship: other
+    note: "Tree-packing theorem characterizing k edge-disjoint spanning trees via all vertex partitions (Nash-Williams 1961). C28 (exists_two_edge_disjoint_spanning_trees in LovaszVT.CliqueReplacement) proves the narrower 4-edge-connectivity sufficient corollary for k = 2 (every finite nonempty simple graph with every nontrivial edge cut of size at least 4 has two edge-disjoint spanning trees), rather than the full partition characterization (which also covers graphs such as K_4 with minimum edge cut 3)."
   - title: "On the problem of decomposing a graph into n connected factors"
     authors: ["W. T. Tutte"]
     id: "https://doi.org/10.1112/jlms/s1-36.1.221"
     type: paper
     location: "https://doi.org/10.1112/jlms/s1-36.1.221"
-    relationship: independently-proves
-    note: "Independent tree-packing theorem (Tutte 1961), k = 2 case independently proved from first principles in exists_two_edge_disjoint_spanning_trees."
+    relationship: other
+    note: "Independent tree-packing theorem characterizing k edge-disjoint spanning trees via all vertex partitions (Tutte 1961). C28 (exists_two_edge_disjoint_spanning_trees in LovaszVT.CliqueReplacement) proves the narrower 4-edge-connectivity sufficient corollary for k = 2 rather than the full partition characterization (which also covers graphs such as K_4 with minimum edge cut 3)."
   - title: "On Eulerian and Hamiltonian graphs and line graphs"
     authors: ["Frank Harary", "C. St. J. A. Nash-Williams"]
     id: "https://doi.org/10.4153/CMB-1965-051-3"
     type: paper
     location: "https://doi.org/10.4153/CMB-1965-051-3"
-    relationship: independently-proves
-    note: "Dominating-Eulerian characterization of Hamiltonian line graphs (Harary-Nash-Williams 1965), whose clique-replacement equivalence is independently proved in cliqueReplacement_hamiltonian_iff_supereulerian."
+    relationship: other
+    note: "Dominating-Eulerian characterization of Hamiltonian line graphs (Harary-Nash-Williams 1965). Clique replacement K(G) coincides with the line graph of the once-subdivided graph of G, under which a dominating Eulerian subgraph of the subdivision corresponds to a spanning Eulerian subgraph of G; C25 (cliqueReplacement_hamiltonian_iff_supereulerian) proves this spanning-Eulerian clique-replacement equivalence directly rather than the general line-graph theorem."
   - title: "Connectivity of transitive graphs"
     authors: ["Mark E. Watkins"]
     id: "https://doi.org/10.1016/S0021-9800(70)80005-9"
@@ -115,7 +115,7 @@ sources:
     type: paper
     location: "https://doi.org/10.1002/jgt.3190030110"
     relationship: independently-proves
-    note: "4-edge-connected graphs are supereulerian via parity forests (Jaeger 1979), independently proved in jaeger_supereulerian_of_two_spanning_trees."
+    note: "Two-tree parity-forest theorem and 4-edge-connected supereulerianity (Jaeger 1979): C29 (jaeger_supereulerian_of_two_spanning_trees) proves the two-tree parity-forest implication (two edge-disjoint spanning trees imply a spanning Eulerian subgraph), and C28 (exists_two_edge_disjoint_spanning_trees) together with C29 yields the 4-edge-connectivity supereulerian consequence."
   - title: "The classification of Hamiltonian generalized Petersen graphs"
     authors: ["Brian Alspach"]
     id: "https://doi.org/10.1016/0095-8956(83)90042-4"
@@ -234,9 +234,9 @@ alignment:
     - name: "mader_vt_edge_connectivity"
       informal: "C27 (Paper Claim 14a, Mader). Every finite connected vertex-transitive d-regular graph is d-edge-cut-connected."
     - name: "exists_two_edge_disjoint_spanning_trees"
-      informal: "C28 (Paper Claim 14b, Nash-Williams-Tutte k = 2). Every finite nonempty 4-edge-cut-connected graph has two edge-disjoint spanning trees."
+      informal: "C28 (Paper Claim 14b, 4-edge-connectivity corollary of Nash-Williams-Tutte k = 2). Every finite nonempty 4-edge-cut-connected graph has two edge-disjoint spanning trees."
     - name: "jaeger_supereulerian_of_two_spanning_trees"
-      informal: "C29 (Paper Claim 14c, Jaeger). Every finite graph with two edge-disjoint spanning trees is supereulerian."
+      informal: "C29 (Paper Claim 14c, Jaeger two-tree parity-forest implication). Every finite graph with two edge-disjoint spanning trees is supereulerian (combined with C28, yields supereulerianity of 4-edge-cut-connected graphs)."
     - name: "vt_deg_ge_four_cliqueReplacement_hamiltonian"
       informal: "C30 (Paper Claim 14d, Theorem 3(3)). Every finite connected vertex-transitive graph of degree d >= 4 has Hamiltonian K(G)."
     - name: "cliqueReplacement_aut_equiv"
