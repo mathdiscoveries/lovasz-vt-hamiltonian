@@ -18,11 +18,11 @@ While Ma and Zhao (`arXiv:2610.02053`, Oct 2026) established an asymptotic linea
 
 ## Layout
 
-- `Challenge.lean`: Frozen Mathlib-only definitions (`53` public defs/abbrevs/instances, `52` referenced in `fidelity-packet.json`) and all `49` compared theorem statements (`sorry` bodies only).
+- `Challenge.lean`: Frozen Mathlib-only definitions (`53` public defs/abbrevs/instances, `52` referenced across the compared specification) and all `49` compared theorem statements (`sorry` bodies only).
 - `Solution.lean`: Re-exports `LovaszVT` (`public import LovaszVT`).
 - `comparator.json`: Palomar Comparator configuration checking all `49` theorems against `Challenge.lean`.
 - `LovaszVT/`: Root importer `LovaszVT.lean`, eight implementation modules (`Defs`, `Basic`, `Menger`, `LongestCycleLaw`, `CubicTruncation`, `CliqueReplacement`, `NonCayleyExtremals`, `Hardening`), `Sanity.lean`, and `Verify.lean` (`13` `.lean` files total including `Challenge.lean` and `Solution.lean`). See [`LovaszVT/README.md`](LovaszVT/README.md) for the module inventory.
-- `sources/claims.md`: Complete `C1`–`C49` + `U1` canonical claim ledger (`21 of 22` paper claims in Lean; `1` outside Lean).
+- `https://mathdiscoveries.org/results/lovasz-vt-hamiltonian`: Companion paper and canonical `C1`–`C49` + `U1` claim ledger (`21 of 22` paper claims in Lean; `1` outside Lean; see `BARRIERS.md`).
 - `BARRIERS.md`: Documentation of the irreducible `U1` (Paper Claim 22) compute barrier.
 - `formalization.yaml`: Palomar `v0.4` metadata and claim alignment.
 

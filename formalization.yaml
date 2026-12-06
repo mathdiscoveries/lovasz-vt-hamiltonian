@@ -12,13 +12,13 @@ project:
     consequence, and refined two-cycle separators. For cubic graphs, it proves c(T(G)) = 3 c(G)
     and lp_V(T(G)) = 3 lp_V(G), with exact profiles for Petersen, Coxeter (including
     non-Hamiltonicity and c = 27), and their truncations. For d-clique replacement K(G) (d >= 3),
-    it proves Hamiltonicity iff supereulerian, healing for every connected 2m-regular graph with
-    m >= 2 and every connected vertex-transitive graph of degree d >= 4 (via Mader, k=2
+    it proves Hamiltonicity iff supereulerian, healing for all connected 2m-regular graphs
+    (m >= 2) and connected vertex-transitive graphs of degree d >= 4 (via Mader, k=2
     Nash-Williams-Tutte, and Jaeger), Aut(K(G)) ≅ Aut(G), vertex-transitivity iff
-    arc-transitivity, non-Cayleyness of all four sporadic exceptions, the generalized Petersen
-    arithmetic collision, healing witnesses G17 and G26, the bridged non-healing witness B14, and
-    160 undirected Hamiltonian cycles on L(Petersen). Companion paper:
-    https://mathdiscoveries.org/results/lovasz-vt-hamiltonian
+    arc-transitivity, non-Cayleyness of four named examples (Petersen, Coxeter, and
+    truncations), the generalized Petersen arithmetic collision, healing witnesses G17/G26,
+    bridged non-healing witness B14, and 160 undirected Hamiltonian cycles on L(Petersen).
+    Companion paper: https://mathdiscoveries.org/results/lovasz-vt-hamiltonian
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -158,14 +158,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "AI systems."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, Verify.lean) and Palomar Comparator; individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud and local machines"
-      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel and Palomar Comparator."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) and Palomar Comparator performed mechanical proof checking. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "21 of 22 audited paper claims (49 compared theorems C1-C49) are formalized exact in Lean 4 without unproved hypotheses; 1 of 22 paper claims (U1 / Paper Claim 22, exhaustive 1 <= n <= 15 enumeration and Held-Karp cycle counting across all 269 vertex-transitive graphs) is outside Lean due to pure-kernel combinatorial search scale and is documented in BARRIERS.md (only the extremal witnesses Petersen and L(Petersen) are kernel-proved in Lean). In C42-C44 (Paper Claim 20), the classical Frucht-Graver-Watkins (1971) and Alspach (1983) external classifications are cited as background context while the GP(6m+5, 2) = GP(6m+5, 3m+2) isomorphism and arithmetic collision are proved exact in Lean."
@@ -173,8 +173,8 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "AI review systems"
-  notes: "Checked via LovaszVT/Verify.lean (378 verified declarations, 49/49 compared theorems, zero sorry, zero native_decide, standard axioms only) and LovaszVT/Sanity.lean (129 checks: 32 non-vacuity witnesses, 46 affirmative + 46 negative definition tests, 5 refutations). Statement-fidelity audit completed (PASS, 0 blocking reds). Independent mechanical replay in the Palomar submission pipeline is pending submission. No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Checked via LovaszVT/Verify.lean (378 verified declarations, 49/49 compared theorems, zero sorry, zero native_decide, standard axioms only) and LovaszVT/Sanity.lean (129 checks: 32 non-vacuity witnesses, 46 affirmative + 46 negative definition tests, 5 refutations). Independent mechanical replay in the Palomar submission pipeline is pending submission. An automated statement-fidelity assessment mapped the 49 formal Lean theorem statements against their informal mathematical statements; the pinned LovaszVT/fidelity.json records the claim-mapping ledger, non-vacuity witness references, domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "LovaszVT"
