@@ -277,3 +277,5 @@ alignment:
       informal: "C48 (Paper Claim 21d, Theorem 4(3)). LinePetersen is Hamilton-connected between every pair of distinct vertices."
     - name: "linePetersen_undirected_hamCycle_card_eq_160"
       informal: "C49 (Paper Claim 21e, Theorem 4(3)). LinePetersen has exact undirected Hamiltonian 15-cycle count 160."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Karl Menger, W. T. Tutte, C. St. J. A. Nash-Williams, and Frank Harary and cited authors in sources."
