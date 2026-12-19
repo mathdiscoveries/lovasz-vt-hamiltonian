@@ -58,7 +58,8 @@ obstructions:
      to a `68`-cycle (`IsHamiltonian (CliqueReplacement G17)`).
    - `B14 : SimpleGraph (Fin 14)` (`5`-regular connected with bridge `(0, 7)`): proved
      `¬ IsSupereulerian B14` via odd cut-parity and hence **`¬ IsHamiltonian (CliqueReplacement B14)`**
-     via Theorem 2B(1), proving sharpness of Theorem 2B(3)'s `4`-edge-connectivity hypothesis.
+     via Theorem 2B(1), showing that a connected `5`-regular graph (here `1`-edge-cut-connected
+     via bridge `(0, 7)`) can fail to heal under clique replacement.
 -/
 
 @[expose] public section
@@ -1831,7 +1832,9 @@ theorem isLPHamCyclePair_iff_mem_dfs {s t : Fin 15}
             · rfl
           rw [hgetA, hgetB]; exact hstep
 
-/-- Four explicit automorphisms in `Stab_{Aut(LinePetersen)}(0) ≅ D_4` mapping:
+/-- Four explicit graph automorphisms fixing vertex `0` (elements of the vertex stabilizer
+`Stab_{Aut(LinePetersen)}(0)`, which as background context is isomorphic to `D_4` although that
+full group isomorphism is not formalized here) mapping:
 - `k = 0`: `(1, 2) ↦ (3, 4)`
 - `k = 1`: `(1, 3) ↦ (1, 4)`
 - `k = 2`: `(1, 3) ↦ (2, 3)`
@@ -1900,8 +1903,9 @@ theorem lpPaths12_length : lpPaths12.length = 32 := by decide
 theorem lpPaths13_length : lpPaths13.length = 24 := by decide
 
 /-- Complete `160`-element list of canonical undirected Hamiltonian `15`-cycles in `LinePetersen`,
-assembled from the two `Stab(0)`-orbit representatives `(1, 2)` (`32`) and `(1, 3)` (`24`):
-`160 = 2 · 32 + 4 · 24`. -/
+assembled by transporting the two kernel-enumerated representative path lists for neighbor pairs
+`(1, 2)` (`32`) and `(1, 3)` (`24`) across all six unordered neighbor pairs of `0` via the four
+explicit automorphisms `lpStabFn 0..3`: `160 = 2 · 32 + 4 · 24`. -/
 def lpCanonicalHamCycles : List (List (Fin 15)) :=
   lpPaths12.map (0 :: ·) ++
   lpPaths13.map (0 :: ·) ++
@@ -2104,10 +2108,17 @@ private theorem lpCycleEdgeFinset_inj_canonical {C₁ C₂ : List (Fin 15)}
 
 /-- **Prong 3 Exact Hamiltonian Cycle Count of `LinePetersen` (`linePetersen_hamCycle_count_eq_160`):**
 Certifies in the pure Lean 4 kernel (ZERO `native_decide`) that `LinePetersen` (`n = 15, d = 4`)
-has **exact** undirected Hamiltonian cycle count **`160 = 2 · 32 + 4 · 24`** via `Stab(0) ≅ D_4`
-stabilizer-orbit decomposition:
+has **exact** undirected Hamiltonian cycle count **`160 = 2 · 32 + 4 · 24`** by transporting two
+kernel-enumerated path lists across the six unordered neighbor pairs of `0` using four explicit
+automorphisms fixing `0` (`lpStabFn 0..3`; as background context only, the full vertex stabilizer
+is isomorphic to `D_4`, which is not formalized as a group isomorphism here):
 1. `lpCanonicalHamCycles` has length `160` and `Nodup`;
-2. The two orbit classes `(1, 2)` and `(1, 3)` have exact cardinalities `32` and `24`, giving `2 * 32 + 4 * 24 = 160`;
+2. The four explicit automorphisms `lpStabFn 0..3` fixing `0` map the two representative neighbor
+   pairs `(1, 2)` and `(1, 3)` to the remaining four unordered neighbor pairs of `0`, partitioning
+   the `6` unordered neighbor pairs into two families of sizes `2` and `4`; kernel-evaluated
+   depth-first path enumeration (`lpPaths12`, `lpPaths13`) yields exact path counts
+   `lpPaths12.length = 32` and `lpPaths13.length = 24` for the two representatives, giving
+   `2 * 32 + 4 * 24 = 160` canonical Hamiltonian cycles;
 3. `lpCanonicalHamCycles` is sound and complete for `IsCanonicalLPHamCycle`;
 4. Every Hamiltonian `15`-cycle in `LinePetersen` shares its exact undirected edge set with a
    unique canonical cycle in `lpCanonicalHamCycles`, so the set of all undirected Hamiltonian
@@ -2407,10 +2418,11 @@ theorem b14_adj_iff (u v : Fin 14) :
     rintro rfl
     simp [b14AdjBool_irrefl] at h
 
-/-- **Sharpness Witness for Theorem 2B(3):**
-`B14` is `5`-regular on `14` vertices, has bridge `(0, 7)`, is NOT supereulerian (the cut
-`A = {0..6}` has odd boundary cardinality `1` in every connected spanning subgraph), and hence
-`CliqueReplacement B14` (`70` vertices) is NOT Hamiltonian! -/
+/-- **Non-Healing Connected `5`-Regular Contrast Witness (`B14`):**
+`B14` is connected and `5`-regular on `14` vertices with bridge `(0, 7)` (hence `1`-edge-cut-connected),
+is NOT supereulerian (the cut `A = {0..6}` has odd boundary cardinality `1` in every connected spanning
+subgraph), and hence `CliqueReplacement B14` (`70` vertices) is NOT Hamiltonian, showing that a
+connected `5`-regular graph can fail to heal under clique replacement. -/
 theorem b14_bridged_not_hamiltonian :
     IsKRegular B14 5 ∧ Fintype.card B14.Dart = 70 ∧
     ¬ IsSupereulerian B14 ∧ ¬ IsHamiltonian (CliqueReplacement B14) := by

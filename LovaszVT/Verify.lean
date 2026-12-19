@@ -12,15 +12,18 @@ public import LovaszVT
 
 Generated and checked by AI systems.
 
-Verifies via `#check` and `#print axioms` that **100%** (378 of 378) of public
-structures, definitions, abbreviations, instances, and theorems across all seven implementation
-modules of `LovaszVT` (`Basic`, `Menger`, `LongestCycleLaw`, `CubicTruncation`,
-`CliqueReplacement`, `NonCayleyExtremals`, `Hardening`) compile cleanly and depend ONLY on
-Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER `sorryAx`,
-`Lean.ofReduceBool`, `Lean.trustCompiler`, or any custom axiom.
+Runs `378` explicit axiom queries (`#check` and `#print axioms`) over a selected set of
+declarations — including all `49` Comparator theorems — across the eight implementation
+modules of `LovaszVT` (`Defs`, `Basic`, `Menger`, `LongestCycleLaw`, `CubicTruncation`,
+`CliqueReplacement`, `NonCayleyExtremals`, `Hardening`), confirming that every queried
+declaration compiles cleanly and depends ONLY on Lean 4's three standard axioms (`propext`,
+`Classical.choice`, `Quot.sound`) — NEVER `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler`,
+or any custom axiom. Unqueried public declarations (such as `LovaszVT.Vis15.b0`) and the
+separately compiled `129`-theorem sanity suite (`LovaszVT/Sanity.lean`) lie outside this
+`378`-query list.
 -/
 
--- 1. Core SimpleGraph Definitions, Cycles, Circumference, & Automorphism Lemmas (`Basic.lean` — 52 declarations)
+-- 1. Core SimpleGraph Definitions, Cycles, Circumference, & Automorphism Lemmas (`Basic.lean` 41 + `Defs.lean` 11 = 52 queries)
 #check @LovaszVT.IsVertexTransitive
 #check @LovaszVT.IsKRegular
 #check @LovaszVT.IsCubic
@@ -74,7 +77,7 @@ Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) —
 #check @LovaszVT.IsVertexTransitive.two_le_degree_of_connected
 #check @LovaszVT.isHamiltonian_of_connected_two_regular
 
--- 2. First-Principles Diestel Menger Vertex-Transversal Theorem (`Menger.lean` — 13 declarations)
+-- 2. First-Principles Diestel Menger Vertex-Transversal Theorem (`Menger.lean` 11 + `Defs.lean` 2 = 13 queries)
 #check @LovaszVT.IsABPath
 #check @LovaszVT.IsABSeparator
 #check @LovaszVT.IsABPath.mono
@@ -89,7 +92,7 @@ Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) —
 #check @LovaszVT.uncontract_abPath
 #check @LovaszVT.menger_vertex_transversal
 
--- 3. Prong 1: Watkins 3-Connectivity, DeVos Rerouting, Lemmas 1.1–1.4, & Theorem 1A (`LongestCycleLaw.lean` — 44 declarations)
+-- 3. Prong 1: Watkins 3-Connectivity, DeVos Rerouting, Lemmas 1.1–1.4, & Theorem 1A (`LongestCycleLaw.lean` 35 + `Defs.lean` 9 = 44 queries)
 #check @LovaszVT.autSubtypeEquiv
 #check @LovaszVT.instFintypeAut
 #check @LovaszVT.transitive_hitting_sum
@@ -135,7 +138,7 @@ Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) —
 #check @LovaszVT.theorem1A_universal_3c5_ge_5n3
 #check @LovaszVT.theorem1A_babai_crossover_64
 
--- 4. Prong 2A: Exact Cubic Triangle-Truncation Law c(T(G)) = 3 c(G) & lp_V(T(G)) = 3 lp_V(G) (`CubicTruncation.lean` — 34 declarations)
+-- 4. Prong 2A: Exact Cubic Triangle-Truncation Law c(T(G)) = 3 c(G) & lp_V(T(G)) = 3 lp_V(G) (`CubicTruncation.lean` 31 + `Defs.lean` 3 = 34 queries)
 #check @LovaszVT.CliqueReplacement
 #check @LovaszVT.TriangleTruncation
 #check @LovaszVT.instDecidableRelCliqueReplacement
@@ -171,7 +174,7 @@ Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) —
 #check @LovaszVT.cubic_truncation_longestPathOrder_eq_three_mul
 #check @LovaszVT.cubic_truncation_isTraceable_iff
 
--- 5. Prong 2B: Supereulerian Equivalence, Harary–Nash-Williams, Mader, Nash-Williams–Tutte, & Jaeger (`CliqueReplacement.lean` — 23 declarations)
+-- 5. Prong 2B: Supereulerian Equivalence, Harary–Nash-Williams, Mader, Nash-Williams–Tutte, & Jaeger (`CliqueReplacement.lean` 19 + `Defs.lean` 4 = 23 queries)
 #check @LovaszVT.AllEvenDegree
 #check @LovaszVT.IsSupereulerian
 #check @LovaszVT.allEvenDegree_iff
@@ -196,7 +199,7 @@ Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) —
 #check @LovaszVT.jaeger_supereulerian_of_two_spanning_trees
 #check @LovaszVT.vt_deg_ge_four_cliqueReplacement_hamiltonian
 
--- 6. Prong 2C & Prong 3: Generalized Petersen Collision, Petersen, Non-Cayley Obstructions, LinePetersen (160 Cycles), Coxeter, G17, & B14 (`NonCayleyExtremals.lean` — 100 declarations)
+-- 6. Prong 2C & Prong 3: Generalized Petersen Collision, Petersen, Non-Cayley Obstructions, LinePetersen (160 Cycles), Coxeter, G17, & B14 (`NonCayleyExtremals.lean` 83 + `Defs.lean` 17 = 100 queries)
 #check @LovaszVT.gpAdjBool
 #check @LovaszVT.gpAdjBool_symm
 #check @LovaszVT.gpAdjBool_irrefl
@@ -298,7 +301,7 @@ Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) —
 #check @LovaszVT.instDecidableRelB14
 #check @LovaszVT.b14_bridged_not_hamiltonian
 
--- 7. New Hardening & Support Declarations (`Basic`, `LongestCycleLaw`, `NonCayleyExtremals`, `Hardening` — 112 declarations)
+-- 7. New Hardening & Support Declarations (`Hardening.lean` 95 + `Defs.lean` 7 + `NonCayleyExtremals.lean` 5 + `Basic.lean` 4 + `LongestCycleLaw.lean` 1 = 112 queries)
 #check @LovaszVT.AutGroup
 #check @LovaszVT.IsArcTransitive
 #check @LovaszVT.IsCayleyGraph
@@ -412,8 +415,10 @@ Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) —
 #check @LovaszVT.genPetersen_alspach_iso_exists
 #check @LovaszVT.linePetersen_undirected_hamCycle_card_eq_160
 
--- Axiom verification across 100% of public declarations
--- 1. `Basic.lean`
+-- Explicit axiom verification across 378 queried public declarations (including all 49 Comparator
+-- theorems across the eight implementation modules; omits unqueried public declarations such as
+-- `LovaszVT.Vis15.b0` and the separately compiled `LovaszVT/Sanity.lean` module)
+-- 1. `Basic.lean` (41) + `Defs.lean` (11) = 52 queries
 #print axioms LovaszVT.IsVertexTransitive
 #print axioms LovaszVT.IsKRegular
 #print axioms LovaszVT.IsCubic
@@ -467,7 +472,7 @@ Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) —
 #print axioms LovaszVT.IsVertexTransitive.two_le_degree_of_connected
 #print axioms LovaszVT.isHamiltonian_of_connected_two_regular
 
--- 2. `Menger.lean`
+-- 2. `Menger.lean` (11) + `Defs.lean` (2) = 13 queries
 #print axioms LovaszVT.IsABPath
 #print axioms LovaszVT.IsABSeparator
 #print axioms LovaszVT.IsABPath.mono
@@ -482,7 +487,7 @@ Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) —
 #print axioms LovaszVT.uncontract_abPath
 #print axioms LovaszVT.menger_vertex_transversal
 
--- 3. `LongestCycleLaw.lean`
+-- 3. `LongestCycleLaw.lean` (35) + `Defs.lean` (9) = 44 queries
 #print axioms LovaszVT.autSubtypeEquiv
 #print axioms LovaszVT.instFintypeAut
 #print axioms LovaszVT.transitive_hitting_sum
@@ -528,7 +533,7 @@ Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) —
 #print axioms LovaszVT.theorem1A_universal_3c5_ge_5n3
 #print axioms LovaszVT.theorem1A_babai_crossover_64
 
--- 4. `CubicTruncation.lean`
+-- 4. `CubicTruncation.lean` (31) + `Defs.lean` (3) = 34 queries
 #print axioms LovaszVT.CliqueReplacement
 #print axioms LovaszVT.TriangleTruncation
 #print axioms LovaszVT.instDecidableRelCliqueReplacement
@@ -564,7 +569,7 @@ Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) —
 #print axioms LovaszVT.cubic_truncation_longestPathOrder_eq_three_mul
 #print axioms LovaszVT.cubic_truncation_isTraceable_iff
 
--- 5. `CliqueReplacement.lean`
+-- 5. `CliqueReplacement.lean` (19) + `Defs.lean` (4) = 23 queries
 #print axioms LovaszVT.AllEvenDegree
 #print axioms LovaszVT.IsSupereulerian
 #print axioms LovaszVT.allEvenDegree_iff
@@ -589,7 +594,7 @@ Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) —
 #print axioms LovaszVT.jaeger_supereulerian_of_two_spanning_trees
 #print axioms LovaszVT.vt_deg_ge_four_cliqueReplacement_hamiltonian
 
--- 6. `NonCayleyExtremals.lean`
+-- 6. `NonCayleyExtremals.lean` (83) + `Defs.lean` (17) = 100 queries
 #print axioms LovaszVT.gpAdjBool
 #print axioms LovaszVT.gpAdjBool_symm
 #print axioms LovaszVT.gpAdjBool_irrefl
@@ -691,7 +696,7 @@ Lean 4's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) —
 #print axioms LovaszVT.instDecidableRelB14
 #print axioms LovaszVT.b14_bridged_not_hamiltonian
 
--- 7. New Hardening & Support Declarations (`Basic`, `LongestCycleLaw`, `NonCayleyExtremals`, `Hardening`)
+-- 7. `Hardening.lean` (95) + `Defs.lean` (7) + `NonCayleyExtremals.lean` (5) + `Basic.lean` (4) + `LongestCycleLaw.lean` (1) = 112 queries
 #print axioms LovaszVT.AutGroup
 #print axioms LovaszVT.IsArcTransitive
 #print axioms LovaszVT.IsCayleyGraph

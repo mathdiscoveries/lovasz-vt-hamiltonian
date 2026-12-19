@@ -29,16 +29,20 @@ classification hypotheses:
    Direct two-cycle rerouting on longest simple cycles and proof that any two longest cycles
    `C₁, C₂` with `V(C₁) ≠ V(C₂)` in a `3`-connected graph satisfy `|V(C₁) ∩ V(C₂)| ≥ 3`.
 4. **Lemma 1.4 (`exists_refined_separator_hit_ge_two`):**
-   Using Menger's vertex-transversal theorem (`LovaszVT.Menger`), constructs a separator `B` of
-   size `|B| ≤ s_elem k` (`s_elem 3 = 9`, `s_elem 4 = 18`, `s_elem k = k(k+1)` for `k ≥ 5`)
-   meeting EVERY longest cycle `C₃` in at least `2` vertices (`|B ∩ V(C₃)| ≥ 2`).
+   Using Menger's vertex-transversal theorem (`LovaszVT.Menger`) internally in the common-vertex-deleted
+   graph, proves existence of a hitting set `B` of size `|B| ≤ s_elem k` (`s_elem 3 = 9`,
+   `s_elem 4 = 18`, `s_elem k = k(k+1)` for `k ≥ 5`) meeting EVERY longest cycle `C₃` in at least
+   `2` vertices (`|B ∩ V(C₃)| ≥ 2`; the exported statement asserts this size-bounded two-hit
+   hitting-set guarantee).
 5. **Theorem 1A (`theorem1A_universal_3c5_ge_5n3`, `theorem1A_unique_equality_1125`,
    `theorem1A_babai_crossover_64`, `theorem1A_devos_crossover_445`):**
    Proves unconditionally for EVERY finite connected vertex-transitive simple graph `G` on
    `n ≥ 3` vertices:
    $$3 \cdot c(G)^5 \ge 5 \cdot n^3 \quad \text{and} \quad c(G) \ge B_{\mathrm{new}}(n),$$
-   together with the unique boundary equality `(k, n, t) = (5, 1125, 75)` (`3 · 75^5 = 5 · 1125^3`)
-   and exact Babai crossover `n = 64` (vs DeVos `n = 445`).
+   together with the unique arithmetic envelope boundary equality `(k, n, t) = (5, 1125, 75)`
+   (`3 · 75^5 = 5 · 1125^3`, not a graph witness) and exact crossovers for the finite-`n` envelopes
+   compared in Lean against Babai's `⌈√(3n)⌉` bound at `n = 64` (`B_new` vs. Babai) and `n = 445`
+   (`B_DeVos` vs. Babai).
 -/
 
 @[expose] public section
@@ -2867,12 +2871,13 @@ private theorem no_two_paths_same_segPairs
 
 end Lemma14
 
-/-- **Lemma 1.4 (`exists_refined_separator_hit_ge_two`):**
-In a `3`-connected finite graph `G` with `c(G) < |V|`, let `C₁, C₂` be two longest cycles with
+/-- **Lemma 1.4 (`exists_refined_separator_hit_ge_two`, bounded two-hit hitting-set guarantee):**
+In a `3`-connected finite graph `G`, let `C₁, C₂` be two longest cycles with
 `C₁.toFinset ≠ C₂.toFinset` minimizing `k = |V(C₁) ∩ V(C₂)|` over all pairs of longest cycles
-with distinct vertex sets. Then `k ≥ 3` and there exists `B : Finset V` such that:
+with distinct vertex sets. Then `k ≥ 3` and there exists a hitting set `B : Finset V` (constructed
+internally from a Menger separator in the common-vertex-deleted graph) such that:
 1. `B.card ≤ sElem k`, AND
-2. `2 ≤ (B ∩ C₃.toFinset).card` for EVERY longest cycle `C₃` of `G`! -/
+2. `2 ≤ (B ∩ C₃.toFinset).card` for EVERY longest cycle `C₃` of `G`. -/
 theorem exists_refined_separator_hit_ge_two {V : Type*} [Fintype V] [DecidableEq V]
     {G : SimpleGraph V} [DecidableRel G.Adj]
     (h3 : IsKVertexConnected G 3)

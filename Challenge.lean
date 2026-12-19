@@ -36,8 +36,9 @@ import Mathlib.Tactic
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
 Defines the graph-theoretic predicates, invariants, operations, and concrete witness graphs over
-Mathlib `SimpleGraph` only, and states all `49` compared theorems covering `21` of `22` audited
-claims (`C1`–`C21`, including all `13` general theorems across Prongs 1, 2A, 2B, and 2C(2)).
+Mathlib `SimpleGraph` only, and states all `49` compared theorems (Comparator ledger IDs `C1`–`C49`,
+covering Paper Claims `1`–`21` of `22` audited paper claims, including all `13` general theorems
+across Prongs 1, 2A, 2B, and 2C(2)).
 Every definition below is copied verbatim from `LovaszVT`, with zero tactic blocks inside
 definitions. `Solution.lean` re-exports `LovaszVT` with zero `sorry`, zero `native_decide`, and
 standard Lean 4 axioms only.
@@ -404,11 +405,11 @@ def G26 : SimpleGraph (Fin 26) where
 instance instDecidableRelG26 : DecidableRel G26.Adj :=
   fun u v => inferInstanceAs (Decidable (u ≠ v ∧ (g26AdjBool u v = true ∨ g26AdjBool v u = true)))
 
-/-! ## Compared Theorems (49 Theorems Covering Claims `C1`–`C21`) -/
+/-! ## Compared Theorems (49 Comparator Theorems `C1`–`C49` Covering Paper Claims `1`–`21`) -/
 
 universe u
 
-/-- **C1 — Menger's Vertex-Transversal Theorem (Menger 1927):**
+/-- **C1 (Paper Claim 1) — Menger's Vertex-Transversal Theorem (Menger 1927):**
 If every `(A, B)`-vertex-separator in a finite simple graph `G` has size at least `k`, then `G`
 contains `k` pairwise vertex-disjoint simple `(A, B)`-paths. -/
 theorem menger_vertex_transversal :
@@ -419,7 +420,7 @@ theorem menger_vertex_transversal :
         (∀ i j, i ≠ j → List.Disjoint (Ps i) (Ps j)) := by
   sorry
 
-/-- **C2 — Lemma 1.1 (Transitive Hitting Lower Bound):**
+/-- **C2 (Paper Claim 2) — Lemma 1.1 (Transitive Hitting Lower Bound):**
 If `|A ∩ σ(B)| ≥ r` for every `σ : G ≃g G` in a vertex-transitive graph `G`, then
 `r * |V| ≤ |A| * |B|`. -/
 theorem transitive_hitting_card_mul_ge {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
@@ -428,7 +429,7 @@ theorem transitive_hitting_card_mul_ge {V : Type*} [Fintype V] [DecidableEq V] {
     r * Fintype.card V ≤ A.card * B.card := by
   sorry
 
-/-- **C3 — Lemma 1.2 (Watkins 1970):**
+/-- **C3 (Paper Claim 3) — Lemma 1.2 (Watkins 1970):**
 Every finite connected vertex-transitive simple graph `G` of minimum degree at least `3` is
 `3`-vertex-connected (`κ(G) ≥ 3`). -/
 theorem vt_three_connected {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
@@ -436,7 +437,7 @@ theorem vt_three_connected {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGr
     (hdeg : ∀ v : V, 3 ≤ G.degree v) : IsKVertexConnected G 3 := by
   sorry
 
-/-- **C4 — Lemma 1.3 (Two-Longest-Cycle Intersection, DeVos 2023):**
+/-- **C4 (Paper Claim 4) — Lemma 1.3 (Two-Longest-Cycle Intersection, DeVos 2023):**
 In a `3`-connected finite graph `G`, any two longest cycles `C₁, C₂` with distinct vertex sets
 intersect in at least `3` vertices. -/
 theorem two_longest_cycles_inter_ge_three {V : Type*} [Fintype V] [DecidableEq V]
@@ -448,9 +449,11 @@ theorem two_longest_cycles_inter_ge_three {V : Type*} [Fintype V] [DecidableEq V
     3 ≤ (C₁.toFinset ∩ C₂.toFinset).card := by
   sorry
 
-/-- **C5 — Lemma 1.4 (Refined Separator Hitting Every Longest Cycle Twice):**
+/-- **C5 (Paper Claim 5) — Lemma 1.4 (Bounded Two-Hit Hitting Set for Longest Cycles):**
 For a minimum-intersection pair `C₁, C₂` of distinct-vertex-set longest cycles in a `3`-connected
-finite graph `G`, `k = |V(C₁) ∩ V(C₂)| ≥ 3` and there exists `B` with `|B| ≤ sElem k` meeting every
+finite graph `G`, `k = |V(C₁) ∩ V(C₂)| ≥ 3` and there exists a hitting set `B` (constructed
+internally from a Menger separator in the common-vertex-deleted graph; the compared statement
+asserts the size-bounded two-hit hitting-set guarantee) with `|B| ≤ sElem k` meeting every
 longest cycle `C₃` in at least `2` vertices. -/
 theorem exists_refined_separator_hit_ge_two {V : Type*} [Fintype V] [DecidableEq V]
     {G : SimpleGraph V} [DecidableRel G.Adj]
@@ -468,7 +471,7 @@ theorem exists_refined_separator_hit_ge_two {V : Type*} [Fintype V] [DecidableEq
         2 ≤ (B ∩ C₃.toFinset).card := by
   sorry
 
-/-- **C6 — Theorem 1 (Universal Constant-Free Longest-Cycle Law):**
+/-- **C6 (Paper Claim 6) — Theorem 1 (Universal Constant-Free Longest-Cycle Law):**
 Every finite connected vertex-transitive simple graph `G` on `n ≥ 3` vertices satisfies both
 `5 * n^3 ≤ 3 * c(G)^5` and `bNew n ≤ c(G)`. -/
 theorem theorem1A_universal_3c5_ge_5n3 {V : Type*} [Fintype V] [DecidableEq V]
@@ -477,7 +480,7 @@ theorem theorem1A_universal_3c5_ge_5n3 {V : Type*} [Fintype V] [DecidableEq V]
     5 * Fintype.card V ^ 3 ≤ 3 * circumference G ^ 5 ∧ bNew (Fintype.card V) ≤ circumference G := by
   sorry
 
-/-- **C7 — Theorem 1 Tightness (Unique Boundary Equality):**
+/-- **C7 (Paper Claim 7) — Theorem 1 Tightness (Unique Boundary Equality):**
 Over all integers `k ≥ 3, n ≥ 1, t ≥ 1` with `k * n ≤ t^2` and `2 * n ≤ sElem k * t`, equality
 `3 * t^5 = 5 * n^3` holds if and only if `(k, n, t) = (5, 1125, 75)`. -/
 theorem theorem1A_unique_equality_1125 {k n t : ℕ} (hk : 3 ≤ k) (hn : 1 ≤ n) (ht : 1 ≤ t)
@@ -485,7 +488,7 @@ theorem theorem1A_unique_equality_1125 {k n t : ℕ} (hk : 3 ≤ k) (hn : 1 ≤ 
     3 * t ^ 5 = 5 * n ^ 3 ↔ k = 5 ∧ n = 1125 ∧ t = 75 := by
   sorry
 
-/-- **C8a — Exact Babai Crossover (`n = 64`) & Tightness Witness (`n = 1125`):**
+/-- **C8 (Paper Claim 8a) — Exact Babai Crossover (`n = 64`) & Tightness Witness (`n = 1125`):**
 `bNew n = babaiBound n` for `3 ≤ n ≤ 63`, `bNew 64 = 15 > 14 = babaiBound 64`, `bDevos 444 = 37`,
 `bDevos 445 = 38 > 37`, and `bNew 1125 = 75` with `3 * 75^5 = 5 * 1125^3`. -/
 theorem theorem1A_babai_crossover_64 :
@@ -496,54 +499,54 @@ theorem theorem1A_babai_crossover_64 :
     bNew 1125 = 75 ∧ 3 * 75 ^ 5 = 5 * 1125 ^ 3 := by
   sorry
 
-/-- **C8b — Exact Universal DeVos-vs-Babai Crossover (`n = 445`; DeVos 2023, Babai 1979):**
+/-- **C9 (Paper Claim 8b) — Exact Universal DeVos-vs-Babai Crossover (`n = 445`; DeVos 2023, Babai 1979):**
 `bDevos n = babaiBound n` for all `3 ≤ n ≤ 444`, and `bDevos 445 = 38 > 37 = babaiBound 445`. -/
 theorem theorem1A_devos_crossover_445 :
     (∀ n : Fin 445, 3 ≤ n.1 → bDevos n.1 = babaiBound n.1) ∧
     bDevos 445 = 38 ∧ babaiBound 445 = 37 := by
   sorry
 
-/-- **C9a — Theorem 2 (Exact Cubic Triangle-Truncation Circumference Law):**
+/-- **C10 (Paper Claim 9a) — Theorem 2 (Exact Cubic Triangle-Truncation Circumference Law):**
 For every finite nonempty cubic simple graph `G`, `c(T(G)) = 3 * c(G)`. -/
 theorem cubic_truncation_circumference_eq_three_mul {V : Type*} [Fintype V] [DecidableEq V]
     {G : SimpleGraph V} [DecidableRel G.Adj] [Nonempty V] (hcubic : IsCubic G) :
     circumference (TriangleTruncation G) = 3 * circumference G := by
   sorry
 
-/-- **C9b — Theorem 2 (Cubic Truncation Hamiltonicity Equivalence):**
+/-- **C11 (Paper Claim 9b) — Theorem 2 (Cubic Truncation Hamiltonicity Equivalence):**
 For every finite nonempty cubic simple graph `G`, `T(G)` is Hamiltonian iff `G` is Hamiltonian. -/
 theorem cubic_truncation_isHamiltonian_iff {V : Type*} [Fintype V] [DecidableEq V]
     {G : SimpleGraph V} [DecidableRel G.Adj] [Nonempty V] (hcubic : IsCubic G) :
     IsHamiltonian (TriangleTruncation G) ↔ IsHamiltonian G := by
   sorry
 
-/-- **C9c — Theorem 2 (Exact Cubic Triangle-Truncation Longest-Path Law):**
+/-- **C12 (Paper Claim 9c) — Theorem 2 (Exact Cubic Triangle-Truncation Longest-Path Law):**
 For every finite nonempty cubic simple graph `G`, `lp_V(T(G)) = 3 * lp_V(G)`. -/
 theorem cubic_truncation_longestPathOrder_eq_three_mul {V : Type*} [Fintype V] [DecidableEq V]
     {G : SimpleGraph V} [DecidableRel G.Adj] [Nonempty V] (hcubic : IsCubic G) :
     longestPathOrder (TriangleTruncation G) = 3 * longestPathOrder G := by
   sorry
 
-/-- **C9d — Theorem 2 (Cubic Truncation Traceability Equivalence):**
+/-- **C13 (Paper Claim 9d) — Theorem 2 (Cubic Truncation Traceability Equivalence):**
 For every finite nonempty cubic simple graph `G`, `T(G)` is traceable iff `G` is traceable. -/
 theorem cubic_truncation_isTraceable_iff {V : Type*} [Fintype V] [DecidableEq V]
     {G : SimpleGraph V} [DecidableRel G.Adj] [Nonempty V] (hcubic : IsCubic G) :
     IsTraceable (TriangleTruncation G) ↔ IsTraceable G := by
   sorry
 
-/-- **C10a — Petersen Graph is Cubic.** -/
+/-- **C14 (Paper Claim 10a) — Petersen Graph is Cubic.** -/
 theorem petersen_isCubic : IsCubic Petersen := by
   sorry
 
-/-- **C10b — Petersen Graph is Vertex-Transitive.** -/
+/-- **C15 (Paper Claim 10b) — Petersen Graph is Vertex-Transitive.** -/
 theorem petersen_isVertexTransitive : IsVertexTransitive Petersen := by
   sorry
 
-/-- **C10c — Petersen Graph is Connected.** -/
+/-- **C16 (Paper Claim 10c) — Petersen Graph is Connected.** -/
 theorem petersen_connected : Petersen.Connected := by
   sorry
 
-/-- **C10d — Petersen Graph has Exact Girth `5`.** -/
+/-- **C17 (Paper Claim 10d) — Petersen Graph has Exact Girth `5`.** -/
 theorem petersen_girth_five :
     (∀ a b c : Fin 10, ¬ (Petersen.Adj a b ∧ Petersen.Adj b c ∧ Petersen.Adj c a)) ∧
     (∀ a b c d : Fin 10, a ≠ c → b ≠ d →
@@ -551,19 +554,19 @@ theorem petersen_girth_five :
     HasCycleOfLength Petersen 5 := by
   sorry
 
-/-- **C10e — Petersen Graph is Non-Hamiltonian.** -/
+/-- **C18 (Paper Claim 10e) — Petersen Graph is Non-Hamiltonian.** -/
 theorem petersen_not_hamiltonian : ¬ IsHamiltonian Petersen := by
   sorry
 
-/-- **C10f — Exact Circumference of Petersen (`c = 9`).** -/
+/-- **C19 (Paper Claim 10f) — Exact Circumference of Petersen (`c = 9`).** -/
 theorem petersen_circumference_eq_nine : circumference Petersen = 9 := by
   sorry
 
-/-- **C10g — Exact Longest-Path Order of Petersen (`lp_V = 10`).** -/
+/-- **C20 (Paper Claim 10g) — Exact Longest-Path Order of Petersen (`lp_V = 10`).** -/
 theorem petersen_longestPathOrder_eq_ten : longestPathOrder Petersen = 10 := by
   sorry
 
-/-- **C10h — Truncated Petersen (`n = 30`) Exact Invariants (`c = 27`, non-Hamiltonian, traceable).** -/
+/-- **C21 (Paper Claim 10h) — Truncated Petersen (`n = 30`) Exact Invariants (`c = 27`, non-Hamiltonian, traceable).** -/
 theorem truncPetersen_invariants :
     Fintype.card Petersen.Dart = 30 ∧
     circumference (TriangleTruncation Petersen) = 27 ∧
@@ -572,15 +575,15 @@ theorem truncPetersen_invariants :
     IsTraceable (TriangleTruncation Petersen) := by
   sorry
 
-/-- **C11a — Coxeter Graph is Vertex-Transitive.** -/
+/-- **C22 (Paper Claim 11a) — Coxeter Graph is Vertex-Transitive.** -/
 theorem coxeter_isVertexTransitive : IsVertexTransitive Coxeter := by
   sorry
 
-/-- **C11b — Coxeter Graph is Connected.** -/
+/-- **C23 (Paper Claim 11b) — Coxeter Graph is Connected.** -/
 theorem coxeter_connected : Coxeter.Connected := by
   sorry
 
-/-- **C11c — Exact Unconditional Coxeter (`n = 28`, `c = 27`) & Truncated Coxeter (`n = 84`,
+/-- **C24 (Paper Claim 11c) — Exact Unconditional Coxeter (`n = 28`, `c = 27`) & Truncated Coxeter (`n = 84`,
 `c = 81`) Profile (Tutte 1960).** -/
 theorem coxeter_and_truncCoxeter_exact :
     IsCubic Coxeter ∧
@@ -595,7 +598,7 @@ theorem coxeter_and_truncCoxeter_exact :
     IsTraceable (TriangleTruncation Coxeter) := by
   sorry
 
-/-- **C12 — Theorem 3(1) (Supereulerian Equivalence; Harary–Nash-Williams 1965, Alspach–Dobson 2015):**
+/-- **C25 (Paper Claim 12) — Theorem 3(1) (Supereulerian Equivalence; Harary–Nash-Williams 1965, Alspach–Dobson 2015):**
 For every finite `d`-regular graph `G` (`d ≥ 3, |V| ≥ 2`), `CliqueReplacement G` is Hamiltonian iff
 `G` is supereulerian. -/
 theorem cliqueReplacement_hamiltonian_iff_supereulerian {V : Type*} [Fintype V] [DecidableEq V]
@@ -604,7 +607,7 @@ theorem cliqueReplacement_hamiltonian_iff_supereulerian {V : Type*} [Fintype V] 
     IsHamiltonian (CliqueReplacement G) ↔ IsSupereulerian G := by
   sorry
 
-/-- **C13 — Theorem 3(2) (Universal Even-Degree Healing):**
+/-- **C26 (Paper Claim 13) — Theorem 3(2) (Universal Even-Degree Healing):**
 Every finite connected `2m`-regular simple graph `G` (`m ≥ 2`) has Hamiltonian `CliqueReplacement G`. -/
 theorem cliqueReplacement_even_regular_hamiltonian {V : Type*} [Fintype V] [DecidableEq V]
     {G : SimpleGraph V} [DecidableRel G.Adj] {m : ℕ} (hm : 2 ≤ m)
@@ -612,7 +615,7 @@ theorem cliqueReplacement_even_regular_hamiltonian {V : Type*} [Fintype V] [Deci
     IsHamiltonian (CliqueReplacement G) := by
   sorry
 
-/-- **C14a — Mader's Theorem (Mader 1971):**
+/-- **C27 (Paper Claim 14a) — Mader's Theorem (Mader 1971):**
 Every finite connected vertex-transitive `d`-regular simple graph is `d`-edge-cut-connected. -/
 theorem mader_vt_edge_connectivity {V : Type*} [Fintype V] [DecidableEq V]
     {G : SimpleGraph V} [DecidableRel G.Adj] {d : ℕ}
@@ -620,22 +623,25 @@ theorem mader_vt_edge_connectivity {V : Type*} [Fintype V] [DecidableEq V]
     IsKEdgeCutConnected G d := by
   sorry
 
-/-- **C14b — Nash-Williams–Tutte Tree-Packing Theorem (`k = 2`; Nash-Williams 1961, Tutte 1961):**
-Every finite nonempty `4`-edge-cut-connected simple graph contains two edge-disjoint spanning trees. -/
+/-- **C28 (Paper Claim 14b) — 4-Edge-Cut-Connectivity Sufficient Corollary of Nash-Williams–Tutte Tree-Packing
+(`k = 2`; Nash-Williams 1961, Tutte 1961):**
+Every finite nonempty `4`-edge-cut-connected simple graph contains two edge-disjoint spanning
+trees (a sufficient corollary of the full partition characterization, which also covers graphs
+such as `K_4` with minimum edge cut `3`). -/
 theorem exists_two_edge_disjoint_spanning_trees {V : Type*} [Fintype V] [DecidableEq V]
     [Nonempty V] (G : SimpleGraph V) [DecidableRel G.Adj] (h4 : IsKEdgeCutConnected G 4) :
     ∃ T₁ T₂ : SimpleGraph V, T₁ ≤ G ∧ T₂ ≤ G ∧ T₁.IsTree ∧ T₂.IsTree ∧
       Disjoint T₁.edgeSet T₂.edgeSet := by
   sorry
 
-/-- **C14c — Jaeger's Parity-Forest Theorem (Jaeger 1979):**
+/-- **C29 (Paper Claim 14c) — Jaeger's Parity-Forest Theorem (Jaeger 1979):**
 Every finite simple graph containing two edge-disjoint spanning trees is supereulerian. -/
 theorem jaeger_supereulerian_of_two_spanning_trees {V : Type*} [Fintype V]
     {G T₁ T₂ : SimpleGraph V} (hT₁G : T₁ ≤ G) (hT₂G : T₂ ≤ G) (hT₁ : T₁.IsTree)
     (hT₂ : T₂.IsTree) (hdisj : Disjoint T₁.edgeSet T₂.edgeSet) : IsSupereulerian G := by
   sorry
 
-/-- **C14d — Theorem 3(3) (Unconditional `d ≥ 4` Connected VT Clique-Replacement Healing):**
+/-- **C30 (Paper Claim 14d) — Theorem 3(3) (Unconditional `d ≥ 4` Connected VT Clique-Replacement Healing):**
 Every finite connected vertex-transitive simple graph of valency `d ≥ 4` has Hamiltonian
 `CliqueReplacement G`. -/
 theorem vt_deg_ge_four_cliqueReplacement_hamiltonian {V : Type*} [Fintype V] [DecidableEq V]
@@ -644,7 +650,7 @@ theorem vt_deg_ge_four_cliqueReplacement_hamiltonian {V : Type*} [Fintype V] [De
     IsHamiltonian (CliqueReplacement G) := by
   sorry
 
-/-- **C15a — Theorem 3(3) Automorphism Scope (Alspach–Dobson 2015):**
+/-- **C31 (Paper Claim 15a) — Theorem 3(3) Automorphism Scope (Alspach–Dobson 2015):**
 For every finite simple graph `G` of minimum degree at least `3`,
 `AutGroup (CliqueReplacement G) ≃* AutGroup G`. -/
 theorem cliqueReplacement_aut_equiv {V : Type*} [Fintype V] [DecidableEq V]
@@ -652,7 +658,7 @@ theorem cliqueReplacement_aut_equiv {V : Type*} [Fintype V] [DecidableEq V]
     Nonempty (AutGroup (CliqueReplacement G) ≃* AutGroup G) := by
   sorry
 
-/-- **C15b — Theorem 3(3) Vertex-Transitivity Scope (Alspach–Dobson 2015):**
+/-- **C32 (Paper Claim 15b) — Theorem 3(3) Vertex-Transitivity Scope (Alspach–Dobson 2015):**
 For every finite simple graph `G` of minimum degree at least `3`, `CliqueReplacement G` is
 vertex-transitive if and only if `G` is arc-transitive. -/
 theorem cliqueReplacement_isVertexTransitive_iff_isArcTransitive {V : Type*} [Fintype V]
@@ -660,15 +666,17 @@ theorem cliqueReplacement_isVertexTransitive_iff_isArcTransitive {V : Type*} [Fi
     IsVertexTransitive (CliqueReplacement G) ↔ IsArcTransitive G := by
   sorry
 
-/-- **C16 — Theorem 3(4) Sharpness Witness (`B14`):**
-`B14` is `5`-regular (`|Dart| = 70`), not supereulerian, and `CliqueReplacement B14` is not
-Hamiltonian. -/
+/-- **C33 (Paper Claim 16) — Theorem 3(4) Non-Healing `5`-Regular Witness (`B14`):**
+Exports that `B14` is `5`-regular (`|Dart| = 70`), not supereulerian, and `CliqueReplacement B14`
+is not Hamiltonian. By construction (`b14AdjBool`), `B14` is connected with bridge `(0, 7)`
+(the proof in `LovaszVT/NonCayleyExtremals.lean` uses this singleton edge boundary internally to
+refute supereulerianity). -/
 theorem b14_bridged_not_hamiltonian :
     IsKRegular B14 5 ∧ Fintype.card B14.Dart = 70 ∧
     ¬ IsSupereulerian B14 ∧ ¬ IsHamiltonian (CliqueReplacement B14) := by
   sorry
 
-/-- **C17 — Theorem 3(4) Even Healing Contrast Witness (`G17`, Chvátal 1973):**
+/-- **C34 (Paper Claim 17) — Theorem 3(4) Even Healing Contrast Witness (`G17`, Chvátal 1973):**
 `G17` is `4`-regular, connected, non-Hamiltonian with `c(G17) = 12`, and heals under
 `4`-clique replacement to a Hamiltonian graph on `68` vertices. -/
 theorem g17_nonhamiltonian_heals_under_cliqueReplacement :
@@ -676,7 +684,7 @@ theorem g17_nonhamiltonian_heals_under_cliqueReplacement :
     Fintype.card G17.Dart = 68 ∧ IsHamiltonian (CliqueReplacement G17) := by
   sorry
 
-/-- **C18 — Theorem 3(4) Odd Non-Traceable Healing Witness (`G26`, Chvátal 1973):**
+/-- **C35 (Paper Claim 18) — Theorem 3(4) Odd Non-Traceable Healing Witness (`G26`, Chvátal 1973):**
 `G26` is `5`-regular, connected, non-traceable, supereulerian, and heals under `5`-clique
 replacement to a Hamiltonian graph on `130` vertices. -/
 theorem g26_nontraceable_heals_under_cliqueReplacement :
@@ -684,20 +692,20 @@ theorem g26_nontraceable_heals_under_cliqueReplacement :
     Fintype.card G26.Dart = 130 ∧ IsHamiltonian (CliqueReplacement G26) := by
   sorry
 
-/-- **C19a — Petersen `S_5` Non-Cayley Obstruction:**
+/-- **C36 (Paper Claim 19a) — Petersen `S_5` Non-Cayley Obstruction:**
 No subgroup `R ≤ S_5` of order `10` acts freely on the `2`-element subsets of `Fin 5`. -/
 theorem s5_no_regular_subgroup_order_10 (R : Subgroup (Equiv.Perm (Fin 5)))
     (hcard : Nat.card R = 10) :
     ¬ (∀ σ ∈ R, σ ≠ 1 → ∀ s : Finset (Fin 5), s.card = 2 → s.image σ ≠ s) := by
   sorry
 
-/-- **C19b — Truncated Petersen `S_5` Non-Cayley Obstruction:**
+/-- **C37 (Paper Claim 19b) — Truncated Petersen `S_5` Non-Cayley Obstruction:**
 `S_5` contains no subgroup of order `30`. -/
 theorem s5_no_subgroup_order_30 (R : Subgroup (Equiv.Perm (Fin 5))) :
     Nat.card R ≠ 30 := by
   sorry
 
-/-- **C19c — Order-`336` Sylow-`7` Obstruction:**
+/-- **C38 (Paper Claim 19c) — Order-`336` Sylow-`7` Obstruction:**
 Any finite group of order `336` whose Sylow-`7` subgroups have normalizers of order `42` has no
 subgroup of order `28` and no subgroup of order `84`. -/
 theorem group336_no_subgroup_order_28_or_84 {G : Type*} [Group G] [Fintype G]
@@ -707,17 +715,17 @@ theorem group336_no_subgroup_order_28_or_84 {G : Type*} [Group G] [Fintype G]
     Nat.card R ≠ 28 ∧ Nat.card R ≠ 84 := by
   sorry
 
-/-- **C19d — Exact Automorphism Order of `Coxeter` (`|Aut(Coxeter)| = 336`).** -/
+/-- **C39 (Paper Claim 19d) — Exact Automorphism Order of `Coxeter` (`|Aut(Coxeter)| = 336`).** -/
 theorem coxeter_aut_card_eq_336 : Nat.card (AutGroup Coxeter) = 336 := by
   sorry
 
-/-- **C19e — Exact Sylow-`7` Normalizer Order in `Aut(Coxeter)` (`|N(P_7)| = 42`).** -/
+/-- **C40 (Paper Claim 19e) — Exact Sylow-`7` Normalizer Order in `Aut(Coxeter)` (`|N(P_7)| = 42`).** -/
 theorem coxeter_sylow7_normalizer_card_eq_42 :
     ∀ P : Sylow 7 (AutGroup Coxeter),
       Nat.card (Subgroup.normalizer ((P : Subgroup (AutGroup Coxeter)) : Set (AutGroup Coxeter))) = 42 := by
   sorry
 
-/-- **C19f — Theorem 4(1) (Graph-Level Non-Cayleyness of All Four Nontrivial Sporadic VT Graphs):**
+/-- **C41 (Paper Claim 19f) — Theorem 4(1) (Graph-Level Non-Cayleyness of All Four Nontrivial Sporadic VT Graphs):**
 None of `Petersen`, `TriangleTruncation Petersen`, `Coxeter`, or `TriangleTruncation Coxeter` is
 a Cayley graph. -/
 theorem sporadics_not_cayley :
@@ -727,18 +735,18 @@ theorem sporadics_not_cayley :
     ¬ IsCayleyGraph (TriangleTruncation Coxeter) := by
   sorry
 
-/-- **C20a — Valid Generalized Petersen Graphs are Cubic.** -/
+/-- **C42 (Paper Claim 20a) — Valid Generalized Petersen Graphs are Cubic.** -/
 theorem genPetersen_isCubic {n k : ℕ} (hn : 3 ≤ n) (hk1 : 1 ≤ k) (hk2 : 2 * k < n) :
     IsCubic (GenPetersen n k) := by
   sorry
 
-/-- **C20b — Generalized Petersen Alspach Parameter Isomorphism:**
+/-- **C43 (Paper Claim 20b) — Generalized Petersen Alspach Parameter Isomorphism:**
 `GP(6m + 5, 2) ≃g GP(6m + 5, 3m + 2)` for every `m : ℕ`. -/
 theorem genPetersen_alspach_iso_exists (m : ℕ) :
     Nonempty (GenPetersen (6 * m + 5) 2 ≃g GenPetersen (6 * m + 5) (3 * m + 2)) := by
   sorry
 
-/-- **C20c — Theorem 4(2) (Generalized Petersen Arithmetic Collision; Frucht–Graver–Watkins 1971,
+/-- **C44 (Paper Claim 20c) — Theorem 4(2) (Generalized Petersen Arithmetic Collision; Frucht–Graver–Watkins 1971,
 Alspach 1983):**
 Across `n = 6m + 5`, `k ∈ {2, 3m + 2}`, the FGW vertex-transitivity congruence holds iff `m = 0`. -/
 theorem gp_fgw_alspach_arithmetic_collision (m : ℕ) :
@@ -748,26 +756,26 @@ theorem gp_fgw_alspach_arithmetic_collision (m : ℕ) :
     (((3 * m + 2) ^ 2 % n = 1 ∨ (3 * m + 2) ^ 2 % n = n - 1) ↔ m = 0) := by
   sorry
 
-/-- **C21a — `LinePetersen` is `4`-Regular.** -/
+/-- **C45 (Paper Claim 21a) — `LinePetersen` is `4`-Regular.** -/
 theorem linePetersen_isKRegular_four : IsKRegular LinePetersen 4 := by
   sorry
 
-/-- **C21b — `LinePetersen` is Vertex-Transitive.** -/
+/-- **C46 (Paper Claim 21b) — `LinePetersen` is Vertex-Transitive.** -/
 theorem linePetersen_isVertexTransitive : IsVertexTransitive LinePetersen := by
   sorry
 
-/-- **C21c — `LinePetersen` is Connected.** -/
+/-- **C47 (Paper Claim 21c) — `LinePetersen` is Connected.** -/
 theorem linePetersen_connected : LinePetersen.Connected := by
   sorry
 
-/-- **C21d — `LinePetersen` is Hamilton-Connected.** -/
+/-- **C48 (Paper Claim 21d) — `LinePetersen` is Hamilton-Connected.** -/
 theorem linePetersen_hamilton_connected :
     ∀ u v : Fin 15, u ≠ v →
       ∃ P : List (Fin 15), IsSimplePath LinePetersen P ∧ P.length = 15 ∧
         ∃ h : P ≠ [], P.head h = u ∧ P.getLast h = v := by
   sorry
 
-/-- **C21e — Theorem 4(3) (Exact Undirected Hamiltonian Cycle Count of `LinePetersen` = `160`):**
+/-- **C49 (Paper Claim 21e) — Theorem 4(3) (Exact Undirected Hamiltonian Cycle Count of `LinePetersen` = `160`):**
 The set of undirected edge-sets of all Hamiltonian `15`-cycles in `LinePetersen` has exact
 cardinality `160`. -/
 theorem linePetersen_undirected_hamCycle_card_eq_160 :

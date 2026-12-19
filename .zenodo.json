@@ -6,7 +6,7 @@
     }
   ],
   "title": "Universal Finite-n Circumference Bounds, Exact Cubic Truncation Laws, and Clique-Replacement Healing for Vertex-Transitive Graphs",
-  "description": "Lean 4 + Mathlib formalization (lovasz-vt-hamiltonian; 49 compared theorems, 378 verified declarations, 21 of 22 audited paper claims and all 13 general theorems proved in pure-kernel Lean 4 with zero sorry, zero native_decide, and standard axioms only; 1 exhaustive n <= 15 census claim outside Lean). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization (lovasz-vt-hamiltonian; 49 compared theorems, 378 explicit axiom queries in LovaszVT/Verify.lean covering all 49 Comparator theorems, plus 129 separately compiled LovaszVT/Sanity.lean checks; 21 of 22 audited paper claims and all 13 general theorems proved in pure-kernel Lean 4; 1 exhaustive n <= 15 census claim outside Lean). Solution.lean and the audited LovaszVT modules use zero sorry, zero native_decide, and standard axioms only; Challenge.lean intentionally holds 49 sorry specification placeholders. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -24,11 +24,6 @@
     "Coxeter graph"
   ],
   "related_identifiers": [
-    {
-      "identifier": "https://doi.org/10.5281/zenodo.24793930",
-      "relation": "isSupplementTo",
-      "resource_type": "publication-preprint"
-    },
     {
       "identifier": "https://mathdiscoveries.org/results/lovasz-vt-hamiltonian",
       "relation": "isSupplementTo",
@@ -90,6 +85,11 @@
       "resource_type": "publication-article"
     },
     {
+      "identifier": "https://doi.org/10.1016/0012-365X(81)90159-X",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
       "identifier": "https://doi.org/10.1016/0095-8956(83)90042-4",
       "relation": "references",
       "resource_type": "publication-article"
@@ -105,10 +105,25 @@
       "resource_type": "publication-preprint"
     },
     {
+      "identifier": "https://arxiv.org/abs/2508.17438",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2505.08634",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://arxiv.org/abs/2610.02053",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.24793930",
       "relation": "references",
       "resource_type": "publication-preprint"
     }
   ],
-  "notes": "Unrefereed. Generated and checked by AI systems."
+  "notes": "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
 }

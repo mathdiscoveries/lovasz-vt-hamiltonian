@@ -21,8 +21,11 @@ on `{propext, Classical.choice, Quot.sound}`:
    `IsVertexTransitive`, and `IsKEdgeCutConnected`).
 2. Affirmative AND negative (`¬ …`, `≠`, `… → False`) definition tests exercising every `def` and
    `abbrev` in `Challenge.lean`.
-3. Targeted false-strengthening refutations confirming sharpness of Theorem 1, Theorem 2, Theorem 3,
-   and Theorem 4.
+3. Targeted false-strengthening refutations covering the Theorem 1 arithmetic envelope `bNew(1125)`
+   (not a graph witness, since for non-Hamiltonian graphs the identity automorphism contributes
+   `t > k` to the orbit average, giving `k * n < t^2` and a strict graph inequality) as well as
+   concrete checks on the Petersen truncation multiplier, Coxeter circumference, and the degree
+   of `GenPetersen 11 2`.
 -/
 
 @[expose] public section
@@ -674,13 +677,22 @@ theorem sanity_g26AdjBool_neg : g26AdjBool 2 8 ≠ true := by decide
 theorem sanity_G26_pos : G26.Adj 0 2 := by decide
 theorem sanity_G26_neg : ¬ G26.Adj 2 8 := by decide
 
-/-! ## Section 3: Sharpness & Mutant-Refutation Tests -/
+/-! ## Section 3: Arithmetic-Envelope & Mutant-Refutation Tests
 
+Note on the first two checks (`sanity_theorem1A_strict_ineq_refuted`,
+`sanity_theorem1A_coeff_6_refuted`): both substitute the arithmetic envelope `bNew 1125 = 75`
+(which attains `5 * 1125^3 = 3 * 75^5`) rather than an actual graph circumference `c(G)`.
+The equality tuple `(k, n, t) = (5, 1125, 75)` is NOT a graph witness: in the non-Hamiltonian
+proof, the identity automorphism contributes `t > k` to the orbit average, forcing `k * n < t^2`
+and a strict inequality `5 * n^3 < 3 * c(G)^5` for actual graphs. -/
+
+-- Arithmetic-envelope check at `n = 1125` (`bNew 1125 = 75`, not a graph witness):
 theorem sanity_theorem1A_strict_ineq_refuted :
     ¬ (5 * 1125 ^ 3 < 3 * (bNew 1125) ^ 5) := by
   rw [theorem1A_babai_crossover_64.2.2.2.2.2.2.2.1]
   decide
 
+-- Arithmetic-envelope coefficient check at `n = 1125` (`bNew 1125 = 75`, not a graph witness):
 theorem sanity_theorem1A_coeff_6_refuted :
     ¬ (6 * 1125 ^ 3 ≤ 3 * (bNew 1125) ^ 5) := by
   rw [theorem1A_babai_crossover_64.2.2.2.2.2.2.2.1]

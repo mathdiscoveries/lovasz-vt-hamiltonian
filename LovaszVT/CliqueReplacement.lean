@@ -31,10 +31,12 @@ Formalizes completely from first principles over Mathlib `SimpleGraph`:
 4. **Mader's Theorem (`mader_vt_edge_connectivity`, 1971):**
    Every finite connected vertex-transitive `d`-regular simple graph `G` is `d`-edge-connected
    (`d ≤ (edgeBoundary G A).card` for every nonempty proper `A ⊂ V`).
-5. **Nash-Williams–Tutte Tree-Packing (`k = 2`, `exists_two_edge_disjoint_spanning_trees`, 1961):**
-   Every finite `4`-edge-connected simple graph `G` (`|V| ≥ 1`) contains two edge-disjoint
+5. **4-Edge-Cut-Connectivity Sufficient Corollary of Nash-Williams–Tutte Tree-Packing
+   (`k = 2`, `exists_two_edge_disjoint_spanning_trees`, 1961):**
+   Every finite `4`-edge-cut-connected simple graph `G` (`|V| ≥ 1`) contains two edge-disjoint
    spanning trees `T₁, T₂ ≤ G`, proved directly via the chordless augmenting-path reachability
-   exchange lemma.
+   exchange lemma (narrower than the full vertex-partition characterization, which also covers
+   graphs such as `K_4` with minimum edge cut `3`).
 6. **Jaeger's Parity-Forest Theorem (`jaeger_supereulerian_of_two_spanning_trees`, 1979):**
    Any graph containing two edge-disjoint spanning trees is supereulerian.
 7. **Theorem 2B(3) — Unconditional `d ≥ 4` Connected VT Healing
@@ -1382,7 +1384,7 @@ theorem mader_vt_edge_connectivity {V : Type*} [Fintype V] [DecidableEq V]
       _ = m * m + lam := by rw [hsum_bd]
   nlinarith
 
-/-! ## Section 4: Nash-Williams–Tutte (`k = 2`), Jaeger (1979), & Unconditional Theorem 2B(3) -/
+/-! ## Section 4: 4-Edge-Cut-Connectivity Corollary of Nash-Williams–Tutte (`k = 2`), Jaeger (1979), & Unconditional Theorem 2B(3) -/
 
 section NashWilliamsTutteAndJaeger
 
@@ -2352,9 +2354,10 @@ private theorem nwt_case2_contradiction [Nonempty V]
 
 end NashWilliamsTutteAndJaeger
 
-/-- **Nash-Williams–Tutte Tree-Packing Theorem (`k = 2`, 1961):**
+/-- **4-Edge-Cut-Connectivity Sufficient Corollary of Nash-Williams–Tutte Tree-Packing (`k = 2`, 1961):**
 Every finite nonempty `4`-edge-cut-connected simple graph `G` contains two edge-disjoint spanning
-trees `T₁, T₂ ≤ G`! -/
+trees `T₁, T₂ ≤ G` (a sufficient corollary of the full partition characterization, which also
+covers graphs such as `K_4` with minimum edge cut `3`). -/
 theorem exists_two_edge_disjoint_spanning_trees {V : Type*} [Fintype V] [DecidableEq V]
     [Nonempty V] (G : SimpleGraph V) [DecidableRel G.Adj] (h4 : IsKEdgeCutConnected G 4) :
     ∃ T₁ T₂ : SimpleGraph V, T₁ ≤ G ∧ T₂ ≤ G ∧ T₁.IsTree ∧ T₂.IsTree ∧

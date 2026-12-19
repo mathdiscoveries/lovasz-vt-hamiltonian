@@ -2,8 +2,8 @@
   "schema_version": 2,
   "target": "LovaszVT",
   "spec_module": "Challenge",
-  "sources_sha256": "adb8de4d96e15071d400461b6d594fb657773293628bdc769eeebca9405660cd",
-  "scope": "All 49 compared pure-kernel theorems of LovaszVT (C1-C49: 23 headline main statements and 26 foundational/supporting statements) covering 21 of 22 audited paper claims and all 13 general theorems (Prong 1 universal circumference law 5 n^3 <= 3 c(G)^5 and c(G) >= bNew(n) with Menger, Watkins, DeVos-type lemmas and the n = 64 / n = 445 crossovers; Prong 2A exact cubic truncation laws with Petersen and Coxeter profiles; Prong 2B clique-replacement supereulerian equivalence, even-regular and d >= 4 vertex-transitive healing, Aut(K(G)) isomorphism and arc-transitivity, B14 / G17 / G26 witnesses; Prong 2C and 3 non-Cayley obstructions, generalized Petersen isomorphism and arithmetic collision, LinePetersen Hamilton-connectivity and exactly 160 Hamiltonian cycles); 378 verified declarations across 13 .lean files, 52 packet definitions/instances, 32 binder-bearing theorems with dedicated Sanity.lean non-vacuity witnesses, 17 binder-free theorems, 129 Sanity.lean checks. One documented irreducible outside-Lean barrier: U1 (Paper Claim 22), the exhaustive 1 <= n <= 15 census of 269 vertex-transitive graphs recorded in BARRIERS.md.",
+  "sources_sha256": "ff25a8bc464a77adeb44ad7cf70be3a1b3c4df2e18e72a1d216bf3251724d57b",
+  "scope": "All 49 compared pure-kernel theorems of LovaszVT (C1-C49: 23 headline main statements and 26 foundational/supporting statements) covering 21 of 22 audited paper claims and all 13 general theorems (Prong 1 universal circumference law 5 n^3 <= 3 c(G)^5 and c(G) >= bNew(n) with Menger, Watkins, DeVos-type lemmas and the n = 64 / n = 445 crossovers; Prong 2A exact cubic truncation laws with Petersen and Coxeter profiles; Prong 2B clique-replacement supereulerian equivalence, even-regular and d >= 4 vertex-transitive healing, Aut(K(G)) isomorphism and arc-transitivity, B14 / G17 / G26 witnesses; Prong 2C and 3 non-Cayley obstructions, generalized Petersen isomorphism and arithmetic collision, LinePetersen Hamilton-connectivity and exactly 160 Hamiltonian cycles); the package contains 13 .lean files. Solution.lean re-exports the checked proofs from the audited LovaszVT modules (zero sorry, zero native_decide, only propext, Classical.choice and Quot.sound). Challenge.lean holds 49 intentional Comparator sorry specification placeholders. LovaszVT/Verify.lean issues 378 explicit axiom queries over a selected implementation surface covering all 49 Comparator theorems. The queries omit public declarations such as LovaszVT.Vis15.b0 and the separately compiled LovaszVT/Sanity.lean suite. Its 129 checks include dedicated non-vacuity witnesses for all 32 binder-bearing theorems. The other 17 compared theorems are binder-free. The packet records 52 definitions/instances. One documented irreducible outside-Lean barrier: U1 (Paper Claim 22), the exhaustive 1 <= n <= 15 census of 269 vertex-transitive graphs recorded in BARRIERS.md.",
   "external_hypotheses": [],
   "claims": [
     {
@@ -571,7 +571,7 @@
     {
       "kind": "modulo_operator",
       "declaration": "LovaszVT.b14AdjBool",
-      "justification": "u.1 % 7 and v.1 % 7 take the in-side offset 0..6 modulo the constant 7; no zero modulus. Python transcription yields the intended 5-regular two-K7-minus-matching graph with bridge 0-7."
+      "justification": "u.1 % 7 and v.1 % 7 give offsets 0 through 6 within each half. In each K_7, the deleted edges are (0,1) and (0,2), both incident to the local bridge endpoint 0, and the two disjoint edges (3,4) and (5,6). Adding the single bridge (0, 7) gives degree 5 at every vertex."
     },
     {
       "kind": "division_operator",
@@ -586,7 +586,7 @@
     {
       "kind": "junk_value_api",
       "declaration": "LovaszVT.ceilSqrt",
-      "justification": "Nat.sqrt is the total floor square root; Nat.sqrt (m - 1) + 1 is the least c with m <= c^2 for m >= 1 (checked in Python for m < 20000)."
+      "justification": "Nat.sqrt is the total floor square root; Nat.sqrt (m - 1) + 1 is the least c with m <= c^2 for m >= 1."
     },
     {
       "kind": "nat_truncating_sub",
@@ -606,7 +606,7 @@
     {
       "kind": "modulo_operator",
       "declaration": "LovaszVT.coxeterAdjBool",
-      "justification": "% 7 takes positions on the three heptagons (constant modulus 7, step ru + 1 in {1, 2, 3}); Python confirms a cubic graph with |Aut| = 336 and circumference 27."
+      "justification": "% 7 takes positions on the three heptagons (constant modulus 7, step ru + 1 in {1, 2, 3})."
     },
     {
       "kind": "nat_truncating_sub",
@@ -616,12 +616,12 @@
     {
       "kind": "junk_value_api",
       "declaration": "LovaszVT.coxeter_aut_card_eq_336",
-      "justification": "Nat.card of AutGroup Coxeter, a subgroup of Perm (Fin 28), is finite, so the infinite-type junk 0 cannot occur; 336 is the true order (Python backtracking)."
+      "justification": "Nat.card of AutGroup Coxeter, a subgroup of Perm (Fin 28), is finite, so the infinite-type junk 0 cannot occur; 336 is the true order."
     },
     {
       "kind": "junk_value_api",
       "declaration": "LovaszVT.coxeter_sylow7_normalizer_card_eq_42",
-      "justification": "Normaliser of a Sylow-7 subgroup inside the finite group AutGroup Coxeter; Nat.card is the genuine order 42 (Python: 8 Sylow-7 subgroups, normalisers of order 42 = 336 / 8)."
+      "justification": "Normaliser of a Sylow-7 subgroup inside the finite group AutGroup Coxeter; Nat.card is the genuine order 42."
     },
     {
       "kind": "modulo_operator",
@@ -636,7 +636,7 @@
     {
       "kind": "modulo_operator",
       "declaration": "LovaszVT.g17AdjBool",
-      "justification": "(u.1 - 2) % 5 is the in-block offset (constant modulus 5); Python confirms 4-regular G17 with 68 darts."
+      "justification": "(u.1 - 2) % 5 is the in-block offset (constant modulus 5)."
     },
     {
       "kind": "nat_truncating_sub",
@@ -651,7 +651,7 @@
     {
       "kind": "modulo_operator",
       "declaration": "LovaszVT.g26AdjBool",
-      "justification": "(u.1 - 2) % 6 is the in-block offset (constant modulus 6); Python confirms 5-regular G26 with 130 darts."
+      "justification": "(u.1 - 2) % 6 is the in-block offset (constant modulus 6)."
     },
     {
       "kind": "nat_truncating_sub",
@@ -671,7 +671,7 @@
     {
       "kind": "modulo_operator",
       "declaration": "LovaszVT.gp_fgw_alspach_arithmetic_collision",
-      "justification": "Modulus n = 6m + 5 >= 5, never 0; the congruences are the genuine FGW test k^2 = +-1 (mod n), checked in Python for m < 20000."
+      "justification": "Modulus n = 6m + 5 >= 5, never 0."
     },
     {
       "kind": "nat_truncating_sub",
@@ -696,8 +696,7 @@
     {
       "kind": "junk_value_api",
       "declaration": "LovaszVT.s5_no_subgroup_order_30",
-      "justification": "R is a subgroup of the finite Perm (Fin 5), so Nat.card R is its true order and the claim cannot hold via junk 0 (Python census of S5 subgroup orders omits 30)."
+      "justification": "R is a subgroup of the finite Perm (Fin 5), so Nat.card R is its true order and the claim cannot hold via junk 0."
     }
-  ],
-  "shipped_source_files": 11
+  ]
 }
