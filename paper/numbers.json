@@ -1,0 +1,1212 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "first_discrete_reversal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "first_discrete_reversal_integer_cut",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lifted_zarankiewicz_envelope",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "two_hit_cut_constant",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "same_endpoint_caps",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "zarankiewicz_z55_33",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "envelope_crossovers",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "unique_equality_1125",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "healing_witnesses_and_coxeter",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s5_and_gp_collision",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "named_circulants_and_extremizers",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "complete_exhaustive_census_1_to_15",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "b5_zarank_cap": {
+      "auxiliary": false,
+      "key": "b5_zarank_cap",
+      "note": "",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
+    },
+    "babai_10": {
+      "auxiliary": false,
+      "key": "babai_10",
+      "note": "",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "babai_1000": {
+      "auxiliary": false,
+      "key": "babai_1000",
+      "note": "",
+      "ratio": null,
+      "raw": "55",
+      "tex": "55",
+      "word": "fifty-five"
+    },
+    "babai_1125": {
+      "auxiliary": false,
+      "key": "babai_1125",
+      "note": "",
+      "ratio": null,
+      "raw": "59",
+      "tex": "59",
+      "word": "fifty-nine"
+    },
+    "babai_1366": {
+      "auxiliary": false,
+      "key": "babai_1366",
+      "note": "",
+      "ratio": null,
+      "raw": "65",
+      "tex": "65",
+      "word": "sixty-five"
+    },
+    "babai_2500": {
+      "auxiliary": false,
+      "key": "babai_2500",
+      "note": "",
+      "ratio": null,
+      "raw": "87",
+      "tex": "87",
+      "word": "eighty-seven"
+    },
+    "babai_28": {
+      "auxiliary": false,
+      "key": "babai_28",
+      "note": "",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "babai_415": {
+      "auxiliary": false,
+      "key": "babai_415",
+      "note": "",
+      "ratio": null,
+      "raw": "36",
+      "tex": "36",
+      "word": "thirty-six"
+    },
+    "babai_432": {
+      "auxiliary": false,
+      "key": "babai_432",
+      "note": "",
+      "ratio": null,
+      "raw": "36",
+      "tex": "36",
+      "word": "thirty-six"
+    },
+    "babai_444": {
+      "auxiliary": false,
+      "key": "babai_444",
+      "note": "",
+      "ratio": null,
+      "raw": "37",
+      "tex": "37",
+      "word": "thirty-seven"
+    },
+    "babai_445": {
+      "auxiliary": false,
+      "key": "babai_445",
+      "note": "",
+      "ratio": null,
+      "raw": "37",
+      "tex": "37",
+      "word": "thirty-seven"
+    },
+    "babai_63": {
+      "auxiliary": false,
+      "key": "babai_63",
+      "note": "",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "babai_64": {
+      "auxiliary": false,
+      "key": "babai_64",
+      "note": "",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "babai_84": {
+      "auxiliary": false,
+      "key": "babai_84",
+      "note": "",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "babai_86": {
+      "auxiliary": false,
+      "key": "babai_86",
+      "note": "",
+      "ratio": null,
+      "raw": "17",
+      "tex": "17",
+      "word": "seventeen"
+    },
+    "bnew_10": {
+      "auxiliary": false,
+      "key": "bnew_10",
+      "note": "",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "bnew_1000": {
+      "auxiliary": false,
+      "key": "bnew_1000",
+      "note": "",
+      "ratio": null,
+      "raw": "71",
+      "tex": "71",
+      "word": "seventy-one"
+    },
+    "bnew_1125": {
+      "auxiliary": false,
+      "key": "bnew_1125",
+      "note": "",
+      "ratio": null,
+      "raw": "75",
+      "tex": "75",
+      "word": "seventy-five"
+    },
+    "bnew_1366": {
+      "auxiliary": false,
+      "key": "bnew_1366",
+      "note": "",
+      "ratio": null,
+      "raw": "91",
+      "tex": "91",
+      "word": "ninety-one"
+    },
+    "bnew_2500": {
+      "auxiliary": false,
+      "key": "bnew_2500",
+      "note": "",
+      "ratio": null,
+      "raw": "123",
+      "tex": "123",
+      "word": "one hundred twenty-three"
+    },
+    "bnew_28": {
+      "auxiliary": false,
+      "key": "bnew_28",
+      "note": "",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "bnew_415": {
+      "auxiliary": false,
+      "key": "bnew_415",
+      "note": "",
+      "ratio": null,
+      "raw": "46",
+      "tex": "46",
+      "word": "forty-six"
+    },
+    "bnew_432": {
+      "auxiliary": false,
+      "key": "bnew_432",
+      "note": "",
+      "ratio": null,
+      "raw": "47",
+      "tex": "47",
+      "word": "forty-seven"
+    },
+    "bnew_444": {
+      "auxiliary": false,
+      "key": "bnew_444",
+      "note": "",
+      "ratio": null,
+      "raw": "48",
+      "tex": "48",
+      "word": "forty-eight"
+    },
+    "bnew_445": {
+      "auxiliary": false,
+      "key": "bnew_445",
+      "note": "",
+      "ratio": null,
+      "raw": "48",
+      "tex": "48",
+      "word": "forty-eight"
+    },
+    "bnew_63": {
+      "auxiliary": false,
+      "key": "bnew_63",
+      "note": "",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "bnew_64": {
+      "auxiliary": false,
+      "key": "bnew_64",
+      "note": "",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "bnew_84": {
+      "auxiliary": false,
+      "key": "bnew_84",
+      "note": "",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "bnew_86": {
+      "auxiliary": false,
+      "key": "bnew_86",
+      "note": "",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "bnew_cross": {
+      "auxiliary": false,
+      "key": "bnew_cross",
+      "note": "",
+      "ratio": null,
+      "raw": "64",
+      "tex": "64",
+      "word": "sixty-four"
+    },
+    "bnew_z55_1125": {
+      "auxiliary": false,
+      "key": "bnew_z55_1125",
+      "note": "",
+      "ratio": null,
+      "raw": "83",
+      "tex": "83",
+      "word": "eighty-three"
+    },
+    "cayley_total": {
+      "auxiliary": false,
+      "key": "cayley_total",
+      "note": "",
+      "ratio": null,
+      "raw": "263",
+      "tex": "263",
+      "word": "two hundred sixty-three"
+    },
+    "ci15_12": {
+      "auxiliary": false,
+      "key": "ci15_12",
+      "note": "",
+      "ratio": null,
+      "raw": "325",
+      "tex": "325",
+      "word": "three hundred twenty-five"
+    },
+    "ci15_13": {
+      "auxiliary": false,
+      "key": "ci15_13",
+      "note": "",
+      "ratio": null,
+      "raw": "866",
+      "tex": "866",
+      "word": "eight hundred sixty-six"
+    },
+    "ci15_14": {
+      "auxiliary": false,
+      "key": "ci15_14",
+      "note": "",
+      "ratio": null,
+      "raw": "568",
+      "tex": "568",
+      "word": "five hundred sixty-eight"
+    },
+    "ci15_15": {
+      "auxiliary": false,
+      "key": "ci15_15",
+      "note": "",
+      "ratio": null,
+      "raw": "397",
+      "tex": "397",
+      "word": "three hundred ninety-seven"
+    },
+    "ci15_16": {
+      "auxiliary": false,
+      "key": "ci15_16",
+      "note": "",
+      "ratio": null,
+      "raw": "561",
+      "tex": "561",
+      "word": "five hundred sixty-one"
+    },
+    "ci15_35": {
+      "auxiliary": false,
+      "key": "ci15_35",
+      "note": "",
+      "ratio": null,
+      "raw": "390",
+      "tex": "390",
+      "word": "three hundred ninety"
+    },
+    "comp_lp_cycles": {
+      "auxiliary": false,
+      "key": "comp_lp_cycles",
+      "note": "",
+      "ratio": null,
+      "raw": "287165096",
+      "tex": "287{,}165{,}096",
+      "word": null
+    },
+    "comp_lp_min_paths": {
+      "auxiliary": false,
+      "key": "comp_lp_min_paths",
+      "note": "",
+      "ratio": null,
+      "raw": "56447844",
+      "tex": "56{,}447{,}844",
+      "word": null
+    },
+    "conn_ham_total": {
+      "auxiliary": false,
+      "key": "conn_ham_total",
+      "note": "",
+      "ratio": null,
+      "raw": "226",
+      "tex": "226",
+      "word": "two hundred twenty-six"
+    },
+    "conn_vt_total": {
+      "auxiliary": false,
+      "key": "conn_vt_total",
+      "note": "",
+      "ratio": null,
+      "raw": "229",
+      "tex": "229",
+      "word": "two hundred twenty-nine"
+    },
+    "coxeter_2factors": {
+      "auxiliary": false,
+      "key": "coxeter_2factors",
+      "note": "",
+      "ratio": null,
+      "raw": "84",
+      "tex": "84",
+      "word": "eighty-four"
+    },
+    "cross_ratio": {
+      "auxiliary": false,
+      "key": "cross_ratio",
+      "note": "",
+      "ratio": null,
+      "raw": "6.95",
+      "tex": "6.95",
+      "word": null
+    },
+    "devos_10": {
+      "auxiliary": false,
+      "key": "devos_10",
+      "note": "",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "devos_1000": {
+      "auxiliary": false,
+      "key": "devos_1000",
+      "note": "",
+      "ratio": null,
+      "raw": "64",
+      "tex": "64",
+      "word": "sixty-four"
+    },
+    "devos_1125": {
+      "auxiliary": false,
+      "key": "devos_1125",
+      "note": "",
+      "ratio": null,
+      "raw": "68",
+      "tex": "68",
+      "word": "sixty-eight"
+    },
+    "devos_1366": {
+      "auxiliary": false,
+      "key": "devos_1366",
+      "note": "",
+      "ratio": null,
+      "raw": "74",
+      "tex": "74",
+      "word": "seventy-four"
+    },
+    "devos_2500": {
+      "auxiliary": false,
+      "key": "devos_2500",
+      "note": "",
+      "ratio": null,
+      "raw": "112",
+      "tex": "112",
+      "word": "one hundred twelve"
+    },
+    "devos_28": {
+      "auxiliary": false,
+      "key": "devos_28",
+      "note": "",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "devos_415": {
+      "auxiliary": false,
+      "key": "devos_415",
+      "note": "",
+      "ratio": null,
+      "raw": "36",
+      "tex": "36",
+      "word": "thirty-six"
+    },
+    "devos_432": {
+      "auxiliary": false,
+      "key": "devos_432",
+      "note": "",
+      "ratio": null,
+      "raw": "36",
+      "tex": "36",
+      "word": "thirty-six"
+    },
+    "devos_444": {
+      "auxiliary": false,
+      "key": "devos_444",
+      "note": "",
+      "ratio": null,
+      "raw": "37",
+      "tex": "37",
+      "word": "thirty-seven"
+    },
+    "devos_445": {
+      "auxiliary": false,
+      "key": "devos_445",
+      "note": "",
+      "ratio": null,
+      "raw": "38",
+      "tex": "38",
+      "word": "thirty-eight"
+    },
+    "devos_63": {
+      "auxiliary": false,
+      "key": "devos_63",
+      "note": "",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "devos_64": {
+      "auxiliary": false,
+      "key": "devos_64",
+      "note": "",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "devos_84": {
+      "auxiliary": false,
+      "key": "devos_84",
+      "note": "",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "devos_86": {
+      "auxiliary": false,
+      "key": "devos_86",
+      "note": "",
+      "ratio": null,
+      "raw": "17",
+      "tex": "17",
+      "word": "seventeen"
+    },
+    "devos_below_count": {
+      "auxiliary": false,
+      "key": "devos_below_count",
+      "note": "",
+      "ratio": null,
+      "raw": "2387",
+      "tex": "2387",
+      "word": "two thousand three hundred eighty-seven"
+    },
+    "devos_cross": {
+      "auxiliary": false,
+      "key": "devos_cross",
+      "note": "",
+      "ratio": null,
+      "raw": "445",
+      "tex": "445",
+      "word": "four hundred forty-five"
+    },
+    "devos_eq_n": {
+      "auxiliary": false,
+      "key": "devos_eq_n",
+      "note": "",
+      "ratio": null,
+      "raw": "432",
+      "tex": "432",
+      "word": "four hundred thirty-two"
+    },
+    "devos_eq_prod": {
+      "auxiliary": false,
+      "key": "devos_eq_prod",
+      "note": "",
+      "ratio": null,
+      "raw": "241864704",
+      "tex": "241{,}864{,}704",
+      "word": null
+    },
+    "devos_eq_t": {
+      "auxiliary": false,
+      "key": "devos_eq_t",
+      "note": "",
+      "ratio": null,
+      "raw": "36",
+      "tex": "36",
+      "word": "thirty-six"
+    },
+    "eligible_dge3_total": {
+      "auxiliary": false,
+      "key": "eligible_dge3_total",
+      "note": "",
+      "ratio": null,
+      "raw": "214",
+      "tex": "214",
+      "word": "two hundred fourteen"
+    },
+    "eq_k": {
+      "auxiliary": false,
+      "key": "eq_k",
+      "note": "",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "eq_n": {
+      "auxiliary": false,
+      "key": "eq_n",
+      "note": "",
+      "ratio": null,
+      "raw": "1125",
+      "tex": "1125",
+      "word": "one thousand one hundred twenty-five"
+    },
+    "eq_prod": {
+      "auxiliary": false,
+      "key": "eq_prod",
+      "note": "",
+      "ratio": null,
+      "raw": "7119140625",
+      "tex": "7{,}119{,}140{,}625",
+      "word": null
+    },
+    "eq_t": {
+      "auxiliary": false,
+      "key": "eq_t",
+      "note": "",
+      "ratio": null,
+      "raw": "75",
+      "tex": "75",
+      "word": "seventy-five"
+    },
+    "fact6": {
+      "auxiliary": false,
+      "key": "fact6",
+      "note": "",
+      "ratio": null,
+      "raw": "720",
+      "tex": "720",
+      "word": "seven hundred twenty"
+    },
+    "fact7": {
+      "auxiliary": false,
+      "key": "fact7",
+      "note": "",
+      "ratio": null,
+      "raw": "5040",
+      "tex": "5040",
+      "word": "five thousand forty"
+    },
+    "fact8": {
+      "auxiliary": false,
+      "key": "fact8",
+      "note": "",
+      "ratio": null,
+      "raw": "40320",
+      "tex": "40{,}320",
+      "word": "forty thousand three hundred twenty"
+    },
+    "g17_healed_cyc": {
+      "auxiliary": false,
+      "key": "g17_healed_cyc",
+      "note": "",
+      "ratio": null,
+      "raw": "68",
+      "tex": "68",
+      "word": "sixty-eight"
+    },
+    "g26_healed_cyc": {
+      "auxiliary": false,
+      "key": "g26_healed_cyc",
+      "note": "",
+      "ratio": null,
+      "raw": "130",
+      "tex": "130",
+      "word": "one hundred thirty"
+    },
+    "gp51_cycles": {
+      "auxiliary": false,
+      "key": "gp51_cycles",
+      "note": "",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "gp71_cycles": {
+      "auxiliary": false,
+      "key": "gp71_cycles",
+      "note": "",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "gp_cay_pairs": {
+      "auxiliary": false,
+      "key": "gp_cay_pairs",
+      "note": "",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "gp_noncay_vt": {
+      "auxiliary": false,
+      "key": "gp_noncay_vt",
+      "note": "",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "gp_nonham_pairs": {
+      "auxiliary": false,
+      "key": "gp_nonham_pairs",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "gp_pairs_total": {
+      "auxiliary": false,
+      "key": "gp_pairs_total",
+      "note": "",
+      "ratio": null,
+      "raw": "49",
+      "tex": "49",
+      "word": "forty-nine"
+    },
+    "gp_vt_pairs": {
+      "auxiliary": false,
+      "key": "gp_vt_pairs",
+      "note": "",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "groups_le15_count": {
+      "auxiliary": false,
+      "key": "groups_le15_count",
+      "note": "",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "k15_cycles": {
+      "auxiliary": false,
+      "key": "k15_cycles",
+      "note": "",
+      "ratio": null,
+      "raw": "43589145600",
+      "tex": "43{,}589{,}145{,}600",
+      "word": null
+    },
+    "k15_paths": {
+      "auxiliary": false,
+      "key": "k15_paths",
+      "note": "",
+      "ratio": null,
+      "raw": "6227020800",
+      "tex": "6{,}227{,}020{,}800",
+      "word": null
+    },
+    "kb14_verts": {
+      "auxiliary": false,
+      "key": "kb14_verts",
+      "note": "",
+      "ratio": null,
+      "raw": "70",
+      "tex": "70",
+      "word": "seventy"
+    },
+    "kg62_cycles": {
+      "auxiliary": false,
+      "key": "kg62_cycles",
+      "note": "",
+      "ratio": null,
+      "raw": "155328",
+      "tex": "155{,}328",
+      "word": "one hundred fifty-five thousand three hundred twenty-eight"
+    },
+    "kg62_min_paths": {
+      "auxiliary": false,
+      "key": "kg62_min_paths",
+      "note": "",
+      "ratio": null,
+      "raw": "49488",
+      "tex": "49{,}488",
+      "word": "forty-nine thousand four hundred eighty-eight"
+    },
+    "lk5_cycles": {
+      "auxiliary": false,
+      "key": "lk5_cycles",
+      "note": "",
+      "ratio": null,
+      "raw": "3216",
+      "tex": "3216",
+      "word": "three thousand two hundred sixteen"
+    },
+    "lk5_min_paths": {
+      "auxiliary": false,
+      "key": "lk5_min_paths",
+      "note": "",
+      "ratio": null,
+      "raw": "1040",
+      "tex": "1040",
+      "word": "one thousand forty"
+    },
+    "lk6_cycles": {
+      "auxiliary": false,
+      "key": "lk6_cycles",
+      "note": "",
+      "ratio": null,
+      "raw": "9748992",
+      "tex": "9{,}748{,}992",
+      "word": null
+    },
+    "lk6_min_paths": {
+      "auxiliary": false,
+      "key": "lk6_min_paths",
+      "note": "",
+      "ratio": null,
+      "raw": "2437248",
+      "tex": "2{,}437{,}248",
+      "word": null
+    },
+    "lp_cycles": {
+      "auxiliary": false,
+      "key": "lp_cycles",
+      "note": "",
+      "ratio": null,
+      "raw": "160",
+      "tex": "160",
+      "word": "one hundred sixty"
+    },
+    "lp_min_paths": {
+      "auxiliary": false,
+      "key": "lp_min_paths",
+      "note": "",
+      "ratio": null,
+      "raw": "80",
+      "tex": "80",
+      "word": "eighty"
+    },
+    "m10_cycles": {
+      "auxiliary": false,
+      "key": "m10_cycles",
+      "note": "",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "m14_cycles": {
+      "auxiliary": false,
+      "key": "m14_cycles",
+      "note": "",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "m8_cycles": {
+      "auxiliary": false,
+      "key": "m8_cycles",
+      "note": "",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "mz25_cross_n": {
+      "auxiliary": false,
+      "key": "mz25_cross_n",
+      "note": "",
+      "ratio": null,
+      "raw": "581420098",
+      "tex": "581{,}420{,}098",
+      "word": null
+    },
+    "mz25_disc_rev_floor_n": {
+      "auxiliary": false,
+      "key": "mz25_disc_rev_floor_n",
+      "note": "",
+      "ratio": null,
+      "raw": "42951325",
+      "tex": "42{,}951{,}325",
+      "word": null
+    },
+    "mz25_disc_rev_floor_t": {
+      "auxiliary": false,
+      "key": "mz25_disc_rev_floor_t",
+      "note": "",
+      "ratio": null,
+      "raw": "43473",
+      "tex": "43{,}473",
+      "word": "forty-three thousand four hundred seventy-three"
+    },
+    "mz25_disc_rev_n": {
+      "auxiliary": false,
+      "key": "mz25_disc_rev_n",
+      "note": "",
+      "ratio": null,
+      "raw": "43033249",
+      "tex": "43{,}033{,}249",
+      "word": null
+    },
+    "mz25_disc_rev_t": {
+      "auxiliary": false,
+      "key": "mz25_disc_rev_t",
+      "note": "",
+      "ratio": null,
+      "raw": "43514",
+      "tex": "43{,}514",
+      "word": "forty-three thousand five hundred fourteen"
+    },
+    "mz25_exact_cross_n": {
+      "auxiliary": false,
+      "key": "mz25_exact_cross_n",
+      "note": "",
+      "ratio": null,
+      "raw": "13226845",
+      "tex": "13{,}226{,}845",
+      "word": null
+    },
+    "n1000_3b5": {
+      "auxiliary": false,
+      "key": "n1000_3b5",
+      "note": "",
+      "ratio": null,
+      "raw": "5412688053",
+      "tex": "5{,}412{,}688{,}053",
+      "word": null
+    },
+    "n15_d4_count": {
+      "auxiliary": false,
+      "key": "n15_d4_count",
+      "note": "",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "n15_d6_cayley_count": {
+      "auxiliary": false,
+      "key": "n15_d6_cayley_count",
+      "note": "",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "n15_d6_count": {
+      "auxiliary": false,
+      "key": "n15_d6_count",
+      "note": "",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "n15_dense_count": {
+      "auxiliary": false,
+      "key": "n15_dense_count",
+      "note": "",
+      "ratio": null,
+      "raw": "36",
+      "tex": "36",
+      "word": "thirty-six"
+    },
+    "n15_dense_min_cycles": {
+      "auxiliary": false,
+      "key": "n15_dense_min_cycles",
+      "note": "",
+      "ratio": null,
+      "raw": "115185",
+      "tex": "115{,}185",
+      "word": "one hundred fifteen thousand one hundred eighty-five"
+    },
+    "n15_dge3_count": {
+      "auxiliary": false,
+      "key": "n15_dge3_count",
+      "note": "",
+      "ratio": null,
+      "raw": "43",
+      "tex": "43",
+      "word": "forty-three"
+    },
+    "n15_dge8_cayley_count": {
+      "auxiliary": false,
+      "key": "n15_dge8_cayley_count",
+      "note": "",
+      "ratio": null,
+      "raw": "22",
+      "tex": "22",
+      "word": "twenty-two"
+    },
+    "n15_dge8_cayley_min": {
+      "auxiliary": false,
+      "key": "n15_dge8_cayley_min",
+      "note": "",
+      "ratio": null,
+      "raw": "9318240",
+      "tex": "9{,}318{,}240",
+      "word": null
+    },
+    "n15_dge8_count": {
+      "auxiliary": false,
+      "key": "n15_dge8_count",
+      "note": "",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "n15_runner_ratio": {
+      "auxiliary": false,
+      "key": "n15_runner_ratio",
+      "note": "",
+      "ratio": null,
+      "raw": "2.03125",
+      "tex": "2.03125",
+      "word": null
+    },
+    "n15_runner_ratio_short": {
+      "auxiliary": false,
+      "key": "n15_runner_ratio_short",
+      "note": "",
+      "ratio": null,
+      "raw": "2.03",
+      "tex": "2.03",
+      "word": null
+    },
+    "n2500_3b5": {
+      "auxiliary": false,
+      "key": "n2500_3b5",
+      "note": "",
+      "ratio": null,
+      "raw": "84459170529",
+      "tex": "84{,}459{,}170{,}529",
+      "word": null
+    },
+    "n2500_5n3": {
+      "auxiliary": false,
+      "key": "n2500_5n3",
+      "note": "",
+      "ratio": null,
+      "raw": "78125000000",
+      "tex": "78{,}125{,}000{,}000",
+      "word": null
+    },
+    "noncayley_total": {
+      "auxiliary": false,
+      "key": "noncayley_total",
+      "note": "",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "orders_checked_count": {
+      "auxiliary": false,
+      "key": "orders_checked_count",
+      "note": "",
+      "ratio": null,
+      "raw": "2498",
+      "tex": "2498",
+      "word": "two thousand four hundred ninety-eight"
+    },
+    "pet_3c5": {
+      "auxiliary": false,
+      "key": "pet_3c5",
+      "note": "",
+      "ratio": null,
+      "raw": "177147",
+      "tex": "177{,}147",
+      "word": "one hundred seventy-seven thousand one hundred forty-seven"
+    },
+    "s5_double_transpositions": {
+      "auxiliary": false,
+      "key": "s5_double_transpositions",
+      "note": "",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "s5_involutions": {
+      "auxiliary": false,
+      "key": "s5_involutions",
+      "note": "",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
+    },
+    "s5_transpositions": {
+      "auxiliary": false,
+      "key": "s5_transpositions",
+      "note": "",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "s_elem_3": {
+      "auxiliary": false,
+      "key": "s_elem_3",
+      "note": "",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "s_elem_4": {
+      "auxiliary": false,
+      "key": "s_elem_4",
+      "note": "",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "u16_max": {
+      "auxiliary": false,
+      "key": "u16_max",
+      "note": "",
+      "ratio": null,
+      "raw": "65535",
+      "tex": "65{,}535",
+      "word": "sixty-five thousand five hundred thirty-five"
+    },
+    "vt_total": {
+      "auxiliary": false,
+      "key": "vt_total",
+      "note": "",
+      "ratio": null,
+      "raw": "269",
+      "tex": "269",
+      "word": "two hundred sixty-nine"
+    },
+    "z55_checked": {
+      "auxiliary": false,
+      "key": "z55_checked",
+      "note": "",
+      "ratio": null,
+      "raw": "12650",
+      "tex": "12{,}650",
+      "word": "twelve thousand six hundred fifty"
+    },
+    "z55_val": {
+      "auxiliary": false,
+      "key": "z55_val",
+      "note": "",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    }
+  }
+}
