@@ -4,27 +4,31 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/compute.py` | Self-contained hermetic verification script for lovasz-vt-hamiltonian. | Sections 1, 3, 5, 7 | 16 s |
-| `paper/figures/make_figures.py` | Generate the four print-ready (300 DPI) figures for lovasz-vt-hamiltonian. | not named in the text | 29 s |
+| `paper/compute.py` | Self-contained hermetic verification script for lovasz-vt-hamiltonian. | Sections 1, 3, 5, 7 | 2 s |
+| `paper/figures/make_figures.py` | Generate the four print-ready (300 DPI) figures for lovasz-vt-hamiltonian. | not named in the text | 2 s |
+| `paper/ouropen_emit.py` | Zero-dependency value emitter for standalone `compute.py` scripts. | not named in the text | used by `compute.py` |
 
 ## What rests on a program
 
-| Statement | Proof | Program |
+Programs may also serve as cross-checks. A cross-check repeats a result established independently.
+
+| Statement | Proof and assumptions | Program and role |
 | --- | --- | --- |
-| Proposition 35: Exhaustive 1 <= n <= 15 vertex-transitive census (269 graphs) and n = 15 cycle minimum | by the program, not in Lean | `paper/compute.py` |
+| Proposition 35: Exhaustive 1 <= n <= 15 vertex-transitive census (269 graphs) and n = 15 cycle minimum | The full claim relies on a certificate. Standalone deterministic Python census and Held-Karp verification in compute.py enumerating all 269 VT graphs across 1 <= n <= 15 (matching OEIS A006799, A006800, and A185959), all connected d >= 3 cycle and path counts including all 43 connected d >= 3 graphs at n = 15, and all 6 non-Cayley VT profiles (external_compute_scale barrier). | `paper/compute.py` (Standalone self-contained deterministic Python verifier discharging Proposition 35 (complete 1 <= n <= 15 census of 269 VT graphs, n = 15 global minimum, H\*-connectedness, and GP census).) |
 
 ## How to run
 
 Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
-They need Python 3 and matplotlib, numpy.
+The timed runs used Python 3.11.2.
+The Python import scan found matplotlib, numpy.
 
 Left out, because the drawing script runs but does not write it the same again: `figures/figures.out`. No statement of the paper rests on it.
 
-These files belong to the edition 2026-12-14-v6 of the paper.
+These files belong to the edition 2026-12-29-v7 of the paper.
 
 ## Checksums
 
-`SHA256SUMS` lists every file here; check with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
+`SHA256SUMS` covers the files in this folder and its subfolders except this `README.md` and `SHA256SUMS` itself. Check them here with `shasum -a 256 -c SHA256SUMS`. These files are copies that differ from the originals the paper was built with:
 
 - `numbers.json`: the name of the file format is neutral and notes of the build are left out. SHA-256 of the original: `dd427b26e244e2046a084e375b56410cfd55064fe1c6a89db00eb66fd6fbf7c1`; of this copy: `5a349b8905f448ff2c34b6e9186d0a15e3f835c7b13cbe00c764b81b939712cc`.
 - `ouropen_emit.py`: internal names in comments and messages are neutral, and the output always goes beside the script. SHA-256 of the original: `bae2c341393768b59474de8e32ac127921b3a5d4421754eb60f7bbde0d880354`; of this copy: `8875621f1dd87a701af23dd56aaf122a2966a10b0d1c9255a41d8c6b1ee31d0f`.

@@ -89,7 +89,7 @@ def ceil_div(a, b):
 
 
 def compute_envelopes(n_max=2500):
-    """Compute exact integer Babai, DeVos, and Theorem 1 envelopes."""
+    """Compute exact integer Babai, DeVos, and Theorem 6 envelopes."""
     ns = np.arange(3, n_max + 1, dtype=int)
     babai = np.empty_like(ns)
     devos = np.empty_like(ns)
@@ -115,7 +115,7 @@ def compute_envelopes(n_max=2500):
 
 
 def make_hero_graphic(outpath, ns, babai, devos, bnew, dpi=300):
-    """Page-1 hero graphic drawn at exact physical print width (6.19 x 1.54 in)."""
+    """The illustrated edition scales this graphic from a 6.19 x 1.54 in canvas."""
     fig_w, fig_h = 6.19, 1.54
     fig = plt.figure(figsize=(fig_w, fig_h), dpi=dpi)
     gs = fig.add_gridspec(
@@ -281,7 +281,7 @@ def make_discovery_architecture(outpath, dpi=300):
 
 
 def make_circumference_envelope(outpath, ns, babai, devos, bnew, dpi=300):
-    """Figure 2: Detailed Theorem 1 envelope, k-regime cusps, and fifth-power ratio."""
+    """Figure 2 shows the Theorem 6 envelope, changes of minimizing k, and the fifth-power ratio."""
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 3.55), dpi=dpi)
     fig.subplots_adjust(left=0.065, right=0.985, top=0.88, bottom=0.145, wspace=0.23)
 

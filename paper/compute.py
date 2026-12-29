@@ -9,7 +9,8 @@ Independently computes and verifies:
      Zarankiewicz z(5,5;3,3) = 20 across all 12,650 21-edge subgraphs.
   2. Propositions 24-26 constructive clique-replacement witnesses B_14, G_17, G_26,
      plus exact enumeration of all 84 spanning 2-factors of Coxeter (all 14+14).
-  3. Lemma 27 S_5 involution counts and Theorem 32 generalized Petersen census.
+  3. Lemma 27 involution counts, finite tests of the Theorem 32 congruences,
+     and the separate generalized Petersen census in Section 5.1.
   4. COMPLETE exhaustive 1 <= n <= 15 vertex-transitive census (all 28 finite
      groups of order <= 15 plus the 6 non-Cayley VT graphs = 269 VT graphs,
      verified per order against OEIS A006799, A006800, A185959), exact Held-Karp
