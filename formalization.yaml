@@ -2,21 +2,20 @@
 version: "v0.4"
 
 project:
-  name: "Universal Finite-n Circumference Bounds, Exact Cubic Truncation Laws, and Clique-Replacement Healing for Vertex-Transitive Graphs"
+  name: "Lovasz VT Circumference: 3c(X)^5 >= 5n^3, Truncation Law & n<=15 Census"
   description: >-
-    For every finite connected vertex-transitive simple graph G on n >= 3 vertices, this
-    Lean 4 + Mathlib formalization proves 3 c(G)^5 >= 5 n^3 and finite-n envelope
-    c(G) >= B_new(n) (unique arithmetic equality at (k, n, t) = (5, 1125, 75); among envelopes
-    compared in Lean, B_new first beats Babai at n = 64; B_DeVos first does at n = 445), via first-principles
-    Menger, Watkins 3-connectivity, and refined two-cycle separators. For cubic graphs, it proves
-    c(T(G)) = 3 c(G) and lp_V(T(G)) = 3 lp_V(G), with exact profiles for Petersen, Coxeter
-    (non-Hamiltonicity, c = 27), and their truncations. For d-clique replacement K(G) (d >= 3),
-    it proves Hamiltonicity iff supereulerian, healing for connected 2m-regular (m >= 2) and
-    connected vertex-transitive degree d >= 4 graphs (via Mader, the 4-edge-connectivity k=2
-    Nash-Williams-Tutte corollary, and Jaeger's two-tree theorem), Aut(K(G)) ≅ Aut(G),
-    vertex-transitivity iff arc-transitivity, non-Cayleyness of Petersen, Coxeter, and their
-    truncations, the generalized Petersen collision, healing witnesses G17/G26, non-healing
-    bridged 5-regular B14, and 160 undirected Hamiltonian cycles on L(Petersen).
+    For every finite connected vertex-transitive simple graph G on n ≥ 3 vertices,
+    Lean proves 3c(G)^5 ≥ 5n^3 and c(G) ≥ B_new(n). For natural numbers k ≥ 3 and
+    n, t ≥ 1 satisfying kn ≤ t² and 2n ≤ sElem(k)t, equality 3t^5 = 5n^3 holds
+    exactly at (k, n, t) = (5, 1125, 75). The first strict improvements over
+    Babai’s envelope for n ≥ 3 occur at 64 for B_new and 445 for B_DeVos.
+    For finite nonempty cubic simple graphs, triangle truncation triples both
+    circumference and the maximum number of vertices in a simple path.
+    For finite d-regular simple graphs G with d ≥ 3 and at least two vertices,
+    the clique replacement K(G) is Hamiltonian exactly when G is supereulerian.
+    In particular, K(G) is Hamiltonian if G is connected and d is even, or if
+    G is connected and vertex-transitive with d ≥ 4. Lean also counts exactly
+    160 undirected Hamiltonian cycles in the line graph of Petersen.
     https://mathdiscoveries.org/results/lovasz-vt-hamiltonian
   authors:
     - "Tyler B. Hughes"
@@ -29,7 +28,7 @@ classification:
   msc2020: ["05C45", "05C38", "05C25", "05C40", "05E18"]
 
 sources:
-  - title: "Universal Finite-n Circumference Bounds, Exact Cubic Truncation Laws, and Clique-Replacement Healing for Vertex-Transitive Graphs"
+  - title: "Lovasz VT Circumference: 3c(X)^5 >= 5n^3, Truncation Law & n<=15 Census"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24793930"
@@ -57,22 +56,22 @@ sources:
     id: "https://doi.org/10.1112/jlms/s1-36.1.445"
     type: paper
     location: "https://doi.org/10.1112/jlms/s1-36.1.445"
-    relationship: other
-    note: "Tree-packing theorem characterizing k edge-disjoint spanning trees via all vertex partitions (Nash-Williams 1961). C28 (exists_two_edge_disjoint_spanning_trees in LovaszVT.CliqueReplacement) proves the narrower 4-edge-connectivity sufficient corollary for k = 2 (every finite nonempty simple graph with every nontrivial edge cut of size at least 4 has two edge-disjoint spanning trees), rather than the full partition characterization (which also covers graphs such as K_4 with minimum edge cut 3)."
+    relationship: independently-proves
+    note: "C28 (exists_two_edge_disjoint_spanning_trees) independently proves the k = 2 cut corollary of the tree-packing theorem of Nash-Williams (1961). A finite nonempty simple graph with at least four edges across every nontrivial cut has two edge-disjoint spanning trees. Lean proves this directly and leaves the full partition characterization outside the formalization."
   - title: "On the problem of decomposing a graph into n connected factors"
     authors: ["W. T. Tutte"]
     id: "https://doi.org/10.1112/jlms/s1-36.1.221"
     type: paper
     location: "https://doi.org/10.1112/jlms/s1-36.1.221"
-    relationship: other
-    note: "Independent tree-packing theorem characterizing k edge-disjoint spanning trees via all vertex partitions (Tutte 1961). C28 (exists_two_edge_disjoint_spanning_trees in LovaszVT.CliqueReplacement) proves the narrower 4-edge-connectivity sufficient corollary for k = 2 rather than the full partition characterization (which also covers graphs such as K_4 with minimum edge cut 3)."
+    relationship: independently-proves
+    note: "C28 (exists_two_edge_disjoint_spanning_trees) independently proves the k = 2 cut corollary of the tree-packing theorem of Tutte (1961). A finite nonempty simple graph with at least four edges across every nontrivial cut has two edge-disjoint spanning trees. Lean proves this directly and leaves the full partition characterization outside the formalization."
   - title: "On Eulerian and Hamiltonian graphs and line graphs"
     authors: ["Frank Harary", "C. St. J. A. Nash-Williams"]
     id: "https://doi.org/10.4153/CMB-1965-051-3"
     type: paper
     location: "https://doi.org/10.4153/CMB-1965-051-3"
-    relationship: other
-    note: "Dominating-Eulerian characterization of Hamiltonian line graphs (Harary-Nash-Williams 1965). Clique replacement K(G) coincides with the line graph of the once-subdivided graph of G, under which a dominating Eulerian subgraph of the subdivision corresponds to a spanning Eulerian subgraph of G; C25 (cliqueReplacement_hamiltonian_iff_supereulerian) proves this spanning-Eulerian clique-replacement equivalence directly rather than the general line-graph theorem."
+    relationship: independently-proves
+    note: "C25 (cliqueReplacement_hamiltonian_iff_supereulerian) independently proves a special case of the characterization of Hamiltonian line graphs by Harary and Nash-Williams (1965). For a finite simple d-regular graph G with d ≥ 3 and |V| ≥ 2, K(G) is the line graph of the graph obtained by subdividing each edge of G once. In this setting a dominating Eulerian subgraph of the subdivision corresponds to a spanning Eulerian subgraph of G. Lean proves directly that K(G) is Hamiltonian if and only if G is supereulerian."
   - title: "Connectivity of transitive graphs"
     authors: ["Mark E. Watkins"]
     id: "https://doi.org/10.1016/S0021-9800(70)80005-9"
@@ -85,22 +84,23 @@ sources:
     id: "https://doi.org/10.1017/S0305004100049811"
     type: paper
     location: "https://doi.org/10.1017/S0305004100049811"
-    relationship: background
-    note: "Contextual classification of vertex-transitive generalized Petersen graphs (Frucht-Graver-Watkins 1971) cited for the arithmetic-collision remark (classification not formalized in Lean)."
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "In the remark following Theorem 32 the paper uses the vertex-transitivity criterion of Frucht–Graver–Watkins (1971) for generalized Petersen graphs, as quoted in Guo and Mohar, Theorem 6.6. The original was not read. For natural m and n = 6m + 5, C44 (gp_fgw_alspach_arithmetic_collision) proves n ≠ 10 and shows that for each of k = 2 and k = 3m + 2, the test k² ≡ ±1 modulo n holds exactly when m = 0. The classification itself remains outside Lean."
   - title: "Eine Eigenschaft der Atome endlicher Graphen"
     authors: ["W. Mader"]
     id: "https://doi.org/10.1007/BF01222585"
     type: paper
     location: "https://doi.org/10.1007/BF01222585"
     relationship: independently-proves
-    note: "Edge-connectivity equals degree for finite connected vertex-transitive graphs (Mader 1971), independently proved in mader_vt_edge_connectivity."
+    note: "C27 (mader_vt_edge_connectivity) independently proves the lower bound of Mader (1971) for finite connected vertex-transitive d-regular simple graphs. At least d edges cross every nontrivial cut. When there are at least two vertices, a singleton cut attains d."
   - title: "Tough graphs and Hamiltonian circuits"
     authors: ["Vasek Chvatal"]
     id: "https://doi.org/10.1016/0012-365X(73)90138-6"
     type: paper
     location: "https://doi.org/10.1016/0012-365X(73)90138-6"
-    relationship: background
-    note: "Contextual toughness obstructions and contrast witnesses G17 and G26 for Hamiltonicity and traceability (Chvatal 1973; general toughness theory not formalized in Lean)."
+    relationship: independently-proves
+    note: "LovaszVT.Basic independently proves the cycle obstruction of Chvátal (1973) by counting the blocks a simple cycle visits after deletion of a vertex set. The same counting method gives a path bound with one extra block. C34 uses cycle_blocks_le_cut_card to rule out a Hamiltonian cycle in G17. C35 uses path_blocks_le_cut_card_add_one to rule out a spanning path in G26."
   - title: "Long cycles in vertex-transitive graphs"
     authors: ["Laszlo Babai"]
     id: "https://doi.org/10.1002/jgt.3190030314"
@@ -120,15 +120,16 @@ sources:
     id: "https://doi.org/10.1016/0012-365X(81)90159-X"
     type: paper
     location: "https://doi.org/10.1016/0012-365X(81)90159-X"
-    relationship: background
-    note: "Classical 2/5 path-to-cycle length inequality for 3-connected graphs (Bondy-Locke 1981; contextual benchmark combined with Norin et al. 2026 to give explicit all-order c(G) >= (2/5)(n/66)^(9/14), not formalized here)."
+    relationship: adapts
+    note: "The companion paper applies the 2/5 path-to-cycle length inequality of Bondy and Locke (1981) for 3-connected graphs, as quoted in Norin, Steiner, Thomassé, and Wollan, Proof of Corollary 2, to their longest-path bound to derive the explicit all-order comparison c(G) >= (2/5)(n/66)^(9/14). The original was not read, and this derivation lies outside Lean."
   - title: "The classification of Hamiltonian generalized Petersen graphs"
     authors: ["Brian Alspach"]
     id: "https://doi.org/10.1016/0095-8956(83)90042-4"
     type: paper
     location: "https://doi.org/10.1016/0095-8956(83)90042-4"
-    relationship: background
-    note: "Contextual classification of the non-Hamiltonian generalized Petersen family GP(6m+5, 2) (Alspach 1983) cited for the arithmetic-collision remark (classification not formalized in Lean)."
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "In the remark following Theorem 32 the paper uses the Hamiltonicity classification of generalized Petersen graphs by Alspach (1983), as quoted in Bonvicini and Pisanski, Theorem 1.1. The original was not read. For natural m, C43 (genPetersen_alspach_iso_exists) proves that GP(6m+5, 2) and GP(6m+5, 3m+2) are isomorphic. C44 (gp_fgw_alspach_arithmetic_collision) checks the vertex-transitivity congruences for these parameters. The classification itself remains outside Lean."
   - title: "On automorphism groups of graph truncations"
     authors: ["Brian Alspach", "Edward Dobson"]
     id: "https://doi.org/10.26493/1855-3974.665.4b6"
@@ -142,21 +143,21 @@ sources:
     type: paper
     location: "https://arxiv.org/abs/2302.04255"
     relationship: adapts
-    note: "Open-access arXiv:2302.04255v1 read in full. Adapts DeVos's Lemma 3 (single-path bound) and the proof of his Theorem 4 (with the V(C_1) != V(C_2) quantifier repair) into this submission's own two-longest-cycle lemma for 3-connected graphs (C4, Paper Claim 4 / companion Lemma 1.3, two_longest_cycles_inter_ge_three), and sharpens DeVos's elementary n^(3/5) two-cycle intersection framework into B_new(n) (DeVos 2023)."
+    note: "Open-access arXiv:2302.04255v1 read in full. Adapts DeVos's Lemma 3 (single-path bound) and the proof of his Theorem 4 (with the V(C_1) != V(C_2) quantifier repair) into this submission's own two-longest-cycle lemma for 3-connected graphs (C4, Paper Claim 4 / companion Lemma 4, two_longest_cycles_inter_ge_three), and sharpens DeVos's elementary n^(3/5) two-cycle intersection framework into B_new(n) (DeVos 2023)."
   - title: "Intersections of longest cycles in vertex-transitive and highly connected graphs"
     authors: ["Jie Ma", "Ziyuan Zhao"]
     id: "https://arxiv.org/abs/2508.17438"
     type: paper
     location: "https://arxiv.org/abs/2508.17438"
-    relationship: background
-    note: "Open-access arXiv:2508.17438v1 read in full. Theorem 1.5 gives an explicit combinatorial separating cut <= sqrt(10) m^(3/2) + (3/2) m <= 5 m^(3/2) and explicit all-order one-hit bound 25 c(G)^8 >= n^5 (Omega(n^(5/8))). Contextual benchmark compared against B_new(n) in the companion paper (Ma-Zhao 2025; not formalized here)."
+    relationship: adapts
+    note: "Open-access arXiv:2508.17438v1 read in full. The companion paper uses Theorem 1.5 (separating cut <= sqrt(10) m^(3/2) + (3/2) m <= 5 m^(3/2) and explicit all-order one-hit bound 25 c(G)^8 >= n^5) to construct its continuous and integer comparison envelopes against B_new(n), and the companion paper's shipped Python verification script (archived at https://mathdiscoveries.org/results/lovasz-vt-hamiltonian) inverts the integer-height envelope to locate the reversal outside Lean (Ma-Zhao 2025; not formalized here)."
   - title: "Small hitting sets for longest paths and cycles"
     authors: ["Sergey Norin", "Raphael Steiner", "Stéphan Thomassé", "Paul Wollan"]
     id: "https://arxiv.org/abs/2505.08634"
     type: paper
     location: "https://arxiv.org/abs/2505.08634"
-    relationship: background
-    note: "Open-access arXiv:2505.08634v2 (Proc. AMS 154, 2026) read in full. Corollary 2 proves n <= 66 l^(14/9) for longest paths, which combines with Bondy-Locke (1981) to yield the explicit all-order bound c(G) >= (2/5)(n/66)^(9/14). Contextual benchmark compared against B_new(n) in the companion paper (Norin-Steiner-Thomassé-Wollan 2026; not formalized here)."
+    relationship: adapts
+    note: "Open-access arXiv:2505.08634v2 (Proc. AMS 154, 2026) read in full. The proof of Corollary 2 supplies the longest-path estimate n <= 66 l^(14/9) (and quotes Bondy-Locke 1981 for the 2/5 path-to-cycle factor), which the companion paper combines with Bondy-Locke (1981) to derive the explicit all-order comparison c(G) >= (2/5)(n/66)^(9/14) against B_new(n) (Norin-Steiner-Thomassé-Wollan 2026; this comparison lies outside Lean)."
   - title: "Linear circumference in vertex-transitive graphs"
     authors: ["Jie Ma", "Ziyuan Zhao"]
     id: "https://arxiv.org/abs/2610.02053"
@@ -213,6 +214,24 @@ sources:
     location: "arXiv:2609.38135 (2026)"
     relationship: background
     note: "Contextual nearly linear circumference bound for vertex-transitive graphs cited in the companion paper (not formalized here)."
+  - title: "Simple eigenvalues of cubic vertex-transitive graphs"
+    authors:
+      - "Krystal Guo"
+      - "Bojan Mohar"
+    id: "https://doi.org/10.4153/S0008414X23000482"
+    type: paper
+    location: "https://arxiv.org/abs/2002.05694v2"
+    relationship: adapts
+    note: "Guo and Mohar (2024) state the Frucht–Graver–Watkins criterion in Theorem 6.6 of arXiv:2002.05694v2. The paper uses this criterion to interpret the congruences checked in C44."
+  - title: "A novel characterization of cubic Hamiltonian graphs via the associated quartic graphs"
+    authors:
+      - "Simona Bonvicini"
+      - "Tomaž Pisanski"
+    id: "https://doi.org/10.26493/1855-3974.921.b14"
+    type: paper
+    location: "https://doi.org/10.26493/1855-3974.921.b14"
+    relationship: adapts
+    note: "Bonvicini and Pisanski (2017) state Alspach’s classification in Theorem 1.1 of the published version. It identifies the exceptional family whose parameters C43 and C44 address. The preprint is arXiv:1508.01865."
 
 related_formalizations:
   - id: "https://github.com/mbucic4/Nearly-spanning-Lovasz"
@@ -220,7 +239,7 @@ related_formalizations:
     note: "Lean 4 formalization authored by Matija Bucić (citing the source paper by M. Bucić, M. Christoph, A. Pokrovskiy, and R. Steiner, 2026; the repository README credits Aristotle for substantive Lean development and automated AI tooling for audit and porting) proving an asymptotic circumference bound c(G) >= n^(1 - eps) for every eps > 0 and sufficiently large connected vertex-transitive graphs. Independent of LovaszVT: its guarantee is asymptotic for sufficiently large order, whereas C6 (theorem1A_universal_3c5_ge_5n3) proves an explicit, constant-free finite-order bound 3 c(G)^5 >= 5 n^3 and envelope c(G) >= B_new(n) for every n >= 3; the two repositories use separate definitions and have not been cross-checked."
 
 status:
-  scope: "21 of 22 audited paper claims (49 compared theorems C1-C49 in Challenge.lean/comparator.json: 32 binder-bearing and 17 binder-free, covering all 13 general theorems across Prongs 1, 2A, 2B, and 2C(2) plus concrete witness graphs Petersen, TriangleTruncation Petersen, Coxeter, TriangleTruncation Coxeter, G17, G26, B14, and LinePetersen with exact 160 undirected Hamiltonian cycles; 378 explicit axiom queries in LovaszVT/Verify.lean covering all 49 Comparator theorems across the eight LovaszVT implementation modules while omitting unqueried public declarations such as LovaszVT.Vis15.b0 and the separately compiled LovaszVT/Sanity.lean module; separately, LovaszVT/Sanity.lean compiles 129 kernel-checked sanity tests consisting of 32 hypothesis-satisfiability witnesses for all 32 binder-bearing compared theorems, 46 affirmative definition tests, 46 negative definition tests, and 5 targeted false-strengthening refutations; 13 .lean files total; global minimality of 160 across the 43 connected vertex-transitive graphs of order 15 and valency at least 3 belongs to U1 outside Lean) proved in pure-kernel Lean 4 + Mathlib. Solution.lean and the audited LovaszVT modules have 0 sorry, 0 native_decide, and standard axioms only; Challenge.lean intentionally contains 49 sorry specification placeholders. Paper Claim 22 (U1, exhaustive 1 <= n <= 15 census of 269 vertex-transitive graphs) remains outside Lean as an external computational result documented in BARRIERS.md."
+  scope: "21 of 22 audited paper claims (49 compared theorems C1-C49 in Challenge.lean/comparator.json: 32 binder-bearing and 17 binder-free, covering all 13 general theorems across Prongs 1, 2A, 2B, and 2C(2) plus concrete witness graphs Petersen, TriangleTruncation Petersen, Coxeter, TriangleTruncation Coxeter, G17, G26, B14, and LinePetersen with exact 160 undirected Hamiltonian cycles; 378 explicit axiom queries in LovaszVT/Verify.lean covering all 49 Comparator theorems across the eight LovaszVT implementation modules while omitting unqueried public declarations such as LovaszVT.Vis15.b0 and the separately compiled LovaszVT/Sanity.lean module; separately, LovaszVT/Sanity.lean compiles 129 kernel-checked sanity tests consisting of 23 hypothesis-satisfiability witnesses and 9 binder-inhabitation checks covering all 32 binder-bearing compared theorems, 46 affirmative definition tests, 46 negative definition tests, and 5 targeted false-strengthening refutations; 13 .lean files total; global minimality of 160 across the 43 connected vertex-transitive graphs of order 15 and valency at least 3 belongs to U1 outside Lean) proved in pure-kernel Lean 4 + Mathlib. Solution.lean and the audited LovaszVT modules have 0 sorry, 0 native_decide, and standard axioms only; Challenge.lean intentionally contains 49 sorry specification placeholders. Paper Claim 22 (U1, exhaustive 1 <= n <= 15 census of 269 vertex-transitive graphs) remains outside Lean as an external computational result documented in BARRIERS.md. Definition tests credited by the audit (LovaszVT/receipt.json): 46 affirmative and 51 negative; 8 more in Sanity.lean are not counted there."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -240,13 +259,13 @@ automation:
   notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while completed mechanical proof checking was performed locally by the Lean 4 kernel (lake build, LovaszVT/Verify.lean axiom checks, and LovaszVT/Sanity.lean) together with local specification comparison (independent Palomar Comparator replay is pending submission). Recorded audit model identities, prompt transcripts, and session logs are omitted from the public export (tracked in internal repository metadata only). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "21 of 22 audited paper claims (49 compared theorems C1-C49) are formalized exact in Lean 4 without unproved hypotheses; 1 of 22 paper claims (U1 / Paper Claim 22, exhaustive 1 <= n <= 15 census of 269 vertex-transitive graphs: 263 Cayley graphs across 28 groups plus 6 explicit non-Cayley graphs checked per order against published OEIS counts A006799/A006800/A185959, with 229 connected graphs comprising 2 of order <= 2, 13 cycles C_n, and 214 connected d >= 3 graphs checked for cycles and fixed-start paths via direct complete-graph formulas and Held-Karp DP) is outside Lean as a practical limit of that approach without native_decide and is documented in BARRIERS.md (only the individual concrete witnesses Petersen and L(Petersen) are kernel-proved in Lean, without proving class-wide minimality across the 43 connected d >= 3 order-15 graphs). In C42-C44 (Paper Claim 20), the classical Frucht-Graver-Watkins (1971) and Alspach (1983) external classifications are cited as background context while the GP(6m+5, 2) = GP(6m+5, 3m+2) isomorphism and arithmetic collision are proved exact in Lean."
+  divergences: "21 of 22 audited paper claims (49 compared theorems C1-C49) are formalized exact in Lean 4 without unproved hypotheses; 1 of 22 paper claims (U1 / Paper Claim 22, exhaustive 1 <= n <= 15 census of 269 vertex-transitive graphs: 263 Cayley graphs across 28 groups plus 6 explicit non-Cayley graphs checked per order against published OEIS counts A006799/A006800/A185959, with 229 connected graphs comprising 2 of order <= 2, 13 cycles C_n, and 214 connected d >= 3 graphs checked for cycles and fixed-start paths via direct complete-graph formulas and fixed-start Held-Karp DP over at most 2^14 subsets of the remaining vertices, verified externally by the companion paper's shipped Python verifier with outputs compute.out and numbers.json and checksums in SHA256SUMS, archived at https://mathdiscoveries.org/results/lovasz-vt-hamiltonian) is outside Lean as a practical limit of that approach without native_decide and is documented in BARRIERS.md (only the individual concrete witnesses Petersen and L(Petersen) are kernel-proved in Lean, without proving census completeness or class-wide minimality across the 43 connected d >= 3 order-15 graphs). For Paper Claim 20, the paper uses the Frucht-Graver-Watkins (1971) and Alspach (1983) classifications to interpret the results of C42-C44. Lean proves cubicity under the stated parameter conditions, the isomorphism and the congruence calculation. Both classifications remain outside Lean."
 
 review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked locally via LovaszVT/Verify.lean (378 explicit axiom queries covering all 49 compared theorems across the eight LovaszVT implementation modules, omitting unqueried public declarations such as LovaszVT.Vis15.b0 and the separately compiled LovaszVT/Sanity.lean module) and separately via LovaszVT/Sanity.lean (129 checks: 32 hypothesis-satisfiability witnesses, 46 affirmative + 46 negative definition tests, 5 refutations). Solution.lean and the audited LovaszVT modules use zero sorry, zero native_decide, and standard axioms only; Challenge.lean intentionally holds 49 sorry specification placeholders. Independent mechanical replay in the Palomar submission pipeline is pending submission. An automated statement-fidelity assessment mapped the 49 formal Lean theorem statements against their informal mathematical statements; the pinned LovaszVT/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references, domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
+  notes: "Checked locally via LovaszVT/Verify.lean (378 explicit axiom queries covering all 49 compared theorems across the eight LovaszVT implementation modules, omitting unqueried public declarations such as LovaszVT.Vis15.b0 and the separately compiled LovaszVT/Sanity.lean module) and separately via LovaszVT/Sanity.lean (129 checks: 23 hypothesis-satisfiability witnesses, 9 binder-inhabitation checks, 46 affirmative + 46 negative definition tests, 5 refutations). Solution.lean and the audited LovaszVT modules use zero sorry, zero native_decide, and standard axioms only; Challenge.lean intentionally holds 49 sorry specification placeholders. Independent mechanical replay in the Palomar submission pipeline is pending submission. An automated statement-fidelity assessment mapped the 49 formal Lean theorem statements against their informal mathematical statements; the pinned LovaszVT/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references, domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "LovaszVT"
@@ -254,11 +273,11 @@ alignment:
     - name: "menger_vertex_transversal"
       informal: "C1 (Paper Claim 1). Menger's vertex-transversal theorem for finite simple graphs."
     - name: "transitive_hitting_card_mul_ge"
-      informal: "C2 (Paper Claim 2, Lemma 1.1). Orbit-averaging hitting lower bound r |V| <= |A| |B| on vertex-transitive graphs."
+      informal: "C2 (Paper Claim 2, Lemma 1.1). For vertex subsets A and B of a finite nonempty vertex-transitive simple graph and a natural number r, if |A ∩ σ(B)| >= r for every automorphism σ, then r |V| <= |A| |B|."
     - name: "vt_three_connected"
       informal: "C3 (Paper Claim 3, Lemma 1.2). Every finite connected vertex-transitive graph of minimum degree >= 3 is 3-vertex-connected."
     - name: "two_longest_cycles_inter_ge_three"
-      informal: "C4 (Paper Claim 4, companion Lemma 1.3). Submission's two-longest-cycle lemma for 3-connected graphs (adapting DeVos's Lemma 3 and the proof of his Theorem 4): any two longest cycles with distinct vertex sets in a 3-connected finite graph meet in >= 3 vertices."
+      informal: "C4 (Paper Claim 4, companion Lemma 4). Submission's two-longest-cycle lemma for 3-connected graphs (adapting DeVos's Lemma 3 and the proof of his Theorem 4): any two longest cycles with distinct vertex sets in a 3-connected finite graph meet in >= 3 vertices."
     - name: "exists_refined_separator_hit_ge_two"
       informal: "C5 (Paper Claim 5, Lemma 1.4). Bounded two-hit hitting set: in a 3-vertex-connected finite simple graph, for any pair of longest simple cycles with distinct vertex sets minimizing k = |V(C1) cap V(C2)| over all pairs of longest cycles with distinct vertex sets, proves k >= 3 and existence of B with |B| <= s_elem(k) meeting every longest cycle in >= 2 vertices (constructed internally via a Menger separator in the common-vertex-deleted graph; the compared statement asserts the size-bounded two-hit hitting-set guarantee)."
     - name: "theorem1A_universal_3c5_ge_5n3"
@@ -308,7 +327,7 @@ alignment:
     - name: "exists_two_edge_disjoint_spanning_trees"
       informal: "C28 (Paper Claim 14b, 4-edge-connectivity corollary of Nash-Williams-Tutte k = 2). Every finite nonempty 4-edge-cut-connected graph has two edge-disjoint spanning trees."
     - name: "jaeger_supereulerian_of_two_spanning_trees"
-      informal: "C29 (Paper Claim 14c, Jaeger two-tree parity-forest implication). Every finite graph with two edge-disjoint spanning trees is supereulerian (combined with C28, yields supereulerianity of 4-edge-cut-connected graphs)."
+      informal: "C29 (Paper Claim 14c, Jaeger two-tree parity-forest implication). Every finite graph with two edge-disjoint spanning trees is supereulerian (combined with C28, yields supereulerianity of finite nonempty 4-edge-cut-connected graphs)."
     - name: "vt_deg_ge_four_cliqueReplacement_hamiltonian"
       informal: "C30 (Paper Claim 14d, Theorem 3(3)). Every finite connected vertex-transitive graph of degree d >= 4 has Hamiltonian K(G)."
     - name: "cliqueReplacement_aut_equiv"
@@ -316,7 +335,7 @@ alignment:
     - name: "cliqueReplacement_isVertexTransitive_iff_isArcTransitive"
       informal: "C32 (Paper Claim 15b, Theorem 3(3) symmetry). For minimum degree >= 3, K(G) is vertex-transitive iff G is arc-transitive."
     - name: "b14_bridged_not_hamiltonian"
-      informal: "C33 (Paper Claim 16, Theorem 3(4)). Bridged connected 5-regular B14 (14 vertices) is not supereulerian and K(B14) (70 vertices) is not Hamiltonian, showing a connected 5-regular graph can fail to heal under clique replacement."
+      informal: "C33 (Paper Claim 16, Theorem 3(4)). By construction B14 is connected with bridge (0,7). C33 proves that B14 is 5-regular with 70 darts, that B14 is not supereulerian and that K(B14) is not Hamiltonian."
     - name: "g17_nonhamiltonian_heals_under_cliqueReplacement"
       informal: "C34 (Paper Claim 17, Theorem 3(4)). Connected 4-regular G17 is non-Hamiltonian with c = 12 and heals to a 68-cycle in K(G17)."
     - name: "g26_nontraceable_heals_under_cliqueReplacement"

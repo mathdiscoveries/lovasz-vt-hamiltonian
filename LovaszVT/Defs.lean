@@ -28,7 +28,8 @@ public import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
 public import Mathlib.GroupTheory.Sylow
 public import Mathlib.SetTheory.Cardinal.Finite
 
-import Mathlib.Tactic
+public import Mathlib.Data.Nat.Sqrt
+public import Mathlib.Order.Interval.Finset.Nat
 
 /-!
 # Unified Public Specification Definitions (`LovaszVT.Defs`)
@@ -120,8 +121,8 @@ def AutGroup : Subgroup (Equiv.Perm V) where
 def IsArcTransitive : Prop :=
   ∀ d₁ d₂ : G.Dart, ∃ σ : G ≃g G, σ d₁.fst = d₂.fst ∧ σ d₁.snd = d₂.snd
 
-/-- A graph `G` is Cayley (Sabidussi characterization) if `Aut(G)` contains a subgroup acting
-regularly (transitively and freely) on `V`. -/
+/-- For nonempty `V` this is Sabidussi’s characterization of Cayley graphs by a regular subgroup
+of `Aut(G)`. On the empty type the two action conditions below are vacuous. -/
 def IsCayleyGraph : Prop :=
   ∃ R : Subgroup (AutGroup G),
     (∀ u v : V, ∃ σ ∈ R, σ.1 u = v) ∧

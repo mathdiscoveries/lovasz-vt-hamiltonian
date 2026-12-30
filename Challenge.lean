@@ -28,7 +28,8 @@ public import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
 public import Mathlib.GroupTheory.Sylow
 public import Mathlib.SetTheory.Cardinal.Finite
 
-import Mathlib.Tactic
+public import Mathlib.Data.Nat.Sqrt
+public import Mathlib.Order.Interval.Finset.Nat
 
 /-!
 # Frozen Palomar Statement Specification (`Challenge.lean`) for `LovaszVT`
@@ -124,8 +125,8 @@ def AutGroup : Subgroup (Equiv.Perm V) where
 def IsArcTransitive : Prop :=
   ∀ d₁ d₂ : G.Dart, ∃ σ : G ≃g G, σ d₁.fst = d₂.fst ∧ σ d₁.snd = d₂.snd
 
-/-- A graph `G` is Cayley (Sabidussi characterization) if `Aut(G)` contains a subgroup acting
-regularly (transitively and freely) on `V`. -/
+/-- For nonempty `V` this is Sabidussi’s characterization of Cayley graphs by a regular subgroup
+of `Aut(G)`. On the empty type the two action conditions below are vacuous. -/
 def IsCayleyGraph : Prop :=
   ∃ R : Subgroup (AutGroup G),
     (∀ u v : V, ∃ σ ∈ R, σ.1 u = v) ∧
@@ -421,8 +422,8 @@ theorem menger_vertex_transversal :
   sorry
 
 /-- **C2 (Paper Claim 2) — Lemma 1.1 (Transitive Hitting Lower Bound):**
-If `|A ∩ σ(B)| ≥ r` for every `σ : G ≃g G` in a vertex-transitive graph `G`, then
-`r * |V| ≤ |A| * |B|`. -/
+Let `A, B` be vertex subsets of a finite nonempty vertex-transitive simple graph `G` and `r` a
+natural number. If `|A ∩ σ(B)| ≥ r` for every automorphism `σ`, then `r * |V| ≤ |A| * |B|`. -/
 theorem transitive_hitting_card_mul_ge {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
     [Nonempty V] (hvt : IsVertexTransitive G) (A B : Finset V) (r : ℕ)
     (hhit : ∀ σ : G ≃g G, r ≤ (A ∩ B.image σ).card) :

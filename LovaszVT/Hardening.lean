@@ -12,7 +12,15 @@ public import LovaszVT.CliqueReplacement
 public import LovaszVT.NonCayleyExtremals
 public import Mathlib.GroupTheory.Sylow
 
-import Mathlib.Tactic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.Convert
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Set
+public import Mathlib.Tactic.SimpRw
+public import Mathlib.Tactic.SplitIfs
 
 /-!
 # Max-Compared-Lean Hardening for `LovaszVT`
@@ -310,8 +318,8 @@ theorem cliqueReplacement_isVertexTransitive_iff_isArcTransitive {V : Type*} [Fi
     · exact hfst
     · exact hsnd
 
-/-- Helper: if `AutGroup G` contains no subgroup of order `Fintype.card G.Dart`, then
-`CliqueReplacement G` is not Cayley. -/
+/-- For a finite nonempty simple graph `G` of minimum degree at least `3`, if `AutGroup G` has
+no subgroup of order `Fintype.card G.Dart`, then `CliqueReplacement G` is not Cayley. -/
 theorem cliqueReplacement_not_cayley_of_no_subgroup {V : Type*} [Fintype V] [DecidableEq V]
     {G : SimpleGraph V} [DecidableRel G.Adj] [Nonempty V]
     (hdeg : ∀ v : V, 3 ≤ G.degree v)
@@ -492,8 +500,7 @@ theorem g26_not_traceable : ¬ IsTraceable G26 := by
   have hScard : S.card = 2 := by decide
   omega
 
-/-- Explicit `26`-vertex spanning walk (actually simple paths from `0` in `H26`) certifying
-connectedness of `H26`. -/
+/-- Prove `H26` connected by exhibiting routes from `0` to each of its `26` vertices. -/
 theorem h26_connected : H26.Connected := by
   have hreach0 : ∀ v : Fin 26, H26.Reachable 0 v := by
     intro v
@@ -638,7 +645,8 @@ def coxRingVert (r : Fin 3) (t : ℕ) : Fin 7 :=
 def coxRingNode (r : Fin 3) (t : ℕ) : Fin 28 :=
   ⟨7 * r.1 + (coxRingVert r t).1, by have := (coxRingVert r t).2; omega⟩
 
-/-- First index `t < 7` along ring `r` whose vertex omits its spoke edge (`coxMiss = r`). -/
+/-- First index `t < 7` along ring `r` with `coxMiss mask (coxRingVert r t) = r`,
+or `7` if no such index exists. -/
 def coxRingStart (mask : Fin 64) (r : Fin 3) : ℕ :=
   if coxMiss mask (coxRingVert r 0) == r then 0
   else if coxMiss mask (coxRingVert r 1) == r then 1
@@ -667,7 +675,8 @@ def coxRingValid (mask : Fin 64) (r : Fin 3) : Bool :=
 def coxTwoFactorValid (mask : Fin 64) : Bool :=
   coxRingValid mask 0 && coxRingValid mask 1 && coxRingValid mask 2
 
-/-- Unique forced `2`-factor adjacency predicate determined by `mask : Fin 64`. -/
+/-- Candidate adjacency for the spokes and ring edges selected by `mask`.
+It describes the forced `2`-factor when `coxTwoFactorValid mask = true`. -/
 def coxTwoFactorAdj (mask : Fin 64) (u v : Fin 28) : Bool :=
   if h1 : u.1 < 21 ∧ 21 ≤ v.1 then
     let r : Fin 3 := ⟨u.1 / 7, by have := h1.1; omega⟩
@@ -688,7 +697,7 @@ def coxTwoFactorAdj (mask : Fin 64) (u v : Fin 28) : Bool :=
         ((u == a && v == b) || (u == b && v == a)) && coxRingEdge mask r st k
   else false
 
-/-- Explicit `14`-vertex component cut separating vertex `0` in each of the `6` valid `2`-factors. -/
+/-- The side of the cut containing `0` for valid masks. Unlisted masks return `false` throughout. -/
 def coxCut (mask : Fin 64) (v : Fin 28) : Bool :=
   match mask.1 with
   | 2  => v.1 ∈ [0, 1, 4, 5, 6, 15, 16, 18, 19, 20, 22, 25, 26, 27]
@@ -699,8 +708,8 @@ def coxCut (mask : Fin 64) (v : Fin 28) : Bool :=
   | 59 => v.1 ∈ [0, 1, 4, 5, 6, 8, 10, 11, 12, 13, 22, 25, 26, 27]
   | _  => false
 
-/-- Pure-kernel check over all `64` normalized hub masks: every valid `2`-factor splits along a
-nonempty proper `14`-vertex cut (`0` cannot reach the complementary `14` vertices). -/
+/-- The kernel checks all `64` normalized masks. For each valid mask, `coxCut` contains `0`,
+omits some vertex and has no crossing selected edge. -/
 theorem coxCut_valid :
     ∀ mask : Fin 64, coxTwoFactorValid mask = true →
       coxCut mask 0 = true ∧
@@ -807,9 +816,10 @@ private theorem coxRing_card_eq_7 :
     ∀ r : Fin 3, (Finset.univ.filter fun v : Fin 28 => v.1 < 21 ∧ v.1 / 7 = r.1).card = 7 := by
   decide
 
-/-- **Unconditional Non-Hamiltonicity of the Coxeter Graph (`coxeter_not_hamiltonian`; Tutte 1960):**
-Pure-kernel proof via hub spoke parity (`64` normalized masks) showing that every `2`-factor
-consistent with hub degrees splits into disconnected `14`-cycles. -/
+/-- **Non-Hamiltonicity of the Coxeter graph (Tutte 1960).**
+The proof reduces a hypothetical Hamiltonian cycle to one of `64` normalized hub masks.
+Ring parity forces the mask to be valid. Its cut separates two vertices with no cycle edge
+crossing the cut, contradicting connectivity of the cycle. -/
 theorem coxeter_not_hamiltonian : ¬ IsHamiltonian Coxeter := by
   classical
   -- Step 1: Given ANY Hamiltonian 28-cycle `C`, define cycle adjacency `cAdj C` and prove every
@@ -1716,7 +1726,8 @@ theorem truncPetersen_not_cayley : ¬ IsCayleyGraph (TriangleTruncation Petersen
     exact Nat.card_congr (Subgroup.equivMapOfInjective R petersenAutToS5 petersenAutToS5_injective).symm
   exact s5_no_subgroup_order_30 R' hR'30
 
-/-- Explicit transitive family of `28` automorphisms of `Coxeter` mapping `21 ↦ v`. -/
+/-- A family of `28` automorphisms of `Coxeter`, one sending `21` to each vertex.
+Composing the inverse of the map for `u` with the map for `v` sends `u` to `v`. -/
 def coxTrans28Fn (v : Fin 28) (x : Fin 28) : Fin 28 :=
   match v.1 with
   | 0  => ![1, 2, 23, 16, 19, 15, 22, 21, 24, 7, 17, 12, 14, 10, 6, 4, 11, 27, 5, 25, 13, 0, 3, 9, 20, 26, 18, 8] x

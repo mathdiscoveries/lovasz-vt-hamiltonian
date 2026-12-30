@@ -14,7 +14,15 @@ public import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
 public import Mathlib.GroupTheory.Sylow
 public import Mathlib.GroupTheory.Perm.Cycle.Type
 
-import Mathlib.Tactic
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Set
+public import Mathlib.Tactic.SplitIfs
+public import Mathlib.Tactic.Tauto
 
 /-!
 # Prong 2C & Prong 3: Concrete Non-Cayley Obstructions, Generalized Petersen Collision, & Witness Certificates
@@ -27,8 +35,12 @@ obstructions:
 1. **Generalized Petersen Graphs `GenPetersen n k` & Arithmetic Collision (`Theorem 2C(2)`):**
    - `genPetersen_isCubic`: `GP(n, k)` is cubic for `n ≥ 3, 1 ≤ k, 2 * k < n`.
    - `genPetersen_alspach_iso`: explicit isomorphism `GP(6m+5, 2) ≃g GP(6m+5, 3m+2)`.
-   - `gp_fgw_alspach_arithmetic_collision`: Alspach's non-Hamiltonian family intersects
-     Frucht–Graver–Watkins vertex-transitivity uniquely at `(n, k) = (5, 2)` (Petersen).
+   - `gp_fgw_alspach_arithmetic_collision`: proves that for `n = 6m + 5` (`m ≥ 0`), `n ≠ 10` and
+     each residue test `k^2 % n ∈ {1, n - 1}` for `k ∈ {2, 3m + 2}` holds iff `m = 0`
+     (`(n, k) = (5, 2)`); combining this proved arithmetic criterion with the cited external
+     Frucht–Graver–Watkins (1971) and Alspach (1983) classifications (used in the paper but
+     not formalized here) yields the graph-level conclusion that Petersen is
+     the unique vertex-transitive member of Alspach's non-Hamiltonian family.
 2. **Petersen Graph (`Petersen : SimpleGraph (Fin 10)`):**
    - Proves `IsCubic Petersen`, `Petersen.Connected`, `IsVertexTransitive Petersen`, exact girth 5,
      conceptual zero-search **`¬ IsHamiltonian Petersen`**, exact **`circumference Petersen = 9`**,
@@ -56,10 +68,10 @@ obstructions:
 6. **Prong 2B Healing Contrast Witnesses (`G17` & `B14`):**
    - `G17 : SimpleGraph (Fin 17)` (`4`-regular connected): healed unconditionally by Theorem 2B(2)
      to a `68`-cycle (`IsHamiltonian (CliqueReplacement G17)`).
-   - `B14 : SimpleGraph (Fin 14)` (`5`-regular connected with bridge `(0, 7)`): proved
-     `¬ IsSupereulerian B14` via odd cut-parity and hence **`¬ IsHamiltonian (CliqueReplacement B14)`**
-     via Theorem 2B(1), showing that a connected `5`-regular graph (here `1`-edge-cut-connected
-     via bridge `(0, 7)`) can fail to heal under clique replacement.
+   - `B14 : SimpleGraph (Fin 14)` is connected with bridge `(0, 7)` by construction.
+     `b14_bridged_not_hamiltonian` proves `5`-regularity and counts `70` darts. It uses cut parity
+     to prove `¬ IsSupereulerian B14` and Theorem 2B(1) to deduce
+     **`¬ IsHamiltonian (CliqueReplacement B14)`**.
 -/
 
 @[expose] public section
@@ -478,9 +490,12 @@ def genPetersen_alspach_iso (m : ℕ) :
         hstep_inner (v.1 - n) (u.1 - n) (by omega) (by omega)]
 
 /-- **Theorem 2C(2) (Unified Generalized Petersen Arithmetic Collision):**
-Across Alspach's entire non-Hamiltonian cubic family `n = 6m + 5`, `k ∈ {2, 3m + 2}` (`m ≥ 0`),
-the Frucht–Graver–Watkins vertex-transitivity condition `(n, k) = (10, 2) ∨ k^2 ≡ ±1 (mod n)`
-holds **if and only if** `m = 0` (`GP(5, 2)`, the Petersen graph)! -/
+For `n = 6m + 5` (`m ≥ 0`), proves `n ≠ 10` and that each residue test
+`k^2 % n = 1 ∨ k^2 % n = n - 1` for `k = 2` and `k = 3m + 2` holds **if and only if** `m = 0`
+(`(n, k) = (5, 2)`). Combining this proved arithmetic criterion with the cited external
+Frucht–Graver–Watkins (1971) and Alspach (1983) classifications (used in the paper but
+not formalized here) identifies `GP(5, 2)` (the Petersen graph) as the unique vertex-transitive member
+of Alspach's non-Hamiltonian family. -/
 theorem gp_fgw_alspach_arithmetic_collision (m : ℕ) :
     let n := 6 * m + 5
     n ≠ 10 ∧
@@ -528,7 +543,8 @@ section PetersenGraph
 theorem petersen_isCubic : IsCubic Petersen :=
   genPetersen_isCubic (by omega) (by omega) (by omega)
 
-/-- Explicit transitive family of 10 automorphisms of `Petersen` sending `0 ↦ i`. -/
+/-- A family of `10` automorphisms of `Petersen`, one sending `0` to each vertex.
+Composing the inverse of the map for `u` with the map for `v` sends `u` to `v`. -/
 def petersenAutFn (i : Fin 10) (v : Fin 10) : Fin 10 :=
   match i.1 with
   | 0 => v
@@ -1341,7 +1357,8 @@ theorem linePetersen_adj_iff (i j : Fin 15) :
 theorem linePetersen_isKRegular_four : IsKRegular LinePetersen 4 := by
   decide
 
-/-- Explicit transitive family of 15 automorphisms of `LinePetersen` mapping `0 ↦ i`. -/
+/-- A family of `15` automorphisms of `LinePetersen`, one sending `0` to each vertex.
+Composing the inverse of the map for `u` with the map for `v` sends `u` to `v`. -/
 def lpAutFn (i : Fin 15) (v : Fin 15) : Fin 15 :=
   match i.1 with
   | 0 => v
@@ -1545,8 +1562,8 @@ theorem Vis15.get_set_ne (m : Vis15) {v w : Fin 15} (h : w ≠ v) :
     (m.set v).get w = m.get w := by
   fin_cases v <;> fin_cases w <;> first | exact absurd rfl h | rfl
 
-/-- Pure-kernel depth-first enumerator of all `(k + 2)`-vertex simple paths in `LinePetersen`
-starting at `u`, ending at `t`, with every vertex after `u` avoiding `vis`. -/
+/-- When `vis.get u = true` and `vis.get t = false`, `lpDfs t k u vis` enumerates the simple
+`(k + 2)`-vertex paths from `u` to `t` in `LinePetersen` whose tails avoid `vis`. -/
 def lpDfs (t : Fin 15) : ℕ → Fin 15 → Vis15 → List (List (Fin 15))
   | 0, u, _ => if t ∈ lpNbrs u then [[u, t]] else []
   | k + 1, u, vis =>
@@ -1706,7 +1723,8 @@ def IsCanonicalLPHamCycle (C : List (Fin 15)) : Prop :=
   IsSimpleCycle LinePetersen C ∧ C.length = 15 ∧ C.head? = some 0 ∧
     ∃ (h1 : 1 < C.length) (h14 : 14 < C.length), (C[1]'h1).1 < (C[14]'h14).1
 
-/-- Canonical Hamiltonian `15`-cycles in `LinePetersen` with `C[0] = 0, C[1] = s, C[14] = t`. -/
+/-- Hamiltonian `15`-cycles in `LinePetersen` with `C[0] = 0`, `C[1] = s` and `C[14] = t`.
+Such a cycle is canonical exactly when `s < t`. -/
 def IsLPHamCyclePair (s t : Fin 15) (C : List (Fin 15)) : Prop :=
   IsSimpleCycle LinePetersen C ∧ C.length = 15 ∧ C.head? = some 0 ∧
     ∃ (h1 : 1 < C.length) (h14 : 14 < C.length), C[1]'h1 = s ∧ C[14]'h14 = t
@@ -2375,7 +2393,7 @@ theorem g17_heals_under_cliqueReplacement :
     IsKRegular G17 4 ∧ Fintype.card G17.Dart = 68 ∧ IsHamiltonian (CliqueReplacement G17) := by
   have hreg : IsKRegular G17 4 := by decide
   have hconn : G17.Connected := by
-    -- Spanning walk visiting all 17 vertices via `{0, 1}`!
+    -- Prove reachability from `0` separately for each vertex of `G17`.
     have hreach0 : ∀ v : Fin 17, G17.Reachable 0 v := by
       intro v
       -- Explicit 2-step or 1-step reachability from `0`!
@@ -2419,10 +2437,9 @@ theorem b14_adj_iff (u v : Fin 14) :
     simp [b14AdjBool_irrefl] at h
 
 /-- **Non-Healing Connected `5`-Regular Contrast Witness (`B14`):**
-`B14` is connected and `5`-regular on `14` vertices with bridge `(0, 7)` (hence `1`-edge-cut-connected),
-is NOT supereulerian (the cut `A = {0..6}` has odd boundary cardinality `1` in every connected spanning
-subgraph), and hence `CliqueReplacement B14` (`70` vertices) is NOT Hamiltonian, showing that a
-connected `5`-regular graph can fail to heal under clique replacement. -/
+By construction `B14` is connected with bridge `(0, 7)`. The theorem proves that `B14` is
+`5`-regular with `70` darts, that `B14` is not supereulerian and that `CliqueReplacement B14`
+is not Hamiltonian. -/
 theorem b14_bridged_not_hamiltonian :
     IsKRegular B14 5 ∧ Fintype.card B14.Dart = 70 ∧
     ¬ IsSupereulerian B14 ∧ ¬ IsHamiltonian (CliqueReplacement B14) := by

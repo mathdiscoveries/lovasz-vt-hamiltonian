@@ -8,7 +8,16 @@ module
 public import LovaszVT.Basic
 public import LovaszVT.Menger
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.Conv
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Set
+public import Mathlib.Tactic.SimpRw
+public import Mathlib.Tactic.SplitIfs
+public import Mathlib.Tactic.Tauto
 
 /-!
 # Prong 1: Universal Constant-Free Longest-Cycle Law `3 · c(X)^5 ≥ 5 · n^3` (`Theorem 1A`)
@@ -19,8 +28,10 @@ Formalizes completely from first principles over Mathlib `SimpleGraph`, with zer
 classification hypotheses:
 
 1. **Lemma 1.1 (`transitive_hitting_sum`, `transitive_hitting_card_mul_ge`):**
-   Exact orbit-averaging identity over graph automorphisms `G ≃g G` and the transitive hitting
-   lower bound: if `|A ∩ σ(B)| ≥ r` for every `σ : G ≃g G`, then `r · |V| ≤ |A| · |B|`.
+   For vertex subsets `A, B` of a finite nonempty vertex-transitive simple graph `G`, orbit
+   averaging gives `|V| · ∑ σ, |A ∩ σ(B)| = |Aut(G)| · |A| · |B|`, summing over automorphisms.
+   For a fixed natural number `r`, if `|A ∩ σ(B)| ≥ r` for every automorphism `σ`, then
+   `r · |V| ≤ |A| · |B|`.
 2. **Lemma 1.2 (`vt_two_connected`, `vt_three_connected` — Watkins 1970):**
    Self-contained atom-partition proof that every finite connected vertex-transitive simple graph
    of valency `d ≥ 3` is `3`-vertex-connected (`κ(G) ≥ 3`).
@@ -29,17 +40,18 @@ classification hypotheses:
    Direct two-cycle rerouting on longest simple cycles and proof that any two longest cycles
    `C₁, C₂` with `V(C₁) ≠ V(C₂)` in a `3`-connected graph satisfy `|V(C₁) ∩ V(C₂)| ≥ 3`.
 4. **Lemma 1.4 (`exists_refined_separator_hit_ge_two`):**
-   Using Menger's vertex-transversal theorem (`LovaszVT.Menger`) internally in the common-vertex-deleted
-   graph, proves existence of a hitting set `B` of size `|B| ≤ s_elem k` (`s_elem 3 = 9`,
-   `s_elem 4 = 18`, `s_elem k = k(k+1)` for `k ≥ 5`) meeting EVERY longest cycle `C₃` in at least
-   `2` vertices (`|B ∩ V(C₃)| ≥ 2`; the exported statement asserts this size-bounded two-hit
-   hitting-set guarantee).
+   In a finite `3`-vertex-connected simple graph, suppose two longest cycles with distinct vertex
+   sets minimize the intersection size `k` among all such pairs. Then `k ≥ 3` and a set of at
+   most `sElem k` vertices meets every longest cycle in at least two vertices. The proof uses
+   Menger's theorem after deleting the common vertices. The bounds are `sElem 3 = 9`,
+   `sElem 4 = 18` and `sElem k = k(k+1)` for `k ≥ 5`.
 5. **Theorem 1A (`theorem1A_universal_3c5_ge_5n3`, `theorem1A_unique_equality_1125`,
    `theorem1A_babai_crossover_64`, `theorem1A_devos_crossover_445`):**
    Proves unconditionally for EVERY finite connected vertex-transitive simple graph `G` on
    `n ≥ 3` vertices:
    $$3 \cdot c(G)^5 \ge 5 \cdot n^3 \quad \text{and} \quad c(G) \ge B_{\mathrm{new}}(n),$$
-   together with the unique arithmetic envelope boundary equality `(k, n, t) = (5, 1125, 75)`
+   together with the unique equality case `(k, n, t) = (5, 1125, 75)` of `3t^5 = 5n^3`
+   among natural numbers `k ≥ 3` and `n, t ≥ 1` satisfying `kn ≤ t^2` and `2n ≤ sElem(k)t`
    (`3 · 75^5 = 5 · 1125^3`, not a graph witness) and exact crossovers for the finite-`n` envelopes
    compared in Lean against Babai's `⌈√(3n)⌉` bound at `n = 64` (`B_new` vs. Babai) and `n = 445`
    (`B_DeVos` vs. Babai).
@@ -177,7 +189,8 @@ theorem transitive_hitting_sum [Nonempty V] (hvt : IsVertexTransitive G) (A B : 
 end Lemma11
 
 /-- **Lemma 1.1 (Transitive Hitting Lower Bound):**
-If `|A ∩ σ(B)| ≥ r` for every `σ : G ≃g G`, then `r * |V| ≤ |A| * |B|`. -/
+Let `A, B` be vertex subsets of a finite nonempty vertex-transitive simple graph `G` and `r` a
+natural number. If `|A ∩ σ(B)| ≥ r` for every automorphism `σ`, then `r * |V| ≤ |A| * |B|`. -/
 theorem transitive_hitting_card_mul_ge {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
     [Nonempty V] (hvt : IsVertexTransitive G) (A B : Finset V) (r : ℕ)
     (hhit : ∀ σ : G ≃g G, r ≤ (A ∩ B.image σ).card) :
@@ -1317,10 +1330,10 @@ theorem no_path_between_same_endpoint_segments_oriented
 
 omit [DecidableEq V] in
 /-- **Two-Path Same-Segment Rerouting Core (DeVos 2023, Lemma 3 — Oriented Form):**
-If two vertex-disjoint simple paths `P, P'` (each of length `≥ 2`, internal vertices outside
-`C₁ ∪ C₂`) connect `C₁[p₁], C₁[p₂]` (`0 < p₁ < p₂ < C₁.length`) to `C₂[q₁], C₂[q₂]`
-(`0 < q₁ < q₂ < C₂.length`), where the open subarcs `C₁[p₁..p₂]` and `C₂[q₁..q₂]` are disjoint
-from `C₂` and `C₁` respectively, then `False` (contradicting maximality of `t = circumference G`). -/
+Let `C₁, C₂` be longest simple cycles with `0 < p₁ < p₂ < C₁.length` and
+`0 < q₁ < q₂ < C₂.length`. Suppose the subarcs `C₁[p₁..p₂]` and `C₂[q₁..q₂]`, including
+both endpoints of each, avoid `C₂` and `C₁` respectively. No two vertex-disjoint simple paths
+with interiors outside both cycles can join `C₁[pᵢ]` to `C₂[qᵢ]` for `i = 1, 2`. -/
 theorem no_two_paths_same_segment_oriented
     {C₁ C₂ : List V} (hC₁ : IsSimpleCycle G C₁) (hC₂ : IsSimpleCycle G C₂)
     (ht₁ : C₁.length = circumference G) (ht₂ : C₂.length = circumference G)
@@ -1901,7 +1914,7 @@ theorem two_longest_cycles_inter_ge_three {V : Type*} [Fintype V] [DecidableEq V
       fun i hi hi0 hi1 => ⟨fun h => hP₁_noA i hi hi0 (List.mem_toFinset.mpr (List.mem_rotate.mp h)),
                            fun h => hP₁_noB i hi hi1 (List.mem_toFinset.mpr (List.mem_rotate.mp h))⟩
     -- Helper: if `p_a < p_b` and `q_a < q_b`, `no_two_paths_same_segment_oriented` finishes directly;
-    -- if `q_b < q_a`, reverse `R₂` (and rotate by 1 so `z₂` stays at index 0!).
+    -- if `q_b < q_a`, use `R₂.reverse.rotate (R₂.length - 1)` to keep `z₂` at index 0.
     have hfinish : ∀ {Q₁ Q₂ : List V} (hQ₁ : IsSimplePath G Q₁) (hQ₂ : IsSimplePath G Q₂)
         (_ : List.Disjoint Q₁ Q₂)
         {a₁ a₂ b₁ b₂ : ℕ} (_ : 0 < a₁) (_ : a₁ < a₂) (ha₂ : a₂ < R₁.length)
@@ -3237,7 +3250,8 @@ theorem theorem1A_unique_equality_1125 {k n t : ℕ} (hk : 3 ≤ k) (hn : 1 ≤ 
   · rintro ⟨rfl, rfl, rfl⟩
     norm_num
 
-/-- Helper: `bNew n` is `≤ n` and `≤ newCand n k` for every `k ∈ [3, n + 3]`. -/
+/-- The initial value of the minimum gives `bNew n ≤ n`. The next lemma, `bNew_le_newCand`,
+handles the individual candidates for `3 ≤ k ≤ n + 3`. -/
 theorem bNew_le_self (n : ℕ) : bNew n ≤ n := by
   unfold bNew
   have h : ∀ (S : Finset ℕ) (init : ℕ), S.fold min init id ≤ init := by

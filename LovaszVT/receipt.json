@@ -1,8 +1,7 @@
 {
   "status": "PASS",
   "verify_file": "LovaszVT/Verify.lean",
-  "declarations_verified": 378,
-  "axioms_stdout_sha256": "8e9a5408bd4a971100abbd4d442f3813d3e9e9d40d07bb45a5c6579c6124c6b3",
+  "print_axioms_statements": 378,
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -21,7 +20,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 365,
+      "line": 366,
       "kind": "division_operator",
       "declaration": "LovaszVT.b14AdjBool",
       "snippet": "let su := u.1 / 7",
@@ -50,7 +49,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 183,
+      "line": 184,
       "kind": "division_operator",
       "declaration": "LovaszVT.ceilDiv",
       "snippet": "(a + b - 1) / b",
@@ -65,7 +64,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 183,
+      "line": 184,
       "kind": "nat_truncating_sub",
       "declaration": "LovaszVT.ceilDiv",
       "snippet": "(a + b - 1) / b",
@@ -79,7 +78,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 179,
+      "line": 180,
       "kind": "junk_value_api",
       "declaration": "LovaszVT.ceilSqrt",
       "api": "Nat.sqrt",
@@ -94,7 +93,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 179,
+      "line": 180,
       "kind": "nat_truncating_sub",
       "declaration": "LovaszVT.ceilSqrt",
       "snippet": "if m = 0 then 0 else Nat.sqrt (m - 1) + 1",
@@ -121,7 +120,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 313,
+      "line": 314,
       "kind": "division_operator",
       "declaration": "LovaszVT.coxeterAdjBool",
       "snippet": "let ru := u.1 / 7",
@@ -150,7 +149,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 322,
+      "line": 323,
       "kind": "nat_truncating_sub",
       "declaration": "LovaszVT.coxeterAdjBool",
       "snippet": "u.1 % 7 == v.1 - 21",
@@ -164,7 +163,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 719,
+      "line": 720,
       "kind": "junk_value_api",
       "declaration": "LovaszVT.coxeter_aut_card_eq_336",
       "api": "Nat.card",
@@ -179,7 +178,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 725,
+      "line": 726,
       "kind": "junk_value_api",
       "declaration": "LovaszVT.coxeter_sylow7_normalizer_card_eq_42",
       "api": "Nat.card",
@@ -208,7 +207,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 345,
+      "line": 346,
       "kind": "division_operator",
       "declaration": "LovaszVT.g17AdjBool",
       "snippet": "let lu := (u.1 - 2) / 5",
@@ -237,7 +236,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 345,
+      "line": 346,
       "kind": "nat_truncating_sub",
       "declaration": "LovaszVT.g17AdjBool",
       "snippet": "let lu := (u.1 - 2) / 5",
@@ -251,7 +250,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 393,
+      "line": 394,
       "kind": "division_operator",
       "declaration": "LovaszVT.g26AdjBool",
       "snippet": "let lu := (u.1 - 2) / 6",
@@ -280,7 +279,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 393,
+      "line": 394,
       "kind": "nat_truncating_sub",
       "declaration": "LovaszVT.g26AdjBool",
       "snippet": "let lu := (u.1 - 2) / 6",
@@ -308,7 +307,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 271,
+      "line": 272,
       "kind": "nat_truncating_sub",
       "declaration": "LovaszVT.gpAdjBool",
       "snippet": "let a := u.1 - n",
@@ -336,7 +335,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 755,
+      "line": 756,
       "kind": "nat_truncating_sub",
       "declaration": "LovaszVT.gp_fgw_alspach_arithmetic_collision",
       "snippet": "((2 ^ 2 % n = 1 ∨ 2 ^ 2 % n = n - 1) ↔ m = 0) ∧",
@@ -350,7 +349,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 713,
+      "line": 714,
       "kind": "junk_value_api",
       "declaration": "LovaszVT.group336_no_subgroup_order_28_or_84",
       "api": "Nat.card",
@@ -378,7 +377,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 698,
+      "line": 699,
       "kind": "junk_value_api",
       "declaration": "LovaszVT.s5_no_regular_subgroup_order_10",
       "api": "Nat.card",
@@ -393,7 +392,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 705,
+      "line": 706,
       "kind": "junk_value_api",
       "declaration": "LovaszVT.s5_no_subgroup_order_30",
       "api": "Nat.card",
@@ -428,10 +427,1704 @@
         "claim_id": "U1",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "U1 requires an exhaustive classification of all 269 vertex-transitive graphs of orders 1 through 15 and exact cycle and path computations across the census. Proposition 35 uses an external computational certificate for these results, including H*-connectedness for connected graphs of valency d ≥ 3 other than Petersen in the stated range. Lean proves the individual properties of LinePetersen in C45–C49. It is 4-regular, vertex-transitive, connected and Hamilton-connected, and C49 counts exactly 160 undirected Hamiltonian cycles. Uniqueness of this minimum among all 43 connected d ≥ 3 vertex-transitive graphs of order 15 belongs strictly to external U1."
+        "outside_lean_barrier": "The reported workflow enumerates inverse-closed connection sets across 28 groups, deduplicates up to graph isomorphism and adds six non-Cayley graphs. Completeness depends on published per-order counts. The census then needs endpoint and cycle counts, including subset searches on up to 2^14 states of visited vertices per fixed start before accounting for endpoints. The ledger reports that the combined enumeration and counts exceed practical kernel proof-term and memory budgets with native evaluation disabled. No verified catalogue or aggregate comparison is present. LovaszVT.linePetersen_undirected_hamCycle_card_eq_160 covers one graph."
       }
     ]
   },
+  "target": "LovaszVT",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "LovaszVT/Sanity.lean",
+  "source_files": 11,
+  "sources_sha256": "f47c22d38802ad09a902e589f6ee939c25ab3ad35e00aec15fc13ce255306434",
+  "per_file_sha256": {
+    "LovaszVT.lean": "297243a10929ba18755b2ece70d49efde5492020c0714964f5b7ae4ee641306b",
+    "LovaszVT/Basic.lean": "5dbbabce9d9a316eb584b9a4aefa07432f2da5bb82818e7dbd00a39fbabde48a",
+    "LovaszVT/CliqueReplacement.lean": "27de8cd66453bfe42a737e617368e9e99a6197ac5b35785b915d59077dc0c986",
+    "LovaszVT/CubicTruncation.lean": "cecbb35176577e960ad9d1a87b987d30a489e4cb87db79c032d5f73970f095bd",
+    "LovaszVT/Defs.lean": "fec25f25f18a18c4633a491a1dba4083cec73a67c7ab9b795d1de10def360c03",
+    "LovaszVT/Hardening.lean": "34fb74abc39f81a3e984e3fbf07440a3cc1c8a7a7f06d4a03c66d264a6123398",
+    "LovaszVT/LongestCycleLaw.lean": "dde56fb499d7201b668391e16b7437260c395955fbff26d364c9f148d20805d9",
+    "LovaszVT/Menger.lean": "a47fc13e188b1afefbee1e12540ad07155fc7a8db1158b523d9358700c117de7",
+    "LovaszVT/NonCayleyExtremals.lean": "da874cdb50ab05aa7e831a8a384a0d6831f0d378030a5df66a9b6782d0f70141",
+    "LovaszVT/Sanity.lean": "814aecfea740e7805c140038521ad087fd615466267efafc31d3d73652ed70d1",
+    "LovaszVT/Verify.lean": "0cd98e2296b1e88bae1bec1a909c28d458d50eec35c0a1862ef959c58793bf5e"
+  },
+  "inputs_sha256": {
+    "LovaszVT/Verify.lean": "0cd98e2296b1e88bae1bec1a909c28d458d50eec35c0a1862ef959c58793bf5e",
+    "LovaszVT.lean": "297243a10929ba18755b2ece70d49efde5492020c0714964f5b7ae4ee641306b",
+    "LovaszVT/Basic.lean": "5dbbabce9d9a316eb584b9a4aefa07432f2da5bb82818e7dbd00a39fbabde48a",
+    "LovaszVT/CliqueReplacement.lean": "27de8cd66453bfe42a737e617368e9e99a6197ac5b35785b915d59077dc0c986",
+    "LovaszVT/CubicTruncation.lean": "cecbb35176577e960ad9d1a87b987d30a489e4cb87db79c032d5f73970f095bd",
+    "LovaszVT/Defs.lean": "fec25f25f18a18c4633a491a1dba4083cec73a67c7ab9b795d1de10def360c03",
+    "LovaszVT/Hardening.lean": "34fb74abc39f81a3e984e3fbf07440a3cc1c8a7a7f06d4a03c66d264a6123398",
+    "LovaszVT/LongestCycleLaw.lean": "dde56fb499d7201b668391e16b7437260c395955fbff26d364c9f148d20805d9",
+    "LovaszVT/Menger.lean": "a47fc13e188b1afefbee1e12540ad07155fc7a8db1158b523d9358700c117de7",
+    "LovaszVT/NonCayleyExtremals.lean": "da874cdb50ab05aa7e831a8a384a0d6831f0d378030a5df66a9b6782d0f70141",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "346cf7835a692bcf9c53837f7767a4518389b340e96aa79ef9da9282c07fc7f2"
+  },
+  "per_file_code_signatures": {
+    "LovaszVT.lean": {
+      "code_sha256": "896198d26227628cf2c40027b68dbdde23946f6bdc5643e861fb65678d3c4cfb",
+      "code_lines": 9,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LovaszVT/Basic.lean": {
+      "code_sha256": "487755ab89a7cd422d9bbf3044ed97a2fb812ac58944c19d0d41f52f2753eee2",
+      "code_lines": 948,
+      "doc_slots": [
+        [
+          21,
+          false,
+          "mod_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          79,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          223,
+          false,
+          "decl_doc"
+        ],
+        [
+          322,
+          false,
+          "decl_doc"
+        ],
+        [
+          346,
+          false,
+          "decl_doc"
+        ],
+        [
+          350,
+          false,
+          "decl_doc"
+        ],
+        [
+          376,
+          false,
+          "decl_doc"
+        ],
+        [
+          389,
+          false,
+          "decl_doc"
+        ],
+        [
+          456,
+          false,
+          "decl_doc"
+        ],
+        [
+          561,
+          false,
+          "decl_doc"
+        ],
+        [
+          627,
+          false,
+          "decl_doc"
+        ],
+        [
+          723,
+          false,
+          "decl_doc"
+        ],
+        [
+          753,
+          false,
+          "decl_doc"
+        ],
+        [
+          874,
+          false,
+          "decl_doc"
+        ],
+        [
+          883,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LovaszVT/CliqueReplacement.lean": {
+      "code_sha256": "253dacbd740690607ac5ce4f1e69ab9ee904f83aa4ae7a7fc77436248846b25a",
+      "code_lines": 2491,
+      "doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          277,
+          false,
+          "mod_doc"
+        ],
+        [
+          948,
+          false,
+          "decl_doc"
+        ],
+        [
+          954,
+          false,
+          "decl_doc"
+        ],
+        [
+          968,
+          false,
+          "mod_doc"
+        ],
+        [
+          1040,
+          false,
+          "decl_doc"
+        ],
+        [
+          1058,
+          false,
+          "decl_doc"
+        ],
+        [
+          1098,
+          false,
+          "decl_doc"
+        ],
+        [
+          1268,
+          false,
+          "mod_doc"
+        ],
+        [
+          1270,
+          false,
+          "decl_doc"
+        ],
+        [
+          1276,
+          false,
+          "decl_doc"
+        ],
+        [
+          1306,
+          false,
+          "decl_doc"
+        ],
+        [
+          1403,
+          false,
+          "decl_doc"
+        ],
+        [
+          1490,
+          false,
+          "decl_doc"
+        ],
+        [
+          1494,
+          false,
+          "decl_doc"
+        ],
+        [
+          1497,
+          false,
+          "decl_doc"
+        ],
+        [
+          1502,
+          false,
+          "decl_doc"
+        ],
+        [
+          1528,
+          false,
+          "decl_doc"
+        ],
+        [
+          1596,
+          false,
+          "decl_doc"
+        ],
+        [
+          1978,
+          false,
+          "decl_doc"
+        ],
+        [
+          2191,
+          false,
+          "decl_doc"
+        ],
+        [
+          2256,
+          false,
+          "decl_doc"
+        ],
+        [
+          2475,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LovaszVT/CubicTruncation.lean": {
+      "code_sha256": "ff0ef01014fd181fbcc0e16fd5fe9bd4b66238c9f20cc0c7500dbc5cf1aa998f",
+      "code_lines": 1258,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ],
+        [
+          270,
+          false,
+          "decl_doc"
+        ],
+        [
+          280,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          329,
+          false,
+          "decl_doc"
+        ],
+        [
+          379,
+          false,
+          "decl_doc"
+        ],
+        [
+          493,
+          false,
+          "decl_doc"
+        ],
+        [
+          647,
+          false,
+          "decl_doc"
+        ],
+        [
+          866,
+          false,
+          "decl_doc"
+        ],
+        [
+          883,
+          false,
+          "decl_doc"
+        ],
+        [
+          901,
+          false,
+          "decl_doc"
+        ],
+        [
+          1055,
+          false,
+          "decl_doc"
+        ],
+        [
+          1232,
+          false,
+          "decl_doc"
+        ],
+        [
+          1245,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LovaszVT/Defs.lean": {
+      "code_sha256": "ffa8acd1d881d6ab20ab2f7e3b4553c54da71ecc8094088be08740fa240691d7",
+      "code_lines": 250,
+      "doc_slots": [
+        [
+          25,
+          false,
+          "mod_doc"
+        ],
+        [
+          28,
+          false,
+          "mod_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "mod_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "mod_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "mod_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          116,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "mod_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          154,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          186,
+          false,
+          "decl_doc"
+        ],
+        [
+          192,
+          false,
+          "decl_doc"
+        ],
+        [
+          205,
+          false,
+          "decl_doc"
+        ],
+        [
+          211,
+          false,
+          "decl_doc"
+        ],
+        [
+          224,
+          false,
+          "decl_doc"
+        ],
+        [
+          230,
+          false,
+          "decl_doc"
+        ],
+        [
+          243,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LovaszVT/Hardening.lean": {
+      "code_sha256": "1523508758f6341be70b7d028dc39ce3995a0e40840486bf87fd16299fa1b143",
+      "code_lines": 2217,
+      "doc_slots": [
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          35,
+          false,
+          "mod_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          217,
+          false,
+          "decl_doc"
+        ],
+        [
+          246,
+          false,
+          "decl_doc"
+        ],
+        [
+          265,
+          false,
+          "mod_doc"
+        ],
+        [
+          266,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "decl_doc"
+        ],
+        [
+          270,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "decl_doc"
+        ],
+        [
+          317,
+          false,
+          "decl_doc"
+        ],
+        [
+          356,
+          false,
+          "decl_doc"
+        ],
+        [
+          368,
+          false,
+          "decl_doc"
+        ],
+        [
+          376,
+          false,
+          "decl_doc"
+        ],
+        [
+          398,
+          false,
+          "decl_doc"
+        ],
+        [
+          440,
+          false,
+          "decl_doc"
+        ],
+        [
+          460,
+          false,
+          "mod_doc"
+        ],
+        [
+          461,
+          false,
+          "decl_doc"
+        ],
+        [
+          479,
+          false,
+          "decl_doc"
+        ],
+        [
+          507,
+          false,
+          "decl_doc"
+        ],
+        [
+          510,
+          false,
+          "decl_doc"
+        ],
+        [
+          512,
+          false,
+          "decl_doc"
+        ],
+        [
+          514,
+          false,
+          "decl_doc"
+        ],
+        [
+          523,
+          false,
+          "decl_doc"
+        ],
+        [
+          528,
+          false,
+          "decl_doc"
+        ],
+        [
+          536,
+          false,
+          "decl_doc"
+        ],
+        [
+          555,
+          false,
+          "decl_doc"
+        ],
+        [
+          564,
+          false,
+          "decl_doc"
+        ],
+        [
+          570,
+          false,
+          "decl_doc"
+        ],
+        [
+          651,
+          false,
+          "decl_doc"
+        ],
+        [
+          1306,
+          false,
+          "decl_doc"
+        ],
+        [
+          1313,
+          false,
+          "decl_doc"
+        ],
+        [
+          1333,
+          false,
+          "mod_doc"
+        ],
+        [
+          1334,
+          false,
+          "decl_doc"
+        ],
+        [
+          1341,
+          false,
+          "decl_doc"
+        ],
+        [
+          1360,
+          false,
+          "decl_doc"
+        ],
+        [
+          1434,
+          false,
+          "decl_doc"
+        ],
+        [
+          1465,
+          false,
+          "decl_doc"
+        ],
+        [
+          1487,
+          false,
+          "decl_doc"
+        ],
+        [
+          1497,
+          false,
+          "decl_doc"
+        ],
+        [
+          1527,
+          false,
+          "decl_doc"
+        ],
+        [
+          1575,
+          false,
+          "decl_doc"
+        ],
+        [
+          1586,
+          false,
+          "decl_doc"
+        ],
+        [
+          1592,
+          false,
+          "decl_doc"
+        ],
+        [
+          1679,
+          false,
+          "decl_doc"
+        ],
+        [
+          1745,
+          false,
+          "decl_doc"
+        ],
+        [
+          1752,
+          false,
+          "decl_doc"
+        ],
+        [
+          1776,
+          false,
+          "decl_doc"
+        ],
+        [
+          2167,
+          false,
+          "decl_doc"
+        ],
+        [
+          2176,
+          false,
+          "decl_doc"
+        ],
+        [
+          2185,
+          false,
+          "decl_doc"
+        ],
+        [
+          2192,
+          false,
+          "mod_doc"
+        ],
+        [
+          2193,
+          false,
+          "decl_doc"
+        ],
+        [
+          2196,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LovaszVT/LongestCycleLaw.lean": {
+      "code_sha256": "83d04b49168fcad7d19003beb0f824c1a9a0b8279a543de622affbcf3eca0d1a",
+      "code_lines": 3337,
+      "doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "mod_doc"
+        ],
+        [
+          169,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          207,
+          false,
+          "decl_doc"
+        ],
+        [
+          227,
+          false,
+          "decl_doc"
+        ],
+        [
+          250,
+          false,
+          "decl_doc"
+        ],
+        [
+          840,
+          false,
+          "mod_doc"
+        ],
+        [
+          843,
+          false,
+          "decl_doc"
+        ],
+        [
+          893,
+          false,
+          "decl_doc"
+        ],
+        [
+          923,
+          false,
+          "decl_doc"
+        ],
+        [
+          1181,
+          false,
+          "decl_doc"
+        ],
+        [
+          1467,
+          false,
+          "decl_doc"
+        ],
+        [
+          1597,
+          false,
+          "decl_doc"
+        ],
+        [
+          1607,
+          false,
+          "decl_doc"
+        ],
+        [
+          2137,
+          false,
+          "mod_doc"
+        ],
+        [
+          2144,
+          false,
+          "decl_doc"
+        ],
+        [
+          2182,
+          false,
+          "decl_doc"
+        ],
+        [
+          2223,
+          false,
+          "decl_doc"
+        ],
+        [
+          2313,
+          false,
+          "decl_doc"
+        ],
+        [
+          2423,
+          false,
+          "decl_doc"
+        ],
+        [
+          2524,
+          false,
+          "decl_doc"
+        ],
+        [
+          2663,
+          false,
+          "decl_doc"
+        ],
+        [
+          2856,
+          false,
+          "mod_doc"
+        ],
+        [
+          2892,
+          false,
+          "decl_doc"
+        ],
+        [
+          2923,
+          false,
+          "decl_doc"
+        ],
+        [
+          2987,
+          false,
+          "decl_doc"
+        ],
+        [
+          3013,
+          false,
+          "decl_doc"
+        ],
+        [
+          3123,
+          false,
+          "decl_doc"
+        ],
+        [
+          3276,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LovaszVT/Menger.lean": {
+      "code_sha256": "3222fedfd581faf5d4298426cbc177d92164b4fbd007e2b82e03d956c6b006e0",
+      "code_lines": 985,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          211,
+          false,
+          "decl_doc"
+        ],
+        [
+          464,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LovaszVT/NonCayleyExtremals.lean": {
+      "code_sha256": "e697eff79b07740a73073a723b34c870aa64a22129ff0879d902d4f201b005dc",
+      "code_lines": 2200,
+      "doc_slots": [
+        [
+          18,
+          false,
+          "mod_doc"
+        ],
+        [
+          37,
+          false,
+          "mod_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          248,
+          false,
+          "decl_doc"
+        ],
+        [
+          408,
+          false,
+          "decl_doc"
+        ],
+        [
+          446,
+          false,
+          "mod_doc"
+        ],
+        [
+          449,
+          false,
+          "decl_doc"
+        ],
+        [
+          492,
+          false,
+          "decl_doc"
+        ],
+        [
+          498,
+          false,
+          "decl_doc"
+        ],
+        [
+          927,
+          false,
+          "decl_doc"
+        ],
+        [
+          936,
+          false,
+          "decl_doc"
+        ],
+        [
+          940,
+          false,
+          "decl_doc"
+        ],
+        [
+          954,
+          false,
+          "mod_doc"
+        ],
+        [
+          955,
+          false,
+          "decl_doc"
+        ],
+        [
+          974,
+          false,
+          "decl_doc"
+        ],
+        [
+          991,
+          false,
+          "decl_doc"
+        ],
+        [
+          1068,
+          false,
+          "decl_doc"
+        ],
+        [
+          1158,
+          false,
+          "mod_doc"
+        ],
+        [
+          1175,
+          false,
+          "decl_doc"
+        ],
+        [
+          1216,
+          false,
+          "decl_doc"
+        ],
+        [
+          1228,
+          false,
+          "decl_doc"
+        ],
+        [
+          1244,
+          false,
+          "decl_doc"
+        ],
+        [
+          1268,
+          false,
+          "decl_doc"
+        ],
+        [
+          1289,
+          false,
+          "decl_doc"
+        ],
+        [
+          1349,
+          false,
+          "decl_doc"
+        ],
+        [
+          1388,
+          false,
+          "decl_doc"
+        ],
+        [
+          1495,
+          false,
+          "decl_doc"
+        ],
+        [
+          1498,
+          false,
+          "decl_doc"
+        ],
+        [
+          1501,
+          false,
+          "decl_doc"
+        ],
+        [
+          1620,
+          false,
+          "decl_doc"
+        ],
+        [
+          1665,
+          false,
+          "decl_doc"
+        ],
+        [
+          1667,
+          false,
+          "decl_doc"
+        ],
+        [
+          1671,
+          false,
+          "decl_doc"
+        ],
+        [
+          1678,
+          false,
+          "decl_doc"
+        ],
+        [
+          1863,
+          false,
+          "decl_doc"
+        ],
+        [
+          2027,
+          false,
+          "mod_doc"
+        ],
+        [
+          2044,
+          false,
+          "decl_doc"
+        ],
+        [
+          2046,
+          false,
+          "decl_doc"
+        ],
+        [
+          2048,
+          false,
+          "decl_doc"
+        ],
+        [
+          2065,
+          false,
+          "mod_doc"
+        ],
+        [
+          2121,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LovaszVT/Sanity.lean": {
+      "code_sha256": "764f1c011cca47b30a655f5ebd8a3735e69ecf6b00e0e1063481b77938982132",
+      "code_lines": 547,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          23,
+          false,
+          "mod_doc"
+        ],
+        [
+          35,
+          false,
+          "mod_doc"
+        ],
+        [
+          281,
+          false,
+          "mod_doc"
+        ],
+        [
+          526,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "LovaszVT/Verify.lean": {
+      "code_sha256": "d8e145c58e698e13b415516f3ac58394f9c2bfe52589c6abef376cd684f09b7d",
+      "code_lines": 758,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "346cf7835a692bcf9c53837f7767a4518389b340e96aa79ef9da9282c07fc7f2",
+    "lakefile.toml": "9cff31ace2c89577682310b1127040b6f06b725fae03f22400d4d8e609df4d93"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "LovaszVT.Sanity.linePetersen_isVertexTransitive_nonvacuous",
+      "LovaszVT.Sanity.sanity_gpAdjBool_neg",
+      "LovaszVT.Sanity.genPetersen_isCubic_nonvacuous",
+      "LovaszVT.Sanity.sanity_longestPathOrder_neg",
+      "LovaszVT.Sanity.sanity_IsABPath_neg",
+      "LovaszVT.Sanity.sanity_ceilSqrt_pos",
+      "LovaszVT.Sanity.cliqueReplacement_even_regular_hamiltonian_nonvacuous",
+      "LovaszVT.Sanity.vt_three_connected_nonvacuous",
+      "LovaszVT.Sanity.sanity_bNew_neg",
+      "LovaszVT.Sanity.sanity_G26_pos",
+      "LovaszVT.Sanity.cubic_truncation_circumference_eq_three_mul_nonvacuous",
+      "LovaszVT.Sanity.sanity_IsCayleyGraph_neg",
+      "LovaszVT.Sanity.sanity_newCand_pos",
+      "LovaszVT.Sanity.sanity_IsCubic_pos",
+      "LovaszVT.Sanity.sanity_coxeterAdjBool_pos",
+      "LovaszVT.Sanity.sanity_edgeBoundary_neg",
+      "LovaszVT.Sanity.sanity_petersenEdgeList_neg",
+      "LovaszVT.Sanity.sanity_IsABSeparator_neg",
+      "LovaszVT.Sanity.sanity_theorem1A_coeff_6_refuted",
+      "LovaszVT.Sanity.sanity_AllEvenDegree_pos",
+      "LovaszVT.Sanity.theorem1A_unique_equality_1125_nonvacuous",
+      "LovaszVT.Sanity.sanity_bNew_pos",
+      "LovaszVT.Sanity.sanity_G17_neg",
+      "LovaszVT.Sanity.sanity_cycleEdgeFinset_neg",
+      "LovaszVT.Sanity.sanity_AutGroup_neg",
+      "LovaszVT.Sanity.sanity_b14AdjBool_neg",
+      "LovaszVT.Sanity.sanity_IsSimpleCycle_neg",
+      "LovaszVT.Sanity.sanity_IsKVertexConnected_neg",
+      "LovaszVT.Sanity.petersen_isVertexTransitive_nonvacuous",
+      "LovaszVT.Sanity.sanity_lpAdjBool_neg",
+      "LovaszVT.Sanity.sanity_IsCayleyGraph_pos",
+      "LovaszVT.Sanity.sanity_g17AdjBool_pos",
+      "LovaszVT.Sanity.sanity_AutGroup_pos",
+      "LovaszVT.Sanity.sanity_HasCycleOfLength_neg",
+      "LovaszVT.Sanity.exists_refined_separator_hit_ge_two_nonvacuous",
+      "LovaszVT.Sanity.sanity_IsVertexTransitive_pos",
+      "LovaszVT.Sanity.sanity_sElem_pos",
+      "LovaszVT.Sanity.sanity_IsCubic_neg",
+      "LovaszVT.Sanity.sanity_GenPetersen_pos",
+      "LovaszVT.Sanity.sanity_HasCycleOfLength_pos",
+      "LovaszVT.Sanity.sanity_HasPathOfLength_neg",
+      "LovaszVT.Sanity.sanity_circumference_neg",
+      "LovaszVT.Sanity.sanity_Coxeter_pos",
+      "LovaszVT.Sanity.gp_fgw_alspach_arithmetic_collision_nonvacuous",
+      "LovaszVT.Sanity.sanity_IsSimpleCycle_pos",
+      "LovaszVT.Sanity.sanity_IsArcTransitive_pos",
+      "LovaszVT.Sanity.sanity_bDevos_pos",
+      "LovaszVT.Sanity.sanity_coxeter_circumference_not_28",
+      "LovaszVT.Sanity.sanity_IsSupereulerian_neg",
+      "LovaszVT.Sanity.cubic_truncation_longestPathOrder_eq_three_mul_nonvacuous",
+      "LovaszVT.Sanity.cliqueReplacement_isVertexTransitive_iff_isArcTransitive_nonvacuous",
+      "LovaszVT.Sanity.sanity_IsKEdgeCutConnected_neg",
+      "LovaszVT.Sanity.sanity_TriangleTruncation_pos",
+      "LovaszVT.Sanity.sanity_IsABSeparator_pos",
+      "LovaszVT.Sanity.sanity_IsHamiltonian_neg",
+      "LovaszVT.Sanity.sanity_petersenEdgeList_pos",
+      "LovaszVT.Sanity.sanity_theorem1A_strict_ineq_refuted",
+      "LovaszVT.Sanity.sanity_lpAdjBool_pos",
+      "LovaszVT.Sanity.sanity_IsArcTransitive_neg",
+      "LovaszVT.Sanity.cubic_truncation_isTraceable_iff_nonvacuous",
+      "LovaszVT.Sanity.sanity_IsVertexTransitive_neg",
+      "LovaszVT.Sanity.coxeter_sylow7_normalizer_card_eq_42_nonvacuous",
+      "LovaszVT.Sanity.sanity_gp11_not_four_regular",
+      "LovaszVT.Sanity.theorem1A_universal_3c5_ge_5n3_nonvacuous",
+      "LovaszVT.Sanity.sanity_IsSimplePath_pos",
+      "LovaszVT.Sanity.sanity_CliqueReplacement_neg",
+      "LovaszVT.Sanity.sanity_truncPetersen_four_mul_refuted",
+      "LovaszVT.Sanity.sanity_CliqueReplacement_pos",
+      "LovaszVT.Sanity.exists_two_edge_disjoint_spanning_trees_nonvacuous",
+      "LovaszVT.Sanity.sanity_IsTraceable_neg",
+      "LovaszVT.Sanity.sanity_bDevos_neg",
+      "LovaszVT.Sanity.sanity_circumference_pos",
+      "LovaszVT.Sanity.linePetersen_isKRegular_four_nonvacuous",
+      "LovaszVT.Sanity.sanity_IsSupereulerian_pos",
+      "LovaszVT.Sanity.sanity_g17AdjBool_neg",
+      "LovaszVT.Sanity.cliqueReplacement_hamiltonian_iff_supereulerian_nonvacuous",
+      "LovaszVT.Sanity.s5_no_regular_subgroup_order_10_nonvacuous",
+      "LovaszVT.Sanity.sanity_newCand_neg",
+      "LovaszVT.Sanity.sanity_IsKEdgeCutConnected_pos",
+      "LovaszVT.Sanity.s5_no_subgroup_order_30_nonvacuous",
+      "LovaszVT.Sanity.sanity_IsKRegular_pos",
+      "LovaszVT.Sanity.sanity_b14AdjBool_pos",
+      "LovaszVT.Sanity.mader_vt_edge_connectivity_nonvacuous",
+      "LovaszVT.Sanity.sanity_babaiBound_neg",
+      "LovaszVT.Sanity.sanity_B14_pos",
+      "LovaszVT.Sanity.group336_no_subgroup_order_28_or_84_nonvacuous",
+      "LovaszVT.Sanity.sanity_IsHamiltonian_pos",
+      "LovaszVT.Sanity.sanity_g26AdjBool_neg",
+      "LovaszVT.Sanity.sanity_devosCand_neg",
+      "LovaszVT.Sanity.sanity_GenPetersen_neg",
+      "LovaszVT.Sanity.sanity_IsKVertexConnected_pos",
+      "LovaszVT.Sanity.petersen_isCubic_nonvacuous",
+      "LovaszVT.Sanity.vt_deg_ge_four_cliqueReplacement_hamiltonian_nonvacuous",
+      "LovaszVT.Sanity.sanity_Petersen_pos",
+      "LovaszVT.Sanity.sanity_LinePetersen_pos",
+      "LovaszVT.Sanity.genPetersen_alspach_iso_exists_nonvacuous",
+      "LovaszVT.Sanity.sanity_Petersen_neg",
+      "LovaszVT.Sanity.sanity_sElem_neg",
+      "LovaszVT.Sanity.sanity_Coxeter_neg",
+      "LovaszVT.Sanity.sanity_G26_neg",
+      "LovaszVT.Sanity.sanity_ceilSqrt_neg",
+      "LovaszVT.Sanity.sanity_ceilDiv_neg",
+      "LovaszVT.Sanity.sanity_AllEvenDegree_neg",
+      "LovaszVT.Sanity.sanity_gpAdjBool_pos",
+      "LovaszVT.Sanity.sanity_TriangleTruncation_neg",
+      "LovaszVT.Sanity.sanity_edgeBoundary_pos",
+      "LovaszVT.Sanity.sanity_coxeterAdjBool_neg",
+      "LovaszVT.Sanity.sanity_g26AdjBool_pos",
+      "LovaszVT.Sanity.jaeger_supereulerian_of_two_spanning_trees_nonvacuous",
+      "LovaszVT.Sanity.sanity_babaiBound_pos",
+      "LovaszVT.Sanity.sanity_IsABPath_pos",
+      "LovaszVT.Sanity.cubic_truncation_isHamiltonian_iff_nonvacuous",
+      "LovaszVT.Sanity.sanity_G17_pos",
+      "LovaszVT.Sanity.sanity_LinePetersen_neg",
+      "LovaszVT.Sanity.menger_vertex_transversal_nonvacuous",
+      "LovaszVT.Sanity.sanity_devosCand_pos",
+      "LovaszVT.Sanity.sanity_ceilDiv_pos",
+      "LovaszVT.Sanity.coxeter_isVertexTransitive_nonvacuous",
+      "LovaszVT.Sanity.linePetersen_hamilton_connected_nonvacuous",
+      "LovaszVT.Sanity.sanity_B14_neg",
+      "LovaszVT.Sanity.cliqueReplacement_aut_equiv_nonvacuous",
+      "LovaszVT.Sanity.sanity_IsSimplePath_neg",
+      "LovaszVT.Sanity.sanity_longestPathOrder_pos",
+      "LovaszVT.Sanity.transitive_hitting_card_mul_ge_nonvacuous",
+      "LovaszVT.Sanity.sanity_IsKRegular_neg",
+      "LovaszVT.Sanity.sanity_IsTraceable_pos",
+      "LovaszVT.Sanity.sanity_HasPathOfLength_pos",
+      "LovaszVT.Sanity.sanity_cycleEdgeFinset_pos",
+      "LovaszVT.Sanity.two_longest_cycles_inter_ge_three_nonvacuous"
+    ],
+    "nonvacuous_witnesses": 24,
+    "positive_tests": 46,
+    "negative_tests": 51,
+    "errors": []
+  },
+  "declarations_verified": 378,
+  "axioms_stdout_sha256": "8e9a5408bd4a971100abbd4d442f3813d3e9e9d40d07bb45a5c6579c6124c6b3",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -814,6 +2507,7 @@
       "LovaszVT.genPetersen_alspach_iso_exists": "∀ (m : Nat),   Nonempty     ((LovaszVT.GenPetersen (instHAdd.hAdd (instHMul.hMul 6 m) 5) 2).Iso       (LovaszVT.GenPetersen (instHAdd.hAdd (instHMul.hMul 6 m) 5) (instHAdd.hAdd (instHMul.hMul 3 m) 2)))",
       "LovaszVT.linePetersen_undirected_hamCycle_card_eq_160": "Exists fun S =>   And (Eq S.card 160)     (∀ (E : Finset (Sym2 (Fin 15))),       Iff (SetLike.instMembership.mem S E)         (Exists fun C =>           And (LovaszVT.IsSimpleCycle LovaszVT.LinePetersen C)             (And (Eq C.length 15) (Eq (LovaszVT.cycleEdgeFinset C) E))))"
     },
+    "verify_axiom_queries_count": 378,
     "trusted_definition_surface": [
       "LovaszVT.IsSimplePath._proof_1 (LovaszVT.Defs)",
       "LovaszVT.coxHub_nbrs._proof_2 (LovaszVT.Hardening)",
@@ -839,7 +2533,10 @@
       "LovaszVT.same_segment_of_segPair_eq._proof_2 (LovaszVT.LongestCycleLaw)"
     ],
     "custom_definition_count": 22,
-    "spec_comparator_checked": 101,
+    "spec_comparator_checked": 128,
+    "spec_comparator_theorems_checked": 49,
+    "spec_comparator_definitions_checked": 79,
+    "spec_helpers_compared": [],
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -999,6 +2696,57 @@
       "LovaszVT.linePetersen_hamilton_connected": 3,
       "LovaszVT.linePetersen_undirected_hamCycle_card_eq_160": 0
     },
+    "witness_coverage": {
+      "LovaszVT.menger_vertex_transversal": "required",
+      "LovaszVT.transitive_hitting_card_mul_ge": "required",
+      "LovaszVT.vt_three_connected": "required",
+      "LovaszVT.two_longest_cycles_inter_ge_three": "required",
+      "LovaszVT.exists_refined_separator_hit_ge_two": "required",
+      "LovaszVT.theorem1A_universal_3c5_ge_5n3": "required",
+      "LovaszVT.theorem1A_unique_equality_1125": "required",
+      "LovaszVT.theorem1A_babai_crossover_64": "inapplicable",
+      "LovaszVT.theorem1A_devos_crossover_445": "inapplicable",
+      "LovaszVT.cubic_truncation_circumference_eq_three_mul": "required",
+      "LovaszVT.cubic_truncation_isHamiltonian_iff": "required",
+      "LovaszVT.cubic_truncation_longestPathOrder_eq_three_mul": "required",
+      "LovaszVT.cubic_truncation_isTraceable_iff": "required",
+      "LovaszVT.petersen_isCubic": "inapplicable",
+      "LovaszVT.petersen_isVertexTransitive": "inapplicable",
+      "LovaszVT.petersen_connected": "inapplicable",
+      "LovaszVT.petersen_girth_five": "inapplicable",
+      "LovaszVT.petersen_not_hamiltonian": "inapplicable",
+      "LovaszVT.petersen_circumference_eq_nine": "inapplicable",
+      "LovaszVT.petersen_longestPathOrder_eq_ten": "inapplicable",
+      "LovaszVT.truncPetersen_invariants": "inapplicable",
+      "LovaszVT.coxeter_isVertexTransitive": "inapplicable",
+      "LovaszVT.coxeter_connected": "inapplicable",
+      "LovaszVT.coxeter_and_truncCoxeter_exact": "inapplicable",
+      "LovaszVT.cliqueReplacement_hamiltonian_iff_supereulerian": "required",
+      "LovaszVT.cliqueReplacement_even_regular_hamiltonian": "required",
+      "LovaszVT.mader_vt_edge_connectivity": "required",
+      "LovaszVT.exists_two_edge_disjoint_spanning_trees": "required",
+      "LovaszVT.jaeger_supereulerian_of_two_spanning_trees": "required",
+      "LovaszVT.vt_deg_ge_four_cliqueReplacement_hamiltonian": "required",
+      "LovaszVT.cliqueReplacement_aut_equiv": "required",
+      "LovaszVT.cliqueReplacement_isVertexTransitive_iff_isArcTransitive": "required",
+      "LovaszVT.b14_bridged_not_hamiltonian": "inapplicable",
+      "LovaszVT.g17_nonhamiltonian_heals_under_cliqueReplacement": "inapplicable",
+      "LovaszVT.g26_nontraceable_heals_under_cliqueReplacement": "inapplicable",
+      "LovaszVT.s5_no_regular_subgroup_order_10": "required",
+      "LovaszVT.s5_no_subgroup_order_30": "inapplicable",
+      "LovaszVT.group336_no_subgroup_order_28_or_84": "required",
+      "LovaszVT.coxeter_aut_card_eq_336": "inapplicable",
+      "LovaszVT.coxeter_sylow7_normalizer_card_eq_42": "required",
+      "LovaszVT.sporadics_not_cayley": "inapplicable",
+      "LovaszVT.genPetersen_isCubic": "required",
+      "LovaszVT.genPetersen_alspach_iso_exists": "inapplicable",
+      "LovaszVT.gp_fgw_alspach_arithmetic_collision": "inapplicable",
+      "LovaszVT.linePetersen_isKRegular_four": "inapplicable",
+      "LovaszVT.linePetersen_isVertexTransitive": "inapplicable",
+      "LovaszVT.linePetersen_connected": "inapplicable",
+      "LovaszVT.linePetersen_hamilton_connected": "required",
+      "LovaszVT.linePetersen_undirected_hamCycle_card_eq_160": "inapplicable"
+    },
     "nonvacuity": {
       "LovaszVT.menger_vertex_transversal": "∃ (V : Type u) (inst : Fintype V) (inst : DecidableEq V) (G : SimpleGraph V) (A : Finset V) (B : Finset V) (k : ℕ) (_ : ∀ (S : Finset V), LovaszVT.IsABSeparator G A B S → k ≤ S.card), True",
       "LovaszVT.transitive_hitting_card_mul_ge": "∃ (V : Type u_1) (inst : Fintype V) (inst : DecidableEq V) (G : SimpleGraph V) (_ : Nonempty V) (_ : LovaszVT.IsVertexTransitive G) (A : Finset V) (B : Finset V) (r : ℕ) (_ : ∀ (σ : G ≃g G), r ≤ (A ∩ Finset.image (⇑σ) B).card), True",
@@ -1069,9 +2817,7 @@
       "LovaszVT.coxeter_and_truncCoxeter_exact": [],
       "LovaszVT.coxeter_aut_card_eq_336": [],
       "LovaszVT.coxeter_connected": [],
-      "LovaszVT.coxeter_isVertexTransitive": [
-        "LovaszVT.Sanity.coxeter_isVertexTransitive_nonvacuous"
-      ],
+      "LovaszVT.coxeter_isVertexTransitive": [],
       "LovaszVT.coxeter_sylow7_normalizer_card_eq_42": [
         "LovaszVT.Sanity.coxeter_sylow7_normalizer_card_eq_42_nonvacuous"
       ],
@@ -1107,17 +2853,11 @@
       ],
       "LovaszVT.g17_nonhamiltonian_heals_under_cliqueReplacement": [],
       "LovaszVT.g26_nontraceable_heals_under_cliqueReplacement": [],
-      "LovaszVT.genPetersen_alspach_iso_exists": [
-        "LovaszVT.Sanity.genPetersen_alspach_iso_exists_nonvacuous",
-        "LovaszVT.Sanity.gp_fgw_alspach_arithmetic_collision_nonvacuous"
-      ],
+      "LovaszVT.genPetersen_alspach_iso_exists": [],
       "LovaszVT.genPetersen_isCubic": [
         "LovaszVT.Sanity.genPetersen_isCubic_nonvacuous"
       ],
-      "LovaszVT.gp_fgw_alspach_arithmetic_collision": [
-        "LovaszVT.Sanity.genPetersen_alspach_iso_exists_nonvacuous",
-        "LovaszVT.Sanity.gp_fgw_alspach_arithmetic_collision_nonvacuous"
-      ],
+      "LovaszVT.gp_fgw_alspach_arithmetic_collision": [],
       "LovaszVT.group336_no_subgroup_order_28_or_84": [
         "LovaszVT.Sanity.group336_no_subgroup_order_28_or_84_nonvacuous"
       ],
@@ -1128,12 +2868,8 @@
       "LovaszVT.linePetersen_hamilton_connected": [
         "LovaszVT.Sanity.linePetersen_hamilton_connected_nonvacuous"
       ],
-      "LovaszVT.linePetersen_isKRegular_four": [
-        "LovaszVT.Sanity.linePetersen_isKRegular_four_nonvacuous"
-      ],
-      "LovaszVT.linePetersen_isVertexTransitive": [
-        "LovaszVT.Sanity.linePetersen_isVertexTransitive_nonvacuous"
-      ],
+      "LovaszVT.linePetersen_isKRegular_four": [],
+      "LovaszVT.linePetersen_isVertexTransitive": [],
       "LovaszVT.linePetersen_undirected_hamCycle_card_eq_160": [],
       "LovaszVT.mader_vt_edge_connectivity": [
         "LovaszVT.Sanity.mader_vt_edge_connectivity_nonvacuous"
@@ -1144,20 +2880,14 @@
       "LovaszVT.petersen_circumference_eq_nine": [],
       "LovaszVT.petersen_connected": [],
       "LovaszVT.petersen_girth_five": [],
-      "LovaszVT.petersen_isCubic": [
-        "LovaszVT.Sanity.petersen_isCubic_nonvacuous"
-      ],
-      "LovaszVT.petersen_isVertexTransitive": [
-        "LovaszVT.Sanity.petersen_isVertexTransitive_nonvacuous"
-      ],
+      "LovaszVT.petersen_isCubic": [],
+      "LovaszVT.petersen_isVertexTransitive": [],
       "LovaszVT.petersen_longestPathOrder_eq_ten": [],
       "LovaszVT.petersen_not_hamiltonian": [],
       "LovaszVT.s5_no_regular_subgroup_order_10": [
         "LovaszVT.Sanity.s5_no_regular_subgroup_order_10_nonvacuous"
       ],
-      "LovaszVT.s5_no_subgroup_order_30": [
-        "LovaszVT.Sanity.s5_no_subgroup_order_30_nonvacuous"
-      ],
+      "LovaszVT.s5_no_subgroup_order_30": [],
       "LovaszVT.sporadics_not_cayley": [],
       "LovaszVT.theorem1A_babai_crossover_64": [],
       "LovaszVT.theorem1A_devos_crossover_445": [],
@@ -3439,1698 +5169,6 @@
         "LovaszVT.Sanity.sanity_truncPetersen_four_mul_refuted"
       ]
     }
-  },
-  "target": "LovaszVT",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "LovaszVT/Sanity.lean",
-  "source_files": 11,
-  "sources_sha256": "ff25a8bc464a77adeb44ad7cf70be3a1b3c4df2e18e72a1d216bf3251724d57b",
-  "per_file_sha256": {
-    "LovaszVT.lean": "297243a10929ba18755b2ece70d49efde5492020c0714964f5b7ae4ee641306b",
-    "LovaszVT/Basic.lean": "067943a345d8345f5b268eb6c3adba6c76bc5c4882b2f267267c737a70d76a62",
-    "LovaszVT/CliqueReplacement.lean": "33c214f4825b46a33bee7d11d6968d94f1e551321b8eab6a466143d8bf501b35",
-    "LovaszVT/CubicTruncation.lean": "4a8be29ba9375a85895e1e874edbe95411d7a86ae6318f8268f953ef7cc3dbf7",
-    "LovaszVT/Defs.lean": "06045c28650ac2536b3b5f6f47fb129c700104da0cd09134e2b19d1b7a20328c",
-    "LovaszVT/Hardening.lean": "73ff624d819aabf4e71b9a47852bef85d0777eecb41a23e41267c86ae57bb99a",
-    "LovaszVT/LongestCycleLaw.lean": "e5fa087f0c14b6bf84875683422c235cb986226d05a384aa49a5b725a5b15dfd",
-    "LovaszVT/Menger.lean": "b0da6e3d3216d29f5515e970335d28438f6cdca7322ddf6a72e882b251eac5b3",
-    "LovaszVT/NonCayleyExtremals.lean": "a4428d5ebd2a222c7252c67c5ec91a6d936e926e788269c8cb78e40b3aaadfae",
-    "LovaszVT/Sanity.lean": "8cccbd26760df967643dced9477c34b6155498716ae14c8ce1c92add768d7c6e",
-    "LovaszVT/Verify.lean": "3adfa6c9c14c262582f389f14b105a489360c690c760e94a2a4d21bdc5f0c0ef"
-  },
-  "inputs_sha256": {
-    "LovaszVT/Verify.lean": "3adfa6c9c14c262582f389f14b105a489360c690c760e94a2a4d21bdc5f0c0ef",
-    "LovaszVT.lean": "297243a10929ba18755b2ece70d49efde5492020c0714964f5b7ae4ee641306b",
-    "LovaszVT/Basic.lean": "067943a345d8345f5b268eb6c3adba6c76bc5c4882b2f267267c737a70d76a62",
-    "LovaszVT/CliqueReplacement.lean": "33c214f4825b46a33bee7d11d6968d94f1e551321b8eab6a466143d8bf501b35",
-    "LovaszVT/CubicTruncation.lean": "4a8be29ba9375a85895e1e874edbe95411d7a86ae6318f8268f953ef7cc3dbf7",
-    "LovaszVT/Defs.lean": "06045c28650ac2536b3b5f6f47fb129c700104da0cd09134e2b19d1b7a20328c",
-    "LovaszVT/Hardening.lean": "73ff624d819aabf4e71b9a47852bef85d0777eecb41a23e41267c86ae57bb99a",
-    "LovaszVT/LongestCycleLaw.lean": "e5fa087f0c14b6bf84875683422c235cb986226d05a384aa49a5b725a5b15dfd",
-    "LovaszVT/Menger.lean": "b0da6e3d3216d29f5515e970335d28438f6cdca7322ddf6a72e882b251eac5b3",
-    "LovaszVT/NonCayleyExtremals.lean": "a4428d5ebd2a222c7252c67c5ec91a6d936e926e788269c8cb78e40b3aaadfae",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "346cf7835a692bcf9c53837f7767a4518389b340e96aa79ef9da9282c07fc7f2"
-  },
-  "per_file_code_signatures": {
-    "LovaszVT.lean": {
-      "code_sha256": "896198d26227628cf2c40027b68dbdde23946f6bdc5643e861fb65678d3c4cfb",
-      "code_lines": 9,
-      "doc_slots": [
-        [
-          9,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "LovaszVT/Basic.lean": {
-      "code_sha256": "9de46a7f0631a35568c9b540d4f561add82e939a6857f68695f23358a192624d",
-      "code_lines": 947,
-      "doc_slots": [
-        [
-          20,
-          false,
-          "mod_doc"
-        ],
-        [
-          28,
-          false,
-          "decl_doc"
-        ],
-        [
-          43,
-          false,
-          "decl_doc"
-        ],
-        [
-          47,
-          false,
-          "decl_doc"
-        ],
-        [
-          51,
-          false,
-          "decl_doc"
-        ],
-        [
-          60,
-          false,
-          "decl_doc"
-        ],
-        [
-          66,
-          false,
-          "decl_doc"
-        ],
-        [
-          69,
-          false,
-          "decl_doc"
-        ],
-        [
-          78,
-          false,
-          "decl_doc"
-        ],
-        [
-          85,
-          false,
-          "decl_doc"
-        ],
-        [
-          88,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ],
-        [
-          114,
-          false,
-          "decl_doc"
-        ],
-        [
-          126,
-          false,
-          "decl_doc"
-        ],
-        [
-          156,
-          false,
-          "decl_doc"
-        ],
-        [
-          222,
-          false,
-          "decl_doc"
-        ],
-        [
-          321,
-          false,
-          "decl_doc"
-        ],
-        [
-          345,
-          false,
-          "decl_doc"
-        ],
-        [
-          349,
-          false,
-          "decl_doc"
-        ],
-        [
-          375,
-          false,
-          "decl_doc"
-        ],
-        [
-          388,
-          false,
-          "decl_doc"
-        ],
-        [
-          455,
-          false,
-          "decl_doc"
-        ],
-        [
-          560,
-          false,
-          "decl_doc"
-        ],
-        [
-          626,
-          false,
-          "decl_doc"
-        ],
-        [
-          722,
-          false,
-          "decl_doc"
-        ],
-        [
-          752,
-          false,
-          "decl_doc"
-        ],
-        [
-          873,
-          false,
-          "decl_doc"
-        ],
-        [
-          882,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "LovaszVT/CliqueReplacement.lean": {
-      "code_sha256": "3a1ea1959f66a933ac9240572af7207f780b7950fce5c77671a5992ccd20615c",
-      "code_lines": 2486,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          116,
-          false,
-          "decl_doc"
-        ],
-        [
-          158,
-          false,
-          "decl_doc"
-        ],
-        [
-          272,
-          false,
-          "mod_doc"
-        ],
-        [
-          943,
-          false,
-          "decl_doc"
-        ],
-        [
-          949,
-          false,
-          "decl_doc"
-        ],
-        [
-          963,
-          false,
-          "mod_doc"
-        ],
-        [
-          1035,
-          false,
-          "decl_doc"
-        ],
-        [
-          1053,
-          false,
-          "decl_doc"
-        ],
-        [
-          1093,
-          false,
-          "decl_doc"
-        ],
-        [
-          1263,
-          false,
-          "mod_doc"
-        ],
-        [
-          1265,
-          false,
-          "decl_doc"
-        ],
-        [
-          1271,
-          false,
-          "decl_doc"
-        ],
-        [
-          1301,
-          false,
-          "decl_doc"
-        ],
-        [
-          1398,
-          false,
-          "decl_doc"
-        ],
-        [
-          1485,
-          false,
-          "decl_doc"
-        ],
-        [
-          1489,
-          false,
-          "decl_doc"
-        ],
-        [
-          1492,
-          false,
-          "decl_doc"
-        ],
-        [
-          1497,
-          false,
-          "decl_doc"
-        ],
-        [
-          1523,
-          false,
-          "decl_doc"
-        ],
-        [
-          1591,
-          false,
-          "decl_doc"
-        ],
-        [
-          1973,
-          false,
-          "decl_doc"
-        ],
-        [
-          2186,
-          false,
-          "decl_doc"
-        ],
-        [
-          2251,
-          false,
-          "decl_doc"
-        ],
-        [
-          2470,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "LovaszVT/CubicTruncation.lean": {
-      "code_sha256": "96b893ffb6e8f0f62f4bb55b1eb0d1f081683ca6f7aee00d1d671c971f7a85a9",
-      "code_lines": 1254,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          74,
-          false,
-          "decl_doc"
-        ],
-        [
-          80,
-          false,
-          "decl_doc"
-        ],
-        [
-          89,
-          false,
-          "decl_doc"
-        ],
-        [
-          95,
-          false,
-          "decl_doc"
-        ],
-        [
-          173,
-          false,
-          "decl_doc"
-        ],
-        [
-          266,
-          false,
-          "decl_doc"
-        ],
-        [
-          276,
-          false,
-          "decl_doc"
-        ],
-        [
-          298,
-          false,
-          "decl_doc"
-        ],
-        [
-          325,
-          false,
-          "decl_doc"
-        ],
-        [
-          375,
-          false,
-          "decl_doc"
-        ],
-        [
-          489,
-          false,
-          "decl_doc"
-        ],
-        [
-          643,
-          false,
-          "decl_doc"
-        ],
-        [
-          862,
-          false,
-          "decl_doc"
-        ],
-        [
-          879,
-          false,
-          "decl_doc"
-        ],
-        [
-          897,
-          false,
-          "decl_doc"
-        ],
-        [
-          1051,
-          false,
-          "decl_doc"
-        ],
-        [
-          1228,
-          false,
-          "decl_doc"
-        ],
-        [
-          1241,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "LovaszVT/Defs.lean": {
-      "code_sha256": "f5bc101e97ebd7160029662e0a36e6f48eaf94439197377ea259927056a1ed80",
-      "code_lines": 249,
-      "doc_slots": [
-        [
-          24,
-          false,
-          "mod_doc"
-        ],
-        [
-          27,
-          false,
-          "mod_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          31,
-          false,
-          "decl_doc"
-        ],
-        [
-          33,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          43,
-          false,
-          "decl_doc"
-        ],
-        [
-          46,
-          false,
-          "decl_doc"
-        ],
-        [
-          49,
-          false,
-          "decl_doc"
-        ],
-        [
-          51,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          55,
-          false,
-          "decl_doc"
-        ],
-        [
-          67,
-          false,
-          "decl_doc"
-        ],
-        [
-          69,
-          false,
-          "decl_doc"
-        ],
-        [
-          73,
-          false,
-          "decl_doc"
-        ],
-        [
-          77,
-          false,
-          "mod_doc"
-        ],
-        [
-          79,
-          false,
-          "decl_doc"
-        ],
-        [
-          81,
-          false,
-          "decl_doc"
-        ],
-        [
-          84,
-          false,
-          "mod_doc"
-        ],
-        [
-          86,
-          false,
-          "decl_doc"
-        ],
-        [
-          89,
-          false,
-          "decl_doc"
-        ],
-        [
-          93,
-          false,
-          "decl_doc"
-        ],
-        [
-          95,
-          false,
-          "decl_doc"
-        ],
-        [
-          97,
-          false,
-          "decl_doc"
-        ],
-        [
-          99,
-          false,
-          "decl_doc"
-        ],
-        [
-          101,
-          false,
-          "decl_doc"
-        ],
-        [
-          103,
-          false,
-          "decl_doc"
-        ],
-        [
-          105,
-          false,
-          "decl_doc"
-        ],
-        [
-          107,
-          false,
-          "mod_doc"
-        ],
-        [
-          109,
-          false,
-          "decl_doc"
-        ],
-        [
-          115,
-          false,
-          "decl_doc"
-        ],
-        [
-          123,
-          false,
-          "decl_doc"
-        ],
-        [
-          125,
-          false,
-          "decl_doc"
-        ],
-        [
-          130,
-          false,
-          "decl_doc"
-        ],
-        [
-          132,
-          false,
-          "decl_doc"
-        ],
-        [
-          135,
-          false,
-          "mod_doc"
-        ],
-        [
-          135,
-          false,
-          "decl_doc"
-        ],
-        [
-          147,
-          false,
-          "decl_doc"
-        ],
-        [
-          153,
-          false,
-          "decl_doc"
-        ],
-        [
-          154,
-          false,
-          "decl_doc"
-        ],
-        [
-          157,
-          false,
-          "decl_doc"
-        ],
-        [
-          163,
-          false,
-          "decl_doc"
-        ],
-        [
-          169,
-          false,
-          "decl_doc"
-        ],
-        [
-          185,
-          false,
-          "decl_doc"
-        ],
-        [
-          191,
-          false,
-          "decl_doc"
-        ],
-        [
-          204,
-          false,
-          "decl_doc"
-        ],
-        [
-          210,
-          false,
-          "decl_doc"
-        ],
-        [
-          223,
-          false,
-          "decl_doc"
-        ],
-        [
-          229,
-          false,
-          "decl_doc"
-        ],
-        [
-          242,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "LovaszVT/Hardening.lean": {
-      "code_sha256": "6ce4bbbb362015abff1dfee09601ec53ed30af6b30bf615020f6eb7d12f92061",
-      "code_lines": 2209,
-      "doc_slots": [
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          27,
-          false,
-          "mod_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          62,
-          false,
-          "decl_doc"
-        ],
-        [
-          73,
-          false,
-          "decl_doc"
-        ],
-        [
-          87,
-          false,
-          "decl_doc"
-        ],
-        [
-          89,
-          false,
-          "decl_doc"
-        ],
-        [
-          122,
-          false,
-          "decl_doc"
-        ],
-        [
-          205,
-          false,
-          "decl_doc"
-        ],
-        [
-          209,
-          false,
-          "decl_doc"
-        ],
-        [
-          238,
-          false,
-          "decl_doc"
-        ],
-        [
-          257,
-          false,
-          "mod_doc"
-        ],
-        [
-          258,
-          false,
-          "decl_doc"
-        ],
-        [
-          260,
-          false,
-          "decl_doc"
-        ],
-        [
-          262,
-          false,
-          "decl_doc"
-        ],
-        [
-          281,
-          false,
-          "decl_doc"
-        ],
-        [
-          309,
-          false,
-          "decl_doc"
-        ],
-        [
-          348,
-          false,
-          "decl_doc"
-        ],
-        [
-          360,
-          false,
-          "decl_doc"
-        ],
-        [
-          368,
-          false,
-          "decl_doc"
-        ],
-        [
-          390,
-          false,
-          "decl_doc"
-        ],
-        [
-          432,
-          false,
-          "decl_doc"
-        ],
-        [
-          452,
-          false,
-          "mod_doc"
-        ],
-        [
-          453,
-          false,
-          "decl_doc"
-        ],
-        [
-          471,
-          false,
-          "decl_doc"
-        ],
-        [
-          499,
-          false,
-          "decl_doc"
-        ],
-        [
-          502,
-          false,
-          "decl_doc"
-        ],
-        [
-          504,
-          false,
-          "decl_doc"
-        ],
-        [
-          506,
-          false,
-          "decl_doc"
-        ],
-        [
-          515,
-          false,
-          "decl_doc"
-        ],
-        [
-          520,
-          false,
-          "decl_doc"
-        ],
-        [
-          528,
-          false,
-          "decl_doc"
-        ],
-        [
-          547,
-          false,
-          "decl_doc"
-        ],
-        [
-          556,
-          false,
-          "decl_doc"
-        ],
-        [
-          562,
-          false,
-          "decl_doc"
-        ],
-        [
-          643,
-          false,
-          "decl_doc"
-        ],
-        [
-          1298,
-          false,
-          "decl_doc"
-        ],
-        [
-          1305,
-          false,
-          "decl_doc"
-        ],
-        [
-          1325,
-          false,
-          "mod_doc"
-        ],
-        [
-          1326,
-          false,
-          "decl_doc"
-        ],
-        [
-          1333,
-          false,
-          "decl_doc"
-        ],
-        [
-          1352,
-          false,
-          "decl_doc"
-        ],
-        [
-          1426,
-          false,
-          "decl_doc"
-        ],
-        [
-          1457,
-          false,
-          "decl_doc"
-        ],
-        [
-          1479,
-          false,
-          "decl_doc"
-        ],
-        [
-          1489,
-          false,
-          "decl_doc"
-        ],
-        [
-          1519,
-          false,
-          "decl_doc"
-        ],
-        [
-          1567,
-          false,
-          "decl_doc"
-        ],
-        [
-          1578,
-          false,
-          "decl_doc"
-        ],
-        [
-          1584,
-          false,
-          "decl_doc"
-        ],
-        [
-          1671,
-          false,
-          "decl_doc"
-        ],
-        [
-          1737,
-          false,
-          "decl_doc"
-        ],
-        [
-          1744,
-          false,
-          "decl_doc"
-        ],
-        [
-          1768,
-          false,
-          "decl_doc"
-        ],
-        [
-          2159,
-          false,
-          "decl_doc"
-        ],
-        [
-          2168,
-          false,
-          "decl_doc"
-        ],
-        [
-          2177,
-          false,
-          "decl_doc"
-        ],
-        [
-          2184,
-          false,
-          "mod_doc"
-        ],
-        [
-          2185,
-          false,
-          "decl_doc"
-        ],
-        [
-          2188,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "LovaszVT/LongestCycleLaw.lean": {
-      "code_sha256": "c8cdd3959249bdbe6c05920a64450a1485961fa9272d04245cf19119b4fc2232",
-      "code_lines": 3328,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          115,
-          false,
-          "decl_doc"
-        ],
-        [
-          139,
-          false,
-          "decl_doc"
-        ],
-        [
-          158,
-          false,
-          "mod_doc"
-        ],
-        [
-          160,
-          false,
-          "decl_doc"
-        ],
-        [
-          180,
-          false,
-          "decl_doc"
-        ],
-        [
-          198,
-          false,
-          "decl_doc"
-        ],
-        [
-          218,
-          false,
-          "decl_doc"
-        ],
-        [
-          241,
-          false,
-          "decl_doc"
-        ],
-        [
-          831,
-          false,
-          "mod_doc"
-        ],
-        [
-          834,
-          false,
-          "decl_doc"
-        ],
-        [
-          884,
-          false,
-          "decl_doc"
-        ],
-        [
-          914,
-          false,
-          "decl_doc"
-        ],
-        [
-          1172,
-          false,
-          "decl_doc"
-        ],
-        [
-          1458,
-          false,
-          "decl_doc"
-        ],
-        [
-          1588,
-          false,
-          "decl_doc"
-        ],
-        [
-          1598,
-          false,
-          "decl_doc"
-        ],
-        [
-          2128,
-          false,
-          "mod_doc"
-        ],
-        [
-          2135,
-          false,
-          "decl_doc"
-        ],
-        [
-          2173,
-          false,
-          "decl_doc"
-        ],
-        [
-          2214,
-          false,
-          "decl_doc"
-        ],
-        [
-          2304,
-          false,
-          "decl_doc"
-        ],
-        [
-          2414,
-          false,
-          "decl_doc"
-        ],
-        [
-          2515,
-          false,
-          "decl_doc"
-        ],
-        [
-          2654,
-          false,
-          "decl_doc"
-        ],
-        [
-          2847,
-          false,
-          "mod_doc"
-        ],
-        [
-          2883,
-          false,
-          "decl_doc"
-        ],
-        [
-          2914,
-          false,
-          "decl_doc"
-        ],
-        [
-          2978,
-          false,
-          "decl_doc"
-        ],
-        [
-          3004,
-          false,
-          "decl_doc"
-        ],
-        [
-          3114,
-          false,
-          "decl_doc"
-        ],
-        [
-          3267,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "LovaszVT/Menger.lean": {
-      "code_sha256": "6e55d956aaf257ba452ef1321016a516faecaf95b440b36eea49274dd6b0886f",
-      "code_lines": 981,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          17,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          37,
-          false,
-          "decl_doc"
-        ],
-        [
-          113,
-          false,
-          "decl_doc"
-        ],
-        [
-          127,
-          false,
-          "decl_doc"
-        ],
-        [
-          157,
-          false,
-          "decl_doc"
-        ],
-        [
-          180,
-          false,
-          "decl_doc"
-        ],
-        [
-          207,
-          false,
-          "decl_doc"
-        ],
-        [
-          460,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "LovaszVT/NonCayleyExtremals.lean": {
-      "code_sha256": "fa566e2e34ff40bd8da6717ff1a9f06b5b9cb36ba03535de616bc77a477c6593",
-      "code_lines": 2192,
-      "doc_slots": [
-        [
-          10,
-          false,
-          "mod_doc"
-        ],
-        [
-          29,
-          false,
-          "mod_doc"
-        ],
-        [
-          83,
-          false,
-          "decl_doc"
-        ],
-        [
-          240,
-          false,
-          "decl_doc"
-        ],
-        [
-          400,
-          false,
-          "decl_doc"
-        ],
-        [
-          438,
-          false,
-          "mod_doc"
-        ],
-        [
-          441,
-          false,
-          "decl_doc"
-        ],
-        [
-          484,
-          false,
-          "decl_doc"
-        ],
-        [
-          490,
-          false,
-          "decl_doc"
-        ],
-        [
-          919,
-          false,
-          "decl_doc"
-        ],
-        [
-          928,
-          false,
-          "decl_doc"
-        ],
-        [
-          932,
-          false,
-          "decl_doc"
-        ],
-        [
-          946,
-          false,
-          "mod_doc"
-        ],
-        [
-          947,
-          false,
-          "decl_doc"
-        ],
-        [
-          966,
-          false,
-          "decl_doc"
-        ],
-        [
-          983,
-          false,
-          "decl_doc"
-        ],
-        [
-          1060,
-          false,
-          "decl_doc"
-        ],
-        [
-          1150,
-          false,
-          "mod_doc"
-        ],
-        [
-          1167,
-          false,
-          "decl_doc"
-        ],
-        [
-          1208,
-          false,
-          "decl_doc"
-        ],
-        [
-          1220,
-          false,
-          "decl_doc"
-        ],
-        [
-          1236,
-          false,
-          "decl_doc"
-        ],
-        [
-          1260,
-          false,
-          "decl_doc"
-        ],
-        [
-          1281,
-          false,
-          "decl_doc"
-        ],
-        [
-          1341,
-          false,
-          "decl_doc"
-        ],
-        [
-          1380,
-          false,
-          "decl_doc"
-        ],
-        [
-          1487,
-          false,
-          "decl_doc"
-        ],
-        [
-          1490,
-          false,
-          "decl_doc"
-        ],
-        [
-          1493,
-          false,
-          "decl_doc"
-        ],
-        [
-          1612,
-          false,
-          "decl_doc"
-        ],
-        [
-          1657,
-          false,
-          "decl_doc"
-        ],
-        [
-          1659,
-          false,
-          "decl_doc"
-        ],
-        [
-          1663,
-          false,
-          "decl_doc"
-        ],
-        [
-          1670,
-          false,
-          "decl_doc"
-        ],
-        [
-          1855,
-          false,
-          "decl_doc"
-        ],
-        [
-          2019,
-          false,
-          "mod_doc"
-        ],
-        [
-          2036,
-          false,
-          "decl_doc"
-        ],
-        [
-          2038,
-          false,
-          "decl_doc"
-        ],
-        [
-          2040,
-          false,
-          "decl_doc"
-        ],
-        [
-          2057,
-          false,
-          "mod_doc"
-        ],
-        [
-          2113,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "LovaszVT/Sanity.lean": {
-      "code_sha256": "33c9fe40584cd90c620a77ae0dcbca053a7e074f0f37a19f118e9710ee6eef55",
-      "code_lines": 546,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          22,
-          false,
-          "mod_doc"
-        ],
-        [
-          34,
-          false,
-          "mod_doc"
-        ],
-        [
-          280,
-          false,
-          "mod_doc"
-        ],
-        [
-          525,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "LovaszVT/Verify.lean": {
-      "code_sha256": "d8e145c58e698e13b415516f3ac58394f9c2bfe52589c6abef376cd684f09b7d",
-      "code_lines": 758,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "346cf7835a692bcf9c53837f7767a4518389b340e96aa79ef9da9282c07fc7f2",
-    "lakefile.toml": "9cff31ace2c89577682310b1127040b6f06b725fae03f22400d4d8e609df4d93"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "LovaszVT.Sanity.linePetersen_isVertexTransitive_nonvacuous",
-      "LovaszVT.Sanity.sanity_gpAdjBool_neg",
-      "LovaszVT.Sanity.genPetersen_isCubic_nonvacuous",
-      "LovaszVT.Sanity.sanity_longestPathOrder_neg",
-      "LovaszVT.Sanity.sanity_IsABPath_neg",
-      "LovaszVT.Sanity.sanity_ceilSqrt_pos",
-      "LovaszVT.Sanity.cliqueReplacement_even_regular_hamiltonian_nonvacuous",
-      "LovaszVT.Sanity.vt_three_connected_nonvacuous",
-      "LovaszVT.Sanity.sanity_bNew_neg",
-      "LovaszVT.Sanity.sanity_G26_pos",
-      "LovaszVT.Sanity.cubic_truncation_circumference_eq_three_mul_nonvacuous",
-      "LovaszVT.Sanity.sanity_IsCayleyGraph_neg",
-      "LovaszVT.Sanity.sanity_newCand_pos",
-      "LovaszVT.Sanity.sanity_IsCubic_pos",
-      "LovaszVT.Sanity.sanity_coxeterAdjBool_pos",
-      "LovaszVT.Sanity.sanity_edgeBoundary_neg",
-      "LovaszVT.Sanity.sanity_petersenEdgeList_neg",
-      "LovaszVT.Sanity.sanity_IsABSeparator_neg",
-      "LovaszVT.Sanity.sanity_theorem1A_coeff_6_refuted",
-      "LovaszVT.Sanity.sanity_AllEvenDegree_pos",
-      "LovaszVT.Sanity.theorem1A_unique_equality_1125_nonvacuous",
-      "LovaszVT.Sanity.sanity_bNew_pos",
-      "LovaszVT.Sanity.sanity_G17_neg",
-      "LovaszVT.Sanity.sanity_cycleEdgeFinset_neg",
-      "LovaszVT.Sanity.sanity_AutGroup_neg",
-      "LovaszVT.Sanity.sanity_b14AdjBool_neg",
-      "LovaszVT.Sanity.sanity_IsSimpleCycle_neg",
-      "LovaszVT.Sanity.sanity_IsKVertexConnected_neg",
-      "LovaszVT.Sanity.petersen_isVertexTransitive_nonvacuous",
-      "LovaszVT.Sanity.sanity_lpAdjBool_neg",
-      "LovaszVT.Sanity.sanity_IsCayleyGraph_pos",
-      "LovaszVT.Sanity.sanity_g17AdjBool_pos",
-      "LovaszVT.Sanity.sanity_AutGroup_pos",
-      "LovaszVT.Sanity.sanity_HasCycleOfLength_neg",
-      "LovaszVT.Sanity.exists_refined_separator_hit_ge_two_nonvacuous",
-      "LovaszVT.Sanity.sanity_IsVertexTransitive_pos",
-      "LovaszVT.Sanity.sanity_sElem_pos",
-      "LovaszVT.Sanity.sanity_IsCubic_neg",
-      "LovaszVT.Sanity.sanity_GenPetersen_pos",
-      "LovaszVT.Sanity.sanity_HasCycleOfLength_pos",
-      "LovaszVT.Sanity.sanity_HasPathOfLength_neg",
-      "LovaszVT.Sanity.sanity_circumference_neg",
-      "LovaszVT.Sanity.sanity_Coxeter_pos",
-      "LovaszVT.Sanity.gp_fgw_alspach_arithmetic_collision_nonvacuous",
-      "LovaszVT.Sanity.sanity_IsSimpleCycle_pos",
-      "LovaszVT.Sanity.sanity_IsArcTransitive_pos",
-      "LovaszVT.Sanity.sanity_bDevos_pos",
-      "LovaszVT.Sanity.sanity_coxeter_circumference_not_28",
-      "LovaszVT.Sanity.sanity_IsSupereulerian_neg",
-      "LovaszVT.Sanity.cubic_truncation_longestPathOrder_eq_three_mul_nonvacuous",
-      "LovaszVT.Sanity.cliqueReplacement_isVertexTransitive_iff_isArcTransitive_nonvacuous",
-      "LovaszVT.Sanity.sanity_IsKEdgeCutConnected_neg",
-      "LovaszVT.Sanity.sanity_TriangleTruncation_pos",
-      "LovaszVT.Sanity.sanity_IsABSeparator_pos",
-      "LovaszVT.Sanity.sanity_IsHamiltonian_neg",
-      "LovaszVT.Sanity.sanity_petersenEdgeList_pos",
-      "LovaszVT.Sanity.sanity_theorem1A_strict_ineq_refuted",
-      "LovaszVT.Sanity.sanity_lpAdjBool_pos",
-      "LovaszVT.Sanity.sanity_IsArcTransitive_neg",
-      "LovaszVT.Sanity.cubic_truncation_isTraceable_iff_nonvacuous",
-      "LovaszVT.Sanity.sanity_IsVertexTransitive_neg",
-      "LovaszVT.Sanity.coxeter_sylow7_normalizer_card_eq_42_nonvacuous",
-      "LovaszVT.Sanity.sanity_gp11_not_four_regular",
-      "LovaszVT.Sanity.theorem1A_universal_3c5_ge_5n3_nonvacuous",
-      "LovaszVT.Sanity.sanity_IsSimplePath_pos",
-      "LovaszVT.Sanity.sanity_CliqueReplacement_neg",
-      "LovaszVT.Sanity.sanity_truncPetersen_four_mul_refuted",
-      "LovaszVT.Sanity.sanity_CliqueReplacement_pos",
-      "LovaszVT.Sanity.exists_two_edge_disjoint_spanning_trees_nonvacuous",
-      "LovaszVT.Sanity.sanity_IsTraceable_neg",
-      "LovaszVT.Sanity.sanity_bDevos_neg",
-      "LovaszVT.Sanity.sanity_circumference_pos",
-      "LovaszVT.Sanity.linePetersen_isKRegular_four_nonvacuous",
-      "LovaszVT.Sanity.sanity_IsSupereulerian_pos",
-      "LovaszVT.Sanity.sanity_g17AdjBool_neg",
-      "LovaszVT.Sanity.cliqueReplacement_hamiltonian_iff_supereulerian_nonvacuous",
-      "LovaszVT.Sanity.s5_no_regular_subgroup_order_10_nonvacuous",
-      "LovaszVT.Sanity.sanity_newCand_neg",
-      "LovaszVT.Sanity.sanity_IsKEdgeCutConnected_pos",
-      "LovaszVT.Sanity.s5_no_subgroup_order_30_nonvacuous",
-      "LovaszVT.Sanity.sanity_IsKRegular_pos",
-      "LovaszVT.Sanity.sanity_b14AdjBool_pos",
-      "LovaszVT.Sanity.mader_vt_edge_connectivity_nonvacuous",
-      "LovaszVT.Sanity.sanity_babaiBound_neg",
-      "LovaszVT.Sanity.sanity_B14_pos",
-      "LovaszVT.Sanity.group336_no_subgroup_order_28_or_84_nonvacuous",
-      "LovaszVT.Sanity.sanity_IsHamiltonian_pos",
-      "LovaszVT.Sanity.sanity_g26AdjBool_neg",
-      "LovaszVT.Sanity.sanity_devosCand_neg",
-      "LovaszVT.Sanity.sanity_GenPetersen_neg",
-      "LovaszVT.Sanity.sanity_IsKVertexConnected_pos",
-      "LovaszVT.Sanity.petersen_isCubic_nonvacuous",
-      "LovaszVT.Sanity.vt_deg_ge_four_cliqueReplacement_hamiltonian_nonvacuous",
-      "LovaszVT.Sanity.sanity_Petersen_pos",
-      "LovaszVT.Sanity.sanity_LinePetersen_pos",
-      "LovaszVT.Sanity.genPetersen_alspach_iso_exists_nonvacuous",
-      "LovaszVT.Sanity.sanity_Petersen_neg",
-      "LovaszVT.Sanity.sanity_sElem_neg",
-      "LovaszVT.Sanity.sanity_Coxeter_neg",
-      "LovaszVT.Sanity.sanity_G26_neg",
-      "LovaszVT.Sanity.sanity_ceilSqrt_neg",
-      "LovaszVT.Sanity.sanity_ceilDiv_neg",
-      "LovaszVT.Sanity.sanity_AllEvenDegree_neg",
-      "LovaszVT.Sanity.sanity_gpAdjBool_pos",
-      "LovaszVT.Sanity.sanity_TriangleTruncation_neg",
-      "LovaszVT.Sanity.sanity_edgeBoundary_pos",
-      "LovaszVT.Sanity.sanity_coxeterAdjBool_neg",
-      "LovaszVT.Sanity.sanity_g26AdjBool_pos",
-      "LovaszVT.Sanity.jaeger_supereulerian_of_two_spanning_trees_nonvacuous",
-      "LovaszVT.Sanity.sanity_babaiBound_pos",
-      "LovaszVT.Sanity.sanity_IsABPath_pos",
-      "LovaszVT.Sanity.cubic_truncation_isHamiltonian_iff_nonvacuous",
-      "LovaszVT.Sanity.sanity_G17_pos",
-      "LovaszVT.Sanity.sanity_LinePetersen_neg",
-      "LovaszVT.Sanity.menger_vertex_transversal_nonvacuous",
-      "LovaszVT.Sanity.sanity_devosCand_pos",
-      "LovaszVT.Sanity.sanity_ceilDiv_pos",
-      "LovaszVT.Sanity.coxeter_isVertexTransitive_nonvacuous",
-      "LovaszVT.Sanity.linePetersen_hamilton_connected_nonvacuous",
-      "LovaszVT.Sanity.sanity_B14_neg",
-      "LovaszVT.Sanity.cliqueReplacement_aut_equiv_nonvacuous",
-      "LovaszVT.Sanity.sanity_IsSimplePath_neg",
-      "LovaszVT.Sanity.sanity_longestPathOrder_pos",
-      "LovaszVT.Sanity.transitive_hitting_card_mul_ge_nonvacuous",
-      "LovaszVT.Sanity.sanity_IsKRegular_neg",
-      "LovaszVT.Sanity.sanity_IsTraceable_pos",
-      "LovaszVT.Sanity.sanity_HasPathOfLength_pos",
-      "LovaszVT.Sanity.sanity_cycleEdgeFinset_pos",
-      "LovaszVT.Sanity.two_longest_cycles_inter_ge_three_nonvacuous"
-    ],
-    "nonvacuous_witnesses": 32,
-    "positive_tests": 46,
-    "negative_tests": 51,
-    "errors": []
   },
   "reader_copy_rewrites": {
     "lake-manifest.json": {

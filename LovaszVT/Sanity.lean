@@ -7,18 +7,21 @@ module
 
 public import LovaszVT
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.NormNum
 
 /-!
-# Kernel Sanity Tests & Non-Vacuity Witnesses for `LovaszVT`
+# Kernel Sanity Tests & Hypothesis-Satisfiability / Binder-Inhabitation Checks for `LovaszVT`
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
 Every test below is a named `theorem` with zero `sorry` and zero `native_decide`, depending solely
 on `{propext, Classical.choice, Quot.sound}`:
-1. Canonical `∃ b₁, …, ∃ bₙ, True` non-vacuity witnesses for every binder-bearing compared theorem
-   in `Challenge.lean` (including head-unfolded definitions such as `IsCubic`, `IsKRegular`,
-   `IsVertexTransitive`, and `IsKEdgeCutConnected`).
+1. Canonical `∃ b₁, …, ∃ bₙ, True` checks for all `32` binder-bearing compared theorems in
+   `Challenge.lean`: `23` hypothesis-satisfiability witnesses for compared theorems carrying
+   propositional hypotheses, and `9` binder-inhabitation checks for compared theorems whose
+   binders (including head-unfolded definitions such as `IsCubic`, `IsKRegular`, and
+   `IsVertexTransitive`) carry only domain/type parameters without propositional hypotheses.
 2. Affirmative AND negative (`¬ …`, `≠`, `… → False`) definition tests exercising every `def` and
    `abbrev` in `Challenge.lean`.
 3. Targeted false-strengthening refutations covering the Theorem 1 arithmetic envelope `bNew(1125)`
@@ -72,7 +75,7 @@ private def d5Fn (a : Fin 5) (b : Fin 2) (x : Fin 5) : Fin 5 :=
 private def sanityPetC₁ : List (Fin 10) := [0, 1, 2, 3, 4, 9, 6, 8, 5]
 private def sanityPetC₂ : List (Fin 10) := [1, 0, 4, 3, 2, 7, 5, 8, 6]
 
-/-! ## Section 1: Non-Vacuity Witnesses for All Binder-Bearing Compared Theorems -/
+/-! ## Section 1: Hypothesis-Satisfiability Witnesses (23) & Binder-Inhabitation Checks (9) -/
 
 theorem menger_vertex_transversal_nonvacuous :
     ∃ (V : Type), ∃ _ : Fintype V, ∃ _ : DecidableEq V, ∃ G : SimpleGraph V,

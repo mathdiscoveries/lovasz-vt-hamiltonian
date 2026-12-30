@@ -7,7 +7,11 @@ module
 
 public import LovaszVT.Basic
 
-import Mathlib.Tactic
+public import Mathlib.Algebra.Order.BigOperators.Group.List
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Set
+public import Mathlib.Tactic.SplitIfs
 
 /-!
 # Prong 2A: `d`-Clique Replacement & Exact Cubic Triangle-Truncation Law (`Theorem 2A`)
@@ -1152,8 +1156,9 @@ theorem cubic_truncation_path_lift (hcubic : IsCubic G) {P : List V} (hP : IsSim
       rw [hsymm]
       exact (blk j).1.symm_ne
 
-/-- Any simple path `P'` in `TriangleTruncation G` (for cubic `G`) projects to a simple path `W₂`
-in `G` covering all base vertices of `P'`, giving `P'.length ≤ 3 * W₂.length`. -/
+/-- For a finite cubic simple graph `G`, a simple path `P'` in `TriangleTruncation G` yields a
+simple path `W` in `G` with `P'.length ≤ 3 * W.length`. The proof uses coverage of the base
+vertices of `P'` to derive this bound. -/
 theorem cubic_truncation_path_proj (hcubic : IsCubic G) {P' : List G.Dart}
     (hP' : IsSimplePath (TriangleTruncation G) P') :
     ∃ W : List V, IsSimplePath G W ∧ P'.length ≤ 3 * W.length := by

@@ -7,7 +7,11 @@ module
 
 public import LovaszVT.Basic
 
-import Mathlib.Tactic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Conv
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Set
 
 /-!
 # Menger's Vertex-Transversal Theorem (`LovaszVT.Menger`)
@@ -21,8 +25,9 @@ over Mathlib `SimpleGraph` via Diestel's contraction/deletion induction:
 > if every `(A, B)`-vertex-separator `S : Finset V` (meeting every simple path from `A` to `B`)
 > has `k ≤ S.card`, then there exist `k` pairwise vertex-disjoint simple `(A, B)`-paths in `G`.
 
-Also provides minimal `(A, B)`-subpath trimming (`IsABPath.trim`), which converts any family of
-pairwise vertex-disjoint `(A, B)`-paths into one whose internal vertices are disjoint from `A ∪ B`.
+`IsABPath.exists_minimal_subpath` trims an `(A, B)`-path so that its internal vertices avoid
+`A ∪ B`. Each trimmed path uses only vertices of the original, so applying the lemma separately
+preserves pairwise vertex-disjointness.
 -/
 
 @[expose] public section
@@ -70,8 +75,8 @@ theorem IsABSeparator.hits_walk {S : Finset V} (hS : IsABSeparator G A B S)
   obtain ⟨x, hxP, hxS⟩ := hS P hP
   exact havoid x hxP hxS
 
-/-- Trimming any `(A, B)`-path to its minimal `(A, B)`-subpath: last vertex in `A` to first
-subsequent vertex in `B`, so every internal vertex lies outside `A ∪ B`. -/
+/-- Trim from the last vertex in `A` to the first vertex in `B` at or after it.
+The result may be a singleton when that last vertex lies in both sets. -/
 theorem IsABPath.exists_minimal_subpath [DecidableEq V] {P : List V} (hP : IsABPath G A B P) :
     ∃ Q : List V, IsABPath G A B Q ∧ (∀ x ∈ Q, x ∈ P) ∧
       (∀ (i : ℕ) (hi : i < Q.length), 0 < i → Q[i]'hi ∉ A) ∧

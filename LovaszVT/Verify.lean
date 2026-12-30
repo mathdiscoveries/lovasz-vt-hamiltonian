@@ -199,7 +199,7 @@ separately compiled `129`-theorem sanity suite (`LovaszVT/Sanity.lean`) lie outs
 #check @LovaszVT.jaeger_supereulerian_of_two_spanning_trees
 #check @LovaszVT.vt_deg_ge_four_cliqueReplacement_hamiltonian
 
--- 6. Prong 2C & Prong 3: Generalized Petersen Collision, Petersen, Non-Cayley Obstructions, LinePetersen (160 Cycles), Coxeter, G17, & B14 (`NonCayleyExtremals.lean` 83 + `Defs.lean` 17 = 100 queries)
+-- 6. Prong 2C & Prong 3: Generalized Petersen Collision, Petersen, Non-Cayley Obstructions, LinePetersen (160 Undirected Hamiltonian Cycles), Coxeter, G17, & B14 (`NonCayleyExtremals.lean` 83 + `Defs.lean` 17 = 100 queries)
 #check @LovaszVT.gpAdjBool
 #check @LovaszVT.gpAdjBool_symm
 #check @LovaszVT.gpAdjBool_irrefl

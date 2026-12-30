@@ -9,7 +9,12 @@ public import LovaszVT.Basic
 public import LovaszVT.CubicTruncation
 public import Mathlib.Combinatorics.SimpleGraph.Trails
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Set
+public import Mathlib.Tactic.SplitIfs
+public import Mathlib.Tactic.Tauto
 
 /-!
 # Prong 2B: `d`-Clique-Replacement Supereulerian Equivalence & Unconditional `d ≥ 4` VT Healing
@@ -1058,7 +1063,7 @@ theorem cliqueReplacement_even_regular_hamiltonian {V : Type*} [Fintype V] [Deci
   intro v
   exact ⟨m, by rw [hreg v]; omega⟩
 
-/-! ## Section 3: Mader's Theorem (`λ(G) = d` for Connected VT Graphs, 1971) -/
+/-! ## Section 3. Mader’s edge-cut lower bound for finite connected vertex-transitive graphs (1971) -/
 
 section MaderEdgeConnectivity
 

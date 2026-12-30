@@ -24,7 +24,8 @@ public import Mathlib.Data.List.Rotate
 public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.SetTheory.Cardinal.Finite
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.Conv
+public import Mathlib.Tactic.Convert
 
 /-!
 # Core `SimpleGraph` Foundations for `LovaszVT`
@@ -37,10 +38,11 @@ Foundational definitions and structural lemmas directly over Mathlib `SimpleGrap
 - Simple cycles (`IsSimpleCycle G L`), simple paths (`IsSimplePath G L`), exact circumference
   (`circumference G`), longest path vertex order (`longestPathOrder G`), Hamiltonicity
   (`IsHamiltonian G`), and traceability (`IsTraceable G`)
-- Cycle/path invariance under `G ≃g H`, cyclic rotation, and reversal
+- Isomorphisms and reversal preserve simple paths and cycles. Cyclic rotation preserves simple cycles.
 - Bridges between `List V` simple paths/cycles and Mathlib `SimpleGraph.Walk`
 - Elementary structural lemmas: vertex-transitivity implies regularity; connected vertex-transitive
-  graphs on `n ≥ 3` vertices have valency `d ≥ 2`; minimum degree `≥ 2` implies circumference `≥ 3`;
+  graphs on `n ≥ 3` vertices have valency `d ≥ 2`; every finite nonempty graph of
+  minimum degree `≥ 2` has circumference `≥ 3`;
   connected `2`-regular graphs on `n ≥ 3` vertices are Hamiltonian (`c(G) = n`); deleting at most
   one vertex from a simple cycle leaves its remaining vertices pairwise reachable.
 -/
@@ -213,7 +215,8 @@ theorem IsSimpleCycle.reverse {L : List V} (h : IsSimpleCycle G L) :
     simp only [hmod2] at hstep
     exact hstep.symm
 
-/-- Any nonempty contiguous slice `drop a` followed by `take b` of a simple path is a simple path. -/
+/-- Taking a prefix with `k > 0` preserves a simple path. Combine this with `IsSimplePath.drop`
+for other nonempty slices. -/
 theorem IsSimplePath.take {L : List V} (h : IsSimplePath G L) {k : ℕ} (hk : 0 < k) :
     IsSimplePath G (L.take k) := by
   have hne : L.take k ≠ [] := by
@@ -837,7 +840,8 @@ theorem isHamiltonian_of_connected_two_regular
 
 end StructuralTheorems
 
-/-- Every regular subgroup witnessing `IsCayleyGraph G` has order equal to `Fintype.card V`. -/
+/-- For finite nonempty `V`, `IsCayleyGraph G` yields a regular subgroup of order
+`Fintype.card V`. -/
 theorem IsCayleyGraph.exists_subgroup_card_eq {V : Type*} [Fintype V] [Nonempty V]
     {G : SimpleGraph V} (hcay : IsCayleyGraph G) :
     ∃ R : Subgroup (AutGroup G),

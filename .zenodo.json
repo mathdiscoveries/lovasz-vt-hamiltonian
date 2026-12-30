@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Universal Finite-n Circumference Bounds, Exact Cubic Truncation Laws, and Clique-Replacement Healing for Vertex-Transitive Graphs",
+  "title": "Lovasz VT Circumference: 3c(X)^5 >= 5n^3, Truncation Law & n<=15 Census",
   "description": "Lean 4 + Mathlib formalization (lovasz-vt-hamiltonian; 49 compared theorems, 378 explicit axiom queries in LovaszVT/Verify.lean covering all 49 Comparator theorems, plus 129 separately compiled LovaszVT/Sanity.lean checks; 21 of 22 audited paper claims and all 13 general theorems proved in pure-kernel Lean 4; 1 exhaustive n <= 15 census claim outside Lean). Solution.lean and the audited LovaszVT modules use zero sorry, zero native_decide, and standard axioms only; Challenge.lean intentionally holds 49 sorry specification placeholders. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
@@ -24,6 +24,11 @@
     "Coxeter graph"
   ],
   "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.24793930",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
     {
       "identifier": "https://mathdiscoveries.org/results/lovasz-vt-hamiltonian",
       "relation": "isSupplementTo",
@@ -120,9 +125,14 @@
       "resource_type": "publication-preprint"
     },
     {
-      "identifier": "https://doi.org/10.5281/zenodo.24793930",
+      "identifier": "https://doi.org/10.4153/S0008414X23000482",
       "relation": "references",
-      "resource_type": "publication-preprint"
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.26493/1855-3974.921.b14",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
