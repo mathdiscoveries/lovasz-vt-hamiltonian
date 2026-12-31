@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "discipline": "pure-math",
-  "sources_sha256": "f47c22d38802ad09a902e589f6ee939c25ab3ad35e00aec15fc13ce255306434",
+  "sources_sha256": "15a67c1d636cec3f982cf75bbfb4b9998354f30b2fdaa55515aff9f51acbb8af",
   "verdict": "PASS",
   "blocking_reds": 0,
   "scope": {
@@ -728,5 +728,6 @@
       "justification": "In LovaszVT.s5_no_subgroup_order_30, Equiv.Perm (Fin 5) is finite, so every subgroup R is finite and Nat.card R equals its finite order."
     }
   ],
-  "external_hypotheses": []
+  "external_hypotheses": [],
+  "shipped_source_files": 11
 }

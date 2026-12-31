@@ -25,8 +25,10 @@ on `{propext, Classical.choice, Quot.sound}`:
 2. Affirmative AND negative (`¬ …`, `≠`, `… → False`) definition tests exercising every `def` and
    `abbrev` in `Challenge.lean`.
 3. Targeted false-strengthening refutations covering the Theorem 1 arithmetic envelope `bNew(1125)`
-   (not a graph witness, since for non-Hamiltonian graphs the identity automorphism contributes
-   `t > k` to the orbit average, giving `k * n < t^2` and a strict graph inequality) as well as
+   (not a graph witness: for non-Hamiltonian finite connected vertex-transitive simple graphs of
+   order `n` at least three and circumference `t`, the identity term `t` exceeds the minimum
+   intersection `k` of two longest cycles with different vertex sets, so orbit averaging gives
+   `k * n < t^2` and a strict graph inequality; no theorem here states this) as well as
    concrete checks on the Petersen truncation multiplier, Coxeter circumference, and the degree
    of `GenPetersen 11 2`.
 -/
@@ -685,9 +687,11 @@ theorem sanity_G26_neg : ¬ G26.Adj 2 8 := by decide
 Note on the first two checks (`sanity_theorem1A_strict_ineq_refuted`,
 `sanity_theorem1A_coeff_6_refuted`): both substitute the arithmetic envelope `bNew 1125 = 75`
 (which attains `5 * 1125^3 = 3 * 75^5`) rather than an actual graph circumference `c(G)`.
-The equality tuple `(k, n, t) = (5, 1125, 75)` is NOT a graph witness: in the non-Hamiltonian
-proof, the identity automorphism contributes `t > k` to the orbit average, forcing `k * n < t^2`
-and a strict inequality `5 * n^3 < 3 * c(G)^5` for actual graphs. -/
+The equality tuple `(k, n, t) = (5, 1125, 75)` is NOT a graph witness: for non-Hamiltonian finite
+connected vertex-transitive simple graphs `G` of order `n` at least three with `t = c(G)`, the
+identity term `t` exceeds the minimum intersection `k` of two longest cycles with different vertex
+sets, so orbit averaging gives `k * n < t^2` and a strict inequality `5 * n^3 < 3 * c(G)^5`.
+No theorem here states this strictness. -/
 
 -- Arithmetic-envelope check at `n = 1125` (`bNew 1125 = 75`, not a graph witness):
 theorem sanity_theorem1A_strict_ineq_refuted :

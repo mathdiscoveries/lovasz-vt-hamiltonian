@@ -60,15 +60,15 @@
       "path": "LovaszVT/fidelity.json",
       "source_sha256": "82ee852d69959bd27f8620ac2d451c47c8595eea45fa159efbf8997b8ca690bd",
       "source_lines": 755,
-      "reader_sha256": "5ccbe8cb65af9139b275810a9ec2c4c56a8b66938d23aa90e5d4d7270aefa6ba",
-      "reader_lines": 732,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "f95e0b6a01119b8b3fbd9ce1160736550ddb4941e69c1ac56b28b4de1dc07fbb",
+      "reader_lines": 733,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "LovaszVT/receipt.json",
-      "source_sha256": "673aea23fead041a2b966a6284f4269bb3520e6886e66bcb31a43a7a98451ac1",
-      "source_lines": 6013,
-      "reader_sha256": "787834a242489d85c65608bc481c56ec71da01c30ef9d757743f621e049f3611",
+      "source_sha256": "3f81f772f44f2156324fc6154fc847218941f741f27133c156d567bbdacc5b01",
+      "source_lines": 6025,
+      "reader_sha256": "f7f610a27809310e471d766589019942e031d25370c97f5db31134445b95e608",
       "reader_lines": 5180,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
