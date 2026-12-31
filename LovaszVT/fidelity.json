@@ -2,11 +2,13 @@
   "schema_version": 2,
   "discipline": "pure-math",
   "sources_sha256": "f47c22d38802ad09a902e589f6ee939c25ab3ad35e00aec15fc13ce255306434",
+  "verdict": "PASS",
+  "blocking_reds": 0,
   "scope": {
     "axiom_reports": 378,
     "compared_theorems": 49,
     "supporting": 329,
-    "note": "LovaszVT/Verify.lean runs #print axioms on 378 declarations: the 49 library theorems that prove the statements compared in Challenge.lean, 208 other theorems and lemmas, 120 definitions, and 1 structure or inductive type (LovaszVT.Vis15). Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. The list in LovaszVT/Verify.lean includes LovaszVT.menger_vertex_transversal. The supporting field counts queries outside the comparison list."
+    "note": "LovaszVT/Verify.lean runs #print axioms on 378 declarations: the 49 library theorems that prove the statements compared in Challenge.lean, 208 other theorems and lemmas, 120 definitions, and 1 structure or inductive type (LovaszVT.Vis15). Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
   },
   "claims": [
     {
@@ -18,8 +20,8 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "LovaszVT.menger_vertex_transversal — The separator must hit every eligible path, including a singleton in the overlap. The family has exactly k indices and distinct indices have disjoint vertex lists, endpoints included.",
-      "nonvacuous_witness": "LovaszVT.Sanity.menger_vertex_transversal_nonvacuous"
+      "nonvacuous_witness": "LovaszVT.Sanity.menger_vertex_transversal_nonvacuous",
+      "justification": "LovaszVT.menger_vertex_transversal in Challenge.lean matches C1 verbatim: for any finite simple graph G on V with decidable equality, subsets A, B : Finset V, and k : ℕ, if every LovaszVT.IsABSeparator G A B S satisfies k ≤ S.card, there exist k pairwise vertex-disjoint simple (A, B)-paths (LovaszVT.IsABPath G A B)."
     },
     {
       "claim_id": "C2",
@@ -30,8 +32,8 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "LovaszVT.transitive_hitting_card_mul_ge — The hypothesis tests the image of B under every automorphism. Nonemptiness and transitivity suffice for the stated product inequality, even when r is zero.",
-      "nonvacuous_witness": "LovaszVT.Sanity.transitive_hitting_card_mul_ge_nonvacuous"
+      "nonvacuous_witness": "LovaszVT.Sanity.transitive_hitting_card_mul_ge_nonvacuous",
+      "justification": "LovaszVT.transitive_hitting_card_mul_ge in Challenge.lean matches C2 verbatim: for finite nonempty LovaszVT.IsVertexTransitive G, subsets A, B : Finset V, and r : ℕ with r ≤ (A ∩ B.image σ).card for every σ : G ≃g G, it proves r * Fintype.card V ≤ A.card * B.card."
     },
     {
       "claim_id": "C3",
@@ -42,8 +44,8 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "LovaszVT.vt_three_connected — The degree lower bound is pointwise. LovaszVT.IsKVertexConnected requires order greater than three and preconnectedness after every deletion of fewer than three vertices. The remaining graph is nonempty.",
-      "nonvacuous_witness": "LovaszVT.Sanity.vt_three_connected_nonvacuous"
+      "nonvacuous_witness": "LovaszVT.Sanity.vt_three_connected_nonvacuous",
+      "justification": "LovaszVT.vt_three_connected in Challenge.lean matches C3 verbatim: every finite connected LovaszVT.IsVertexTransitive graph G with ∀ v, 3 ≤ G.degree v satisfies LovaszVT.IsKVertexConnected G 3."
     },
     {
       "claim_id": "C4",
@@ -54,8 +56,8 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "LovaszVT.two_longest_cycles_inter_ge_three — Both simple cycles attain the maximum. The inequality counts common vertices and excludes equal vertex sets even for different lists or edge sets.",
-      "nonvacuous_witness": "LovaszVT.Sanity.two_longest_cycles_inter_ge_three_nonvacuous"
+      "nonvacuous_witness": "LovaszVT.Sanity.two_longest_cycles_inter_ge_three_nonvacuous",
+      "justification": "LovaszVT.two_longest_cycles_inter_ge_three in Challenge.lean matches C4 verbatim: in a finite graph satisfying LovaszVT.IsKVertexConnected G 3, any two LovaszVT.IsSimpleCycle lists of length LovaszVT.circumference G with distinct vertex sets share at least 3 vertices."
     },
     {
       "claim_id": "C5",
@@ -66,8 +68,8 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "LovaszVT.exists_refined_separator_hit_ge_two — Minimality ranges over all longest pairs with unequal vertex sets. The result gives k ≥ 3 and a single set of size at most LovaszVT.sElem k that meets every longest cycle at least twice.",
-      "nonvacuous_witness": "LovaszVT.Sanity.exists_refined_separator_hit_ge_two_nonvacuous"
+      "nonvacuous_witness": "LovaszVT.Sanity.exists_refined_separator_hit_ge_two_nonvacuous",
+      "justification": "LovaszVT.exists_refined_separator_hit_ge_two in Challenge.lean matches C5 verbatim: for a minimum-intersection pair of distinct-vertex-set longest cycles in a LovaszVT.IsKVertexConnected G 3 finite graph, 3 ≤ k and there exists B : Finset V with B.card ≤ LovaszVT.sElem k intersecting every longest cycle in at least 2 vertices."
     },
     {
       "claim_id": "C6",
@@ -78,8 +80,8 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "LovaszVT.theorem1A_universal_3c5_ge_5n3 — Connectivity, vertex transitivity and order at least three imply both the fifth-power inequality and the bound using LovaszVT.bNew. The minimum includes n and all candidates for 3 ≤ k ≤ n+3.",
-      "nonvacuous_witness": "LovaszVT.Sanity.theorem1A_universal_3c5_ge_5n3_nonvacuous"
+      "nonvacuous_witness": "LovaszVT.Sanity.theorem1A_universal_3c5_ge_5n3_nonvacuous",
+      "justification": "LovaszVT.theorem1A_universal_3c5_ge_5n3 in Challenge.lean matches C6 verbatim: for every finite connected LovaszVT.IsVertexTransitive simple graph G with 3 ≤ Fintype.card V, both 5 * Fintype.card V ^ 3 ≤ 3 * LovaszVT.circumference G ^ 5 and LovaszVT.bNew (Fintype.card V) ≤ LovaszVT.circumference G hold."
     },
     {
       "claim_id": "C7",
@@ -90,8 +92,8 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "LovaszVT.theorem1A_unique_equality_1125 — The equivalence identifies all three coordinates simultaneously under both feasibility inequalities and the stated lower bounds. It concerns numbers and asserts no graph realization.",
-      "nonvacuous_witness": "LovaszVT.Sanity.theorem1A_unique_equality_1125_nonvacuous"
+      "nonvacuous_witness": "LovaszVT.Sanity.theorem1A_unique_equality_1125_nonvacuous",
+      "justification": "LovaszVT.theorem1A_unique_equality_1125 in Challenge.lean matches C7 verbatim: for k ≥ 3, n ≥ 1, t ≥ 1 with k * n ≤ t ^ 2 and 2 * n ≤ LovaszVT.sElem k * t, equality 3 * t ^ 5 = 5 * n ^ 3 holds iff k = 5, n = 1125, and t = 75."
     },
     {
       "claim_id": "C8",
@@ -102,7 +104,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.theorem1A_babai_crossover_64 — The guarded finite index runs from 3 through 63. The remaining conjuncts give 15 and 14 at 64, 37 and 37 at 444, 38 and 37 at 445, and both the value 75 and the power identity at 1125."
+      "justification": "LovaszVT.theorem1A_babai_crossover_64 in Challenge.lean matches C8 verbatim: LovaszVT.bNew n.1 = LovaszVT.babaiBound n.1 for all n : Fin 64 with 3 ≤ n.1, together with all exact boundary evaluations at 64, 444, 445, and 1125."
     },
     {
       "claim_id": "C9",
@@ -113,7 +115,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.theorem1A_devos_crossover_445 — The guard and finite index cover 3 through 444 inclusive. The two separate equalities at 445 give 38 for LovaszVT.bDevos and 37 for LovaszVT.babaiBound."
+      "justification": "LovaszVT.theorem1A_devos_crossover_445 in Challenge.lean matches C9 verbatim: LovaszVT.bDevos n.1 = LovaszVT.babaiBound n.1 for all n : Fin 445 with 3 ≤ n.1, together with LovaszVT.bDevos 445 = 38 and LovaszVT.babaiBound 445 = 37."
     },
     {
       "claim_id": "C10",
@@ -124,8 +126,8 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "LovaszVT.cubic_truncation_circumference_eq_three_mul — Nonempty finite cubic graphs include disconnected examples. LovaszVT.TriangleTruncation uses all darts and the equality triples the maximum simple cycle order.",
-      "nonvacuous_witness": "LovaszVT.Sanity.cubic_truncation_circumference_eq_three_mul_nonvacuous"
+      "nonvacuous_witness": "LovaszVT.Sanity.cubic_truncation_circumference_eq_three_mul_nonvacuous",
+      "justification": "LovaszVT.cubic_truncation_circumference_eq_three_mul in Challenge.lean matches C10 verbatim: for every finite nonempty LovaszVT.IsCubic simple graph G, LovaszVT.circumference (LovaszVT.TriangleTruncation G) = 3 * LovaszVT.circumference G."
     },
     {
       "claim_id": "C11",
@@ -136,8 +138,8 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "LovaszVT.cubic_truncation_isHamiltonian_iff — Both directions compare spanning simple cycles on the dart set and on the original vertices under exactly nonemptiness and cubicity for a finite graph.",
-      "nonvacuous_witness": "LovaszVT.Sanity.cubic_truncation_isHamiltonian_iff_nonvacuous"
+      "nonvacuous_witness": "LovaszVT.Sanity.cubic_truncation_isHamiltonian_iff_nonvacuous",
+      "justification": "LovaszVT.cubic_truncation_isHamiltonian_iff in Challenge.lean matches C11 verbatim: for every finite nonempty LovaszVT.IsCubic simple graph G, LovaszVT.IsHamiltonian (LovaszVT.TriangleTruncation G) ↔ LovaszVT.IsHamiltonian G."
     },
     {
       "claim_id": "C12",
@@ -148,8 +150,8 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "LovaszVT.cubic_truncation_longestPathOrder_eq_three_mul — The maximum counts vertices of nonempty simple paths, so the factor three applies to path order. Connectivity is unrestricted.",
-      "nonvacuous_witness": "LovaszVT.Sanity.cubic_truncation_longestPathOrder_eq_three_mul_nonvacuous"
+      "nonvacuous_witness": "LovaszVT.Sanity.cubic_truncation_longestPathOrder_eq_three_mul_nonvacuous",
+      "justification": "LovaszVT.cubic_truncation_longestPathOrder_eq_three_mul in Challenge.lean matches C12 verbatim: for every finite nonempty LovaszVT.IsCubic simple graph G, LovaszVT.longestPathOrder (LovaszVT.TriangleTruncation G) = 3 * LovaszVT.longestPathOrder G."
     },
     {
       "claim_id": "C13",
@@ -160,8 +162,8 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "LovaszVT.cubic_truncation_isTraceable_iff — Both directions compare existence of spanning paths in a nonempty finite cubic graph and its truncation. The paths have no prescribed endpoints.",
-      "nonvacuous_witness": "LovaszVT.Sanity.cubic_truncation_isTraceable_iff_nonvacuous"
+      "nonvacuous_witness": "LovaszVT.Sanity.cubic_truncation_isTraceable_iff_nonvacuous",
+      "justification": "LovaszVT.cubic_truncation_isTraceable_iff in Challenge.lean matches C13 verbatim: for every finite nonempty LovaszVT.IsCubic simple graph G, LovaszVT.IsTraceable (LovaszVT.TriangleTruncation G) ↔ LovaszVT.IsTraceable G."
     },
     {
       "claim_id": "C14",
@@ -172,7 +174,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.petersen_isCubic — LovaszVT.Petersen abbreviates LovaszVT.GenPetersen at parameters 5 and 2. Cubicity says every one of the ten vertices has degree three."
+      "justification": "LovaszVT.petersen_isCubic in Challenge.lean matches C14 verbatim: LovaszVT.IsCubic LovaszVT.Petersen, where LovaszVT.Petersen is LovaszVT.GenPetersen 5 2 on Fin 10."
     },
     {
       "claim_id": "C15",
@@ -183,7 +185,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.petersen_isVertexTransitive — The graph is fixed on ten vertices. LovaszVT.IsVertexTransitive supplies a graph automorphism for every ordered pair of vertices."
+      "justification": "LovaszVT.petersen_isVertexTransitive in Challenge.lean matches C15 verbatim: LovaszVT.IsVertexTransitive LovaszVT.Petersen."
     },
     {
       "claim_id": "C16",
@@ -194,7 +196,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.petersen_connected — The connectedness predicate requires nonemptiness and a walk between arbitrary vertices of LovaszVT.Petersen."
+      "justification": "LovaszVT.petersen_connected in Challenge.lean matches C16 verbatim: connectedness of LovaszVT.Petersen."
     },
     {
       "claim_id": "C17",
@@ -205,7 +207,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.petersen_girth_five — The two universal exclusions cover triangles and squares, with unequal opposite vertices for the square. Looplessness excludes adjacent coincidences. A simple five-cycle supplies attainment."
+      "justification": "LovaszVT.petersen_girth_five in Challenge.lean matches C17 verbatim: no 3-cycles, no 4-cycles (with a ≠ c and b ≠ d), and LovaszVT.HasCycleOfLength LovaszVT.Petersen 5."
     },
     {
       "claim_id": "C18",
@@ -216,7 +218,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.petersen_not_hamiltonian — The negation rules out any spanning simple cycle of LovaszVT.Petersen, irrespective of starting vertex or traversal order."
+      "justification": "LovaszVT.petersen_not_hamiltonian in Challenge.lean matches C18 verbatim: ¬ LovaszVT.IsHamiltonian LovaszVT.Petersen."
     },
     {
       "claim_id": "C19",
@@ -227,7 +229,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.petersen_circumference_eq_nine — The maximum is exactly nine. A nine-cycle supplies the lower bound and LovaszVT.petersen_not_hamiltonian excludes ten."
+      "justification": "LovaszVT.petersen_circumference_eq_nine in Challenge.lean matches C19 verbatim: LovaszVT.circumference LovaszVT.Petersen = 9."
     },
     {
       "claim_id": "C20",
@@ -238,7 +240,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.petersen_longestPathOrder_eq_ten — The proof exhibits a simple path through ten vertices, the full order. LovaszVT.longestPathOrder measures vertices including both ends."
+      "justification": "LovaszVT.petersen_longestPathOrder_eq_ten in Challenge.lean matches C20 verbatim: LovaszVT.longestPathOrder LovaszVT.Petersen = 10."
     },
     {
       "claim_id": "C21",
@@ -249,7 +251,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.truncPetersen_invariants — All five assertions hold together. The dart count is 30, the maximum cycle and path orders are 27 and 30, and the truncation is non-Hamiltonian and traceable."
+      "justification": "LovaszVT.truncPetersen_invariants in Challenge.lean matches C21 verbatim: 30 darts for LovaszVT.Petersen, LovaszVT.circumference (LovaszVT.TriangleTruncation LovaszVT.Petersen) = 27, ¬ LovaszVT.IsHamiltonian (LovaszVT.TriangleTruncation LovaszVT.Petersen), LovaszVT.longestPathOrder (LovaszVT.TriangleTruncation LovaszVT.Petersen) = 30, and LovaszVT.IsTraceable (LovaszVT.TriangleTruncation LovaszVT.Petersen)."
     },
     {
       "claim_id": "C22",
@@ -260,7 +262,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.coxeter_isVertexTransitive — Every ordered pair of the 28 vertices of LovaszVT.Coxeter admits transport by a graph automorphism. The construction uses three seven-vertex rings and seven hubs."
+      "justification": "LovaszVT.coxeter_isVertexTransitive in Challenge.lean matches C22 verbatim: LovaszVT.IsVertexTransitive LovaszVT.Coxeter on Fin 28."
     },
     {
       "claim_id": "C23",
@@ -271,7 +273,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.coxeter_connected — The connectivity assertion applies to all of LovaszVT.Coxeter. A spanning path supplies reachability between every pair."
+      "justification": "LovaszVT.coxeter_connected in Challenge.lean matches C23 verbatim: connectedness of LovaszVT.Coxeter on Fin 28."
     },
     {
       "claim_id": "C24",
@@ -282,7 +284,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.coxeter_and_truncCoxeter_exact — The conjunction includes cubicity and 84 darts, both non-Hamiltonicity results, exact circumferences 27 and 81, path orders 28 and 84, and both traceability assertions. LovaszVT.coxeter_not_hamiltonian supplies the needed obstruction."
+      "justification": "LovaszVT.coxeter_and_truncCoxeter_exact in Challenge.lean matches C24 verbatim: all ten conjuncts for LovaszVT.Coxeter and LovaszVT.TriangleTruncation LovaszVT.Coxeter match exactly."
     },
     {
       "claim_id": "C25",
@@ -293,8 +295,8 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "LovaszVT.cliqueReplacement_hamiltonian_iff_supereulerian — The biconditional assumes d-regularity, d ≥ 3 and order at least two. LovaszVT.IsSupereulerian quantifies over connected even subgraphs on the entire vertex type. The base graph need not be assumed connected.",
-      "nonvacuous_witness": "LovaszVT.Sanity.cliqueReplacement_hamiltonian_iff_supereulerian_nonvacuous"
+      "nonvacuous_witness": "LovaszVT.Sanity.cliqueReplacement_hamiltonian_iff_supereulerian_nonvacuous",
+      "justification": "LovaszVT.cliqueReplacement_hamiltonian_iff_supereulerian in Challenge.lean matches C25 verbatim: for finite d-regular G with 3 ≤ d and 2 ≤ Fintype.card V, LovaszVT.IsHamiltonian (LovaszVT.CliqueReplacement G) ↔ LovaszVT.IsSupereulerian G."
     },
     {
       "claim_id": "C26",
@@ -305,8 +307,8 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "LovaszVT.cliqueReplacement_even_regular_hamiltonian — For m ≥ 2 the connected base itself is a connected spanning subgraph of even degree 2m. The conclusion gives a Hamiltonian cycle on its dart replacement.",
-      "nonvacuous_witness": "LovaszVT.Sanity.cliqueReplacement_even_regular_hamiltonian_nonvacuous"
+      "nonvacuous_witness": "LovaszVT.Sanity.cliqueReplacement_even_regular_hamiltonian_nonvacuous",
+      "justification": "LovaszVT.cliqueReplacement_even_regular_hamiltonian in Challenge.lean matches C26 verbatim: for finite connected (2 * m)-regular G with 2 ≤ m, LovaszVT.IsHamiltonian (LovaszVT.CliqueReplacement G)."
     },
     {
       "claim_id": "C27",
@@ -317,8 +319,8 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "LovaszVT.mader_vt_edge_connectivity — The result bounds the number of unordered crossing edges of every nonempty proper cut by d from below. There is no additional lower bound on d.",
-      "nonvacuous_witness": "LovaszVT.Sanity.mader_vt_edge_connectivity_nonvacuous"
+      "nonvacuous_witness": "LovaszVT.Sanity.mader_vt_edge_connectivity_nonvacuous",
+      "justification": "LovaszVT.mader_vt_edge_connectivity in Challenge.lean matches C27 verbatim: every finite connected LovaszVT.IsVertexTransitive LovaszVT.IsKRegular G d graph satisfies LovaszVT.IsKEdgeCutConnected G d."
     },
     {
       "claim_id": "C28",
@@ -329,8 +331,8 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "LovaszVT.exists_two_edge_disjoint_spanning_trees — Nonemptiness and the lower bound four on each proper nonempty cut yield two trees on the original vertex type, both contained in the graph and with disjoint edge sets.",
-      "nonvacuous_witness": "LovaszVT.Sanity.exists_two_edge_disjoint_spanning_trees_nonvacuous"
+      "nonvacuous_witness": "LovaszVT.Sanity.exists_two_edge_disjoint_spanning_trees_nonvacuous",
+      "justification": "LovaszVT.exists_two_edge_disjoint_spanning_trees in Challenge.lean matches C28 verbatim: every finite nonempty graph with LovaszVT.IsKEdgeCutConnected G 4 admits two edge-disjoint spanning trees T₁, T₂ ≤ G."
     },
     {
       "claim_id": "C29",
@@ -341,8 +343,8 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "LovaszVT.jaeger_supereulerian_of_two_spanning_trees — The implication takes arbitrary trees satisfying the two inclusions, two tree conditions and edge disjointness. Since the result is independent of the trees, this is equivalent to implication from their existence.",
-      "nonvacuous_witness": "LovaszVT.Sanity.jaeger_supereulerian_of_two_spanning_trees_nonvacuous"
+      "nonvacuous_witness": "LovaszVT.Sanity.jaeger_supereulerian_of_two_spanning_trees_nonvacuous",
+      "justification": "LovaszVT.jaeger_supereulerian_of_two_spanning_trees in Challenge.lean matches C29 verbatim: any finite graph containing two edge-disjoint spanning trees T₁, T₂ ≤ G satisfies LovaszVT.IsSupereulerian G."
     },
     {
       "claim_id": "C30",
@@ -353,8 +355,8 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "LovaszVT.vt_deg_ge_four_cliqueReplacement_hamiltonian — The connected vertex-transitive d-regular base may have any degree d ≥ 4, including odd d. The spanning cycle is in LovaszVT.CliqueReplacement.",
-      "nonvacuous_witness": "LovaszVT.Sanity.vt_deg_ge_four_cliqueReplacement_hamiltonian_nonvacuous"
+      "nonvacuous_witness": "LovaszVT.Sanity.vt_deg_ge_four_cliqueReplacement_hamiltonian_nonvacuous",
+      "justification": "LovaszVT.vt_deg_ge_four_cliqueReplacement_hamiltonian in Challenge.lean matches C30 verbatim: every finite connected LovaszVT.IsVertexTransitive LovaszVT.IsKRegular G d graph with 4 ≤ d satisfies LovaszVT.IsHamiltonian (LovaszVT.CliqueReplacement G)."
     },
     {
       "claim_id": "C31",
@@ -365,8 +367,8 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "LovaszVT.cliqueReplacement_aut_equiv — Pointwise degree at least three yields a multiplicative equivalence of the full automorphism groups. Neither regularity nor connectivity is assumed.",
-      "nonvacuous_witness": "LovaszVT.Sanity.cliqueReplacement_aut_equiv_nonvacuous"
+      "nonvacuous_witness": "LovaszVT.Sanity.cliqueReplacement_aut_equiv_nonvacuous",
+      "justification": "LovaszVT.cliqueReplacement_aut_equiv in Challenge.lean matches C31 verbatim: for every finite simple graph G with ∀ v, 3 ≤ G.degree v, Nonempty (LovaszVT.AutGroup (LovaszVT.CliqueReplacement G) ≃* LovaszVT.AutGroup G)."
     },
     {
       "claim_id": "C32",
@@ -377,8 +379,8 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "LovaszVT.cliqueReplacement_isVertexTransitive_iff_isArcTransitive — Under the pointwise degree bound, transitivity on replacement vertices is equivalent to transitivity on ordered adjacent pairs of the base. LovaszVT.IsArcTransitive requires simultaneous transport of both endpoints.",
-      "nonvacuous_witness": "LovaszVT.Sanity.cliqueReplacement_isVertexTransitive_iff_isArcTransitive_nonvacuous"
+      "nonvacuous_witness": "LovaszVT.Sanity.cliqueReplacement_isVertexTransitive_iff_isArcTransitive_nonvacuous",
+      "justification": "LovaszVT.cliqueReplacement_isVertexTransitive_iff_isArcTransitive in Challenge.lean matches C32 verbatim: for every finite simple graph G with ∀ v, 3 ≤ G.degree v, LovaszVT.IsVertexTransitive (LovaszVT.CliqueReplacement G) ↔ LovaszVT.IsArcTransitive G."
     },
     {
       "claim_id": "C33",
@@ -389,7 +391,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.b14_bridged_not_hamiltonian — The four conjuncts give degree five, 70 darts, failure of supereulerianity and failure of Hamiltonicity after replacement. The bridge enters the parity proof without adding a bridge predicate to the claim."
+      "justification": "LovaszVT.b14_bridged_not_hamiltonian in Challenge.lean matches C33 verbatim: LovaszVT.IsKRegular LovaszVT.B14 5, 70 darts for LovaszVT.B14, ¬ LovaszVT.IsSupereulerian LovaszVT.B14, and ¬ LovaszVT.IsHamiltonian (LovaszVT.CliqueReplacement LovaszVT.B14)."
     },
     {
       "claim_id": "C34",
@@ -400,7 +402,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.g17_nonhamiltonian_heals_under_cliqueReplacement — For LovaszVT.G17 the degree is four, the graph is connected and non-Hamiltonian, and its circumference is exactly 12. The remaining conjuncts count 68 darts and give a spanning cycle after replacement."
+      "justification": "LovaszVT.g17_nonhamiltonian_heals_under_cliqueReplacement in Challenge.lean matches C34 verbatim: all six conjuncts for LovaszVT.G17 and LovaszVT.CliqueReplacement LovaszVT.G17 match exactly."
     },
     {
       "claim_id": "C35",
@@ -411,7 +413,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.g26_nontraceable_heals_under_cliqueReplacement — For LovaszVT.G26 all six properties are explicit, including absence of a spanning path despite a connected even spanning subgraph, degree five, connectivity and a Hamiltonian replacement on 130 darts."
+      "justification": "LovaszVT.g26_nontraceable_heals_under_cliqueReplacement in Challenge.lean matches C35 verbatim: all six conjuncts for LovaszVT.G26 and LovaszVT.CliqueReplacement LovaszVT.G26 match exactly."
     },
     {
       "claim_id": "C36",
@@ -422,8 +424,8 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "LovaszVT.s5_no_regular_subgroup_order_10 — For every subgroup of order ten the universal fixed-point-free condition on pairs fails. A pair is fixed setwise, so swapping its points suffices.",
-      "nonvacuous_witness": "LovaszVT.Sanity.s5_no_regular_subgroup_order_10_nonvacuous"
+      "nonvacuous_witness": "LovaszVT.Sanity.s5_no_regular_subgroup_order_10_nonvacuous",
+      "justification": "LovaszVT.s5_no_regular_subgroup_order_10 in Challenge.lean matches C36 verbatim: no order-10 subgroup R of Equiv.Perm (Fin 5) acts freely on 2-element subsets of Fin 5."
     },
     {
       "claim_id": "C37",
@@ -434,7 +436,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.s5_no_subgroup_order_30 — Every subgroup of the permutations of five points is quantified over. The exclusion of order 30 carries no action hypothesis."
+      "justification": "LovaszVT.s5_no_subgroup_order_30 in Challenge.lean matches C37 verbatim: every subgroup R of Equiv.Perm (Fin 5) has Nat.card R ≠ 30."
     },
     {
       "claim_id": "C38",
@@ -445,8 +447,8 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "LovaszVT.group336_no_subgroup_order_28_or_84 — Both excluded orders apply to every subgroup of any finite group of order 336 satisfying the universal normalizer condition for Sylow 7-subgroups.",
-      "nonvacuous_witness": "LovaszVT.Sanity.group336_no_subgroup_order_28_or_84_nonvacuous"
+      "nonvacuous_witness": "LovaszVT.Sanity.group336_no_subgroup_order_28_or_84_nonvacuous",
+      "justification": "LovaszVT.group336_no_subgroup_order_28_or_84 in Challenge.lean matches C38 verbatim: every finite group of order 336 whose Sylow 7-subgroups have normalizers of order 42 has no subgroup of order 28 or 84."
     },
     {
       "claim_id": "C39",
@@ -457,7 +459,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.coxeter_aut_card_eq_336 — The equality counts the full group of adjacency-preserving permutations of LovaszVT.Coxeter and fixes its order at 336."
+      "justification": "LovaszVT.coxeter_aut_card_eq_336 in Challenge.lean matches C39 verbatim: Nat.card (LovaszVT.AutGroup LovaszVT.Coxeter) = 336."
     },
     {
       "claim_id": "C40",
@@ -468,8 +470,8 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "LovaszVT.coxeter_sylow7_normalizer_card_eq_42 — The normalizer has order 42 for every Sylow 7-subgroup of the full automorphism group of LovaszVT.Coxeter.",
-      "nonvacuous_witness": "LovaszVT.Sanity.coxeter_sylow7_normalizer_card_eq_42_nonvacuous"
+      "nonvacuous_witness": "LovaszVT.Sanity.coxeter_sylow7_normalizer_card_eq_42_nonvacuous",
+      "justification": "LovaszVT.coxeter_sylow7_normalizer_card_eq_42 in Challenge.lean matches C40 verbatim: every Sylow 7-subgroup of LovaszVT.AutGroup LovaszVT.Coxeter has normalizer cardinality 42."
     },
     {
       "claim_id": "C41",
@@ -480,7 +482,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.sporadics_not_cayley — The four separate negations apply to the two base graphs and their truncations. LovaszVT.IsCayleyGraph asks for one subgroup acting freely and transitively, the regular action criterion on these nonempty graphs."
+      "justification": "LovaszVT.sporadics_not_cayley in Challenge.lean matches C41 verbatim: ¬ LovaszVT.IsCayleyGraph for all four nonempty concrete graphs LovaszVT.Petersen, LovaszVT.TriangleTruncation LovaszVT.Petersen, LovaszVT.Coxeter, and LovaszVT.TriangleTruncation LovaszVT.Coxeter."
     },
     {
       "claim_id": "C42",
@@ -491,8 +493,8 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "LovaszVT.genPetersen_isCubic — The hypotheses are n ≥ 3, k ≥ 1 and strictly 2k < n. The two ring neighbors and the spoke give degree three at each vertex without any coprimality assumption.",
-      "nonvacuous_witness": "LovaszVT.Sanity.genPetersen_isCubic_nonvacuous"
+      "nonvacuous_witness": "LovaszVT.Sanity.genPetersen_isCubic_nonvacuous",
+      "justification": "LovaszVT.genPetersen_isCubic in Challenge.lean matches C42 verbatim: for 3 ≤ n, 1 ≤ k, and 2 * k < n, LovaszVT.IsCubic (LovaszVT.GenPetersen n k)."
     },
     {
       "claim_id": "C43",
@@ -503,7 +505,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.genPetersen_alspach_iso_exists — For every natural m including zero, the result supplies an isomorphism of the two graphs with common parameter 6m+5 and steps 2 and 3m+2."
+      "justification": "LovaszVT.genPetersen_alspach_iso_exists in Challenge.lean matches C43 verbatim: for every m : ℕ, Nonempty (LovaszVT.GenPetersen (6 * m + 5) 2 ≃g LovaszVT.GenPetersen (6 * m + 5) (3 * m + 2))."
     },
     {
       "claim_id": "C44",
@@ -514,7 +516,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.gp_fgw_alspach_arithmetic_collision — The result excludes n = 10 and gives a separate equivalence with m = 0 for each of the two signed residue tests. No graph classification occurs as a premise or result."
+      "justification": "LovaszVT.gp_fgw_alspach_arithmetic_collision in Challenge.lean matches C44 verbatim: for every m : ℕ with n := 6 * m + 5, n ≠ 10 and the two quadratic-residue congruences mod n hold iff m = 0; as disclosed in the informal claim ledger, the external Frucht–Graver–Watkins (1971) and Alspach (1983) classifications remain outside Lean."
     },
     {
       "claim_id": "C45",
@@ -525,7 +527,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.linePetersen_isKRegular_four — LovaszVT.petersenEdgeList indexes the fifteen edges exactly once. Shared endpoints give four neighbors at each index of LovaszVT.LinePetersen."
+      "justification": "LovaszVT.linePetersen_isKRegular_four in Challenge.lean matches C45 verbatim: LovaszVT.IsKRegular LovaszVT.LinePetersen 4."
     },
     {
       "claim_id": "C46",
@@ -536,7 +538,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.linePetersen_isVertexTransitive — Every ordered pair of edge indices admits transport by an automorphism of the incidence graph LovaszVT.LinePetersen."
+      "justification": "LovaszVT.linePetersen_isVertexTransitive in Challenge.lean matches C46 verbatim: LovaszVT.IsVertexTransitive LovaszVT.LinePetersen."
     },
     {
       "claim_id": "C47",
@@ -547,7 +549,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.linePetersen_connected — The connectedness assertion covers all fifteen vertices of LovaszVT.LinePetersen. Its spanning cycle supplies the walks."
+      "justification": "LovaszVT.linePetersen_connected in Challenge.lean matches C47 verbatim: connectedness of LovaszVT.LinePetersen."
     },
     {
       "claim_id": "C48",
@@ -558,8 +560,8 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "LovaszVT.linePetersen_hamilton_connected — For each ordered pair of unequal vertices the nonempty path starts and ends as specified. Fifteen distinct entries in a type of size fifteen ensure spanning.",
-      "nonvacuous_witness": "LovaszVT.Sanity.linePetersen_hamilton_connected_nonvacuous"
+      "nonvacuous_witness": "LovaszVT.Sanity.linePetersen_hamilton_connected_nonvacuous",
+      "justification": "LovaszVT.linePetersen_hamilton_connected in Challenge.lean matches C48 verbatim: for every pair of distinct vertices u, v : Fin 15, there exists a spanning LovaszVT.IsSimplePath of length 15 in LovaszVT.LinePetersen starting at u and ending at v."
     },
     {
       "claim_id": "C49",
@@ -570,7 +572,7 @@
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "LovaszVT.linePetersen_undirected_hamCycle_card_eq_160 — The set has size 160 and membership is equivalent in both directions to realization by a simple cycle of order fifteen. LovaszVT.cycleEdgeFinset forgets orientation and rotation while retaining the closing edge."
+      "justification": "LovaszVT.linePetersen_undirected_hamCycle_card_eq_160 in Challenge.lean matches C49 verbatim: exact 160-element Finset characterization of LovaszVT.cycleEdgeFinset C over all Hamiltonian simple cycles C of length 15 in LovaszVT.LinePetersen."
     },
     {
       "claim_id": "U1",
@@ -580,153 +582,151 @@
       "fidelity": "unformalized",
       "counts_as_lean": false,
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "The reported workflow enumerates inverse-closed connection sets across 28 groups, deduplicates up to graph isomorphism and adds six non-Cayley graphs. Completeness depends on published per-order counts. The census then needs endpoint and cycle counts, including subset searches on up to 2^14 states of visited vertices per fixed start before accounting for endpoints. The ledger reports that the combined enumeration and counts exceed practical kernel proof-term and memory budgets with native evaluation disabled. No verified catalogue or aggregate comparison is present. LovaszVT.linePetersen_undirected_hamCycle_card_eq_160 covers one graph.",
-      "justification": "LovaszVT.linePetersen_undirected_hamCycle_card_eq_160 proves the value for LovaszVT.LinePetersen. Neither it nor LovaszVT.linePetersen_hamilton_connected quantifies over the 269-graph catalogue or compares the 43 eligible graphs at order 15. The population totals, endpoint tests, unique minimum and other rankings remain external."
+      "outside_lean_barrier": "Enumerating all 263 non-isomorphic Cayley graphs across the 28 finite groups of orders 1 <= n <= 15 with graph-isomorphism deduplication, appending and certifying the 6 non-Cayley vertex-transitive graphs plus catalogue completeness (which the external workflow checks against published OEIS counts A006799, A006800, and A185959), and running exact Hamiltonian cycle and path counts across 214 connected d >= 3 graphs (including Held-Karp dynamic programming over up to 2^14 vertex subsets on 202 non-complete graphs) exceeds practical pure-kernel Lean 4 proof-term and memory budgets with native_decide disabled. Lean certifies only individual witnesses such as LovaszVT.petersen_not_hamiltonian and LovaszVT.linePetersen_undirected_hamCycle_card_eq_160, not the complete 269-graph census or global minimality across order 15.",
+      "justification": "Explicitly declared unformalized in the informal claim ledger and sources/target.md: the exhaustive 269-graph census across 1 ≤ n ≤ 15, completeness checking against published OEIS counts, and global-minimality comparison across all 43 connected d ≥ 3 vertex-transitive graphs of order 15 rely on external computation outside pure-kernel Lean 4; Lean proves only the single-graph properties of LovaszVT.Petersen and LovaszVT.LinePetersen."
     }
   ],
   "footgun_signoffs": [
     {
       "declaration": "LovaszVT.IsSimpleCycle",
       "kind": "modulo_operator",
-      "justification": "LovaszVT.IsSimpleCycle — A cyclic successor is taken modulo the list length. Each index proves positive length, and the predicate also requires length at least three."
+      "justification": "In LovaszVT.IsSimpleCycle, (i.1 + 1) % L.length is evaluated for i : Fin L.length, so 0 < L.length (and 3 ≤ L.length is also required), making the modulus strictly positive for cyclic wrap-around."
     },
     {
       "declaration": "LovaszVT.b14AdjBool",
       "kind": "division_operator",
-      "justification": "LovaszVT.b14AdjBool — Division of a label from 0 through 13 by seven yields the block index 0 or 1. The edge between 0 and 7 is handled separately."
+      "justification": "In LovaszVT.b14AdjBool, u.1 / 7 and v.1 / 7 divide by the nonzero constant 7 on Fin 14 to select the two 7-vertex halves."
     },
     {
       "declaration": "LovaszVT.b14AdjBool",
       "kind": "modulo_operator",
-      "justification": "LovaszVT.b14AdjBool — Reduction modulo seven produces offsets 0 through 6 for the deleted pairs inside each block."
+      "justification": "In LovaszVT.b14AdjBool, u.1 % 7 and v.1 % 7 reduce modulo the nonzero constant 7 on Fin 14 to index vertices within each 7-vertex half."
     },
     {
       "declaration": "LovaszVT.ceilDiv",
       "kind": "division_operator",
-      "justification": "LovaszVT.ceilDiv — The natural quotient returns zero for a zero divisor. The candidate minima use k ≥ 3, so both LovaszVT.sElem k and k(k+1) are positive. LovaszVT.le_ceilDiv_iff gives the ceiling test there."
+      "justification": "LovaszVT.ceilDiv allows b = 0 by definition (returning 0), while at every call site in LovaszVT.newCand and LovaszVT.devosCand inside LovaszVT.bNew and LovaszVT.bDevos, k ∈ Finset.Icc 3 (n + 3) ensures LovaszVT.sElem k ≥ 9 and k * (k + 1) ≥ 12, so the divisor is strictly positive."
     },
     {
       "declaration": "LovaszVT.ceilDiv",
       "kind": "nat_truncating_sub",
-      "justification": "LovaszVT.ceilDiv — For b > 0 the sum a+b is at least one even if a = 0. Subtracting one is exact. At a = b = 0 subtraction truncates and division returns zero, outside the candidate ranges."
+      "justification": "In LovaszVT.ceilDiv, (a + b - 1) / b equals 0 when a = 0 and b > 0 and equals ceiling(a / b) for all a : ℕ and b > 0; at every call site in LovaszVT.newCand and LovaszVT.devosCand with k ≥ 3, b ≥ 9 so a + b ≥ 1 and subtraction never underflows."
     },
     {
       "declaration": "LovaszVT.ceilSqrt",
       "kind": "junk_value_api",
-      "justification": "LovaszVT.ceilSqrt — The zero branch returns zero. For m > 0 adding one to the floor square root of m−1 gives the ceiling even at squares, as characterized by LovaszVT.le_ceilSqrt_iff."
+      "justification": "In LovaszVT.ceilSqrt, if m = 0 then 0 else Nat.sqrt (m - 1) + 1 applies Nat.sqrt to m - 1 only when m ≠ 0, computing the exact least c : ℕ with m ≤ c ^ 2 for all m : ℕ."
     },
     {
       "declaration": "LovaszVT.ceilSqrt",
       "kind": "nat_truncating_sub",
-      "justification": "LovaszVT.ceilSqrt — The expression m−1 occurs in the branch where the natural input differs from zero, so the predecessor is exact."
+      "justification": "In LovaszVT.ceilSqrt, m - 1 is evaluated only in the else branch of if m = 0 then 0 else ..., so 1 ≤ m and natural subtraction never underflows."
     },
     {
       "declaration": "LovaszVT.circumference",
       "kind": "junk_value_api",
-      "justification": "LovaszVT.circumference — The supremum of no attainable cycle lengths is zero as stipulated. LovaszVT.IsSimpleCycle.length_le_card bounds every eligible length by the inclusive upper endpoint."
+      "justification": "In LovaszVT.circumference, Finset.sup id returns 0 on the empty Finset when G has no simple cycle, intentionally matching the convention that an acyclic graph has circumference 0."
     },
     {
       "declaration": "LovaszVT.coxeterAdjBool",
       "kind": "division_operator",
-      "justification": "LovaszVT.coxeterAdjBool — For labels below 21, quotient by seven selects ring 0, 1 or 2 and hence the step 1, 2 or 3."
+      "justification": "In LovaszVT.coxeterAdjBool, u.1 / 7 and v.1 / 7 divide by the nonzero constant 7 on Fin 28 to index the three 7-cycles."
     },
     {
       "declaration": "LovaszVT.coxeterAdjBool",
       "kind": "modulo_operator",
-      "justification": "LovaszVT.coxeterAdjBool — Remainder modulo seven gives the ring position, wraps each step, and selects the hub with the matching position."
+      "justification": "In LovaszVT.coxeterAdjBool, all remainder operations use the nonzero constant modulus 7 on Fin 28."
     },
     {
       "declaration": "LovaszVT.coxeterAdjBool",
       "kind": "nat_truncating_sub",
-      "justification": "LovaszVT.coxeterAdjBool — Each subtraction of 21 is guarded by a hub label of at least 21. Its offset is between 0 and 6."
+      "justification": "In LovaszVT.coxeterAdjBool, v.1 - 21 and u.1 - 21 occur only in branches guarded by 21 ≤ v.1 and 21 ≤ u.1 respectively, so natural subtraction never underflows."
     },
     {
       "declaration": "LovaszVT.coxeter_aut_card_eq_336",
       "kind": "junk_value_api",
-      "justification": "LovaszVT.coxeter_aut_card_eq_336 — The automorphisms form a subgroup of permutations of 28 points. The natural cardinality therefore counts a finite group."
+      "justification": "In LovaszVT.coxeter_aut_card_eq_336, Nat.card is applied to LovaszVT.AutGroup LovaszVT.Coxeter, a subgroup of the finite group Equiv.Perm (Fin 28), so Nat.card equals finite group order and 336 ≠ 0 excludes the infinite-type 0 default."
     },
     {
       "declaration": "LovaszVT.coxeter_sylow7_normalizer_card_eq_42",
       "kind": "junk_value_api",
-      "justification": "LovaszVT.coxeter_sylow7_normalizer_card_eq_42 — Each normalizer lies inside the finite permutation group of graph automorphisms, so the natural cardinality is the ordinary finite order."
+      "justification": "In LovaszVT.coxeter_sylow7_normalizer_card_eq_42, Nat.card is applied to Subgroup.normalizer inside the finite group LovaszVT.AutGroup LovaszVT.Coxeter ≤ Equiv.Perm (Fin 28), so Nat.card equals finite subgroup order and 42 ≠ 0 excludes the infinite-type 0 default."
     },
     {
       "declaration": "LovaszVT.cycleEdgeFinset",
       "kind": "modulo_operator",
-      "justification": "LovaszVT.cycleEdgeFinset — The image runs over indices strictly below the list length, ensuring a positive modulus at every index. The empty list gives an empty image. A final successor wraps to zero for a nonempty list."
+      "justification": "In LovaszVT.cycleEdgeFinset, (i.1 + 1) % C.length is evaluated for i : Fin C.length, guaranteeing 0 < C.length so the modulus is strictly positive."
     },
     {
       "declaration": "LovaszVT.g17AdjBool",
       "kind": "division_operator",
-      "justification": "LovaszVT.g17AdjBool — After the two central vertices are handled, shifted labels range from 0 to 14. Division by five selects one of three blocks."
+      "justification": "In LovaszVT.g17AdjBool, (u.1 - 2) / 5 and (v.1 - 2) / 5 divide by the nonzero constant 5 on Fin 17 to index the three 5-vertex lobes."
     },
     {
       "declaration": "LovaszVT.g17AdjBool",
       "kind": "modulo_operator",
-      "justification": "LovaszVT.g17AdjBool — Modulo five gives the local position in each block and identifies the missing pair of positions 0 and 1."
+      "justification": "In LovaszVT.g17AdjBool, (u.1 - 2) % 5 and (v.1 - 2) % 5 use the nonzero constant modulus 5 on Fin 17."
     },
     {
       "declaration": "LovaszVT.g17AdjBool",
       "kind": "nat_truncating_sub",
-      "justification": "LovaszVT.g17AdjBool — The earlier branches cover either input equal to 0 or 1. Both labels are at least two when the shift by two is taken."
+      "justification": "In LovaszVT.g17AdjBool, u.1 - 2 and v.1 - 2 appear only in the final else branch after u.1 ∈ {0, 1} and v.1 ∈ {0, 1} have been excluded, so 2 ≤ u.1 and 2 ≤ v.1 and natural subtraction never underflows."
     },
     {
       "declaration": "LovaszVT.g26AdjBool",
       "kind": "division_operator",
-      "justification": "LovaszVT.g26AdjBool — The shifted noncentral labels run from 0 to 23. Division by six gives block indices 0 through 3."
+      "justification": "In LovaszVT.g26AdjBool, (u.1 - 2) / 6 and (v.1 - 2) / 6 divide by the nonzero constant 6 on Fin 26 to index the four 6-vertex lobes."
     },
     {
       "declaration": "LovaszVT.g26AdjBool",
       "kind": "modulo_operator",
-      "justification": "LovaszVT.g26AdjBool — Reduction modulo six gives offsets 0 through 5 for the test excluding the first pair in each block."
+      "justification": "In LovaszVT.g26AdjBool, (u.1 - 2) % 6 and (v.1 - 2) % 6 use the nonzero constant modulus 6 on Fin 26."
     },
     {
       "declaration": "LovaszVT.g26AdjBool",
       "kind": "nat_truncating_sub",
-      "justification": "LovaszVT.g26AdjBool — The residual branch excludes both central labels for each input. Subtracting two is exact throughout that branch."
+      "justification": "In LovaszVT.g26AdjBool, u.1 - 2 and v.1 - 2 appear only in the final else branch after u.1 ∈ {0, 1} and v.1 ∈ {0, 1} have been excluded, so 2 ≤ u.1 and 2 ≤ v.1 and natural subtraction never underflows."
     },
     {
       "declaration": "LovaszVT.gpAdjBool",
       "kind": "modulo_operator",
-      "justification": "LovaszVT.gpAdjBool — The vertex arguments are below 2n, so n = 0 admits no such inputs. Modulo n implements the two cyclic layer steps for all possible inputs."
+      "justification": "In LovaszVT.gpAdjBool, u, v : Fin (2 * n) implies 0 < n whenever the function is applied, so all % n operations have strictly positive modulus n."
     },
     {
       "declaration": "LovaszVT.gpAdjBool",
       "kind": "nat_truncating_sub",
-      "justification": "LovaszVT.gpAdjBool — The inner-layer branch is reached when both labels are at least n. Subtracting n places them in the interval from zero through n−1."
+      "justification": "In LovaszVT.gpAdjBool, u.1 - n and v.1 - n appear only in the final else branch where u.1 < n and v.1 < n are both false, so n ≤ u.1 and n ≤ v.1 and natural subtraction never underflows."
     },
     {
       "declaration": "LovaszVT.gp_fgw_alspach_arithmetic_collision",
       "kind": "modulo_operator",
-      "justification": "LovaszVT.gp_fgw_alspach_arithmetic_collision — For every natural m, the modulus 6m+5 is at least five. Both squares have ordinary residues modulo this same positive integer."
+      "justification": "In LovaszVT.gp_fgw_alspach_arithmetic_collision, n := 6 * m + 5 ≥ 5, so every % n remainder uses a strictly positive modulus."
     },
     {
       "declaration": "LovaszVT.gp_fgw_alspach_arithmetic_collision",
       "kind": "nat_truncating_sub",
-      "justification": "LovaszVT.gp_fgw_alspach_arithmetic_collision — The modulus n is at least five, so n−1 is the exact representative of negative one modulo n."
+      "justification": "In LovaszVT.gp_fgw_alspach_arithmetic_collision, n := 6 * m + 5 ≥ 5, so n - 1 ≥ 4 never underflows in ℕ and faithfully represents -1 mod n."
     },
     {
       "declaration": "LovaszVT.group336_no_subgroup_order_28_or_84",
       "kind": "junk_value_api",
-      "justification": "LovaszVT.group336_no_subgroup_order_28_or_84 — The ambient group has a finite enumeration of size 336. Every subgroup and each Sylow normalizer is finite, excluding the infinite-type default for natural cardinality."
+      "justification": "In LovaszVT.group336_no_subgroup_order_28_or_84, [Fintype G] and Fintype.card G = 336 guarantee that G and every subgroup and normalizer are finite, so Nat.card equals finite subgroup order."
     },
     {
       "declaration": "LovaszVT.longestPathOrder",
       "kind": "junk_value_api",
-      "justification": "LovaszVT.longestPathOrder — The supremum returns zero when there are no nonempty paths. Singletons qualify and LovaszVT.IsSimplePath.length_le_card ensures the range includes every attainable path order."
+      "justification": "In LovaszVT.longestPathOrder, Finset.sup id returns 0 on the empty Finset when no nonempty simple path exists (empty vertex type), intentionally matching the convention that longestPathOrder is 0 in that case."
     },
     {
       "declaration": "LovaszVT.s5_no_regular_subgroup_order_10",
       "kind": "junk_value_api",
-      "justification": "LovaszVT.s5_no_regular_subgroup_order_10 — Every subgroup of the permutations of five points is finite. The order-ten hypothesis therefore refers to an actual number of elements."
+      "justification": "In LovaszVT.s5_no_regular_subgroup_order_10, Equiv.Perm (Fin 5) is finite, so every subgroup R is finite and Nat.card R equals its finite order (and 10 ≠ 0 excludes the infinite-type 0 default)."
     },
     {
       "declaration": "LovaszVT.s5_no_subgroup_order_30",
       "kind": "junk_value_api",
-      "justification": "LovaszVT.s5_no_subgroup_order_30 — The ambient permutation group has 120 elements. Its subgroups have finite natural cardinalities, so the order-30 exclusion uses ordinary finite counting."
+      "justification": "In LovaszVT.s5_no_subgroup_order_30, Equiv.Perm (Fin 5) is finite, so every subgroup R is finite and Nat.card R equals its finite order."
     }
   ],
-  "verdict": "PASS",
-  "blocking_reds": 0,
   "external_hypotheses": []
 }

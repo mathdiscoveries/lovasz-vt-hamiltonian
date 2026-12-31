@@ -3,6 +3,14 @@
   "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
+      "path": ".zenodo.json",
+      "source_sha256": "d6ef1a5f9d6a0b6b113cd2041937f6b46a9edc221b409cd96ac5336b1e4a0055",
+      "source_lines": 139,
+      "reader_sha256": "7329f362e5b08b9940a13706f092deb39a44cc4feb377eda0dca2c743896c069",
+      "reader_lines": 174,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "LovaszVT.lean",
       "source_sha256": "297243a10929ba18755b2ece70d49efde5492020c0714964f5b7ae4ee641306b",
       "source_lines": 25,
@@ -50,17 +58,17 @@
     },
     {
       "path": "LovaszVT/fidelity.json",
-      "source_sha256": "f700ba534cfe61c703b0dd1c5bac6c2be1bf4a824978097854f0005cc75af688",
-      "source_lines": 750,
-      "reader_sha256": "26810a09326adf8c7f9a4c0e9d578b283c280ec63456da1516ea304699097cc8",
+      "source_sha256": "82ee852d69959bd27f8620ac2d451c47c8595eea45fa159efbf8997b8ca690bd",
+      "source_lines": 755,
+      "reader_sha256": "5ccbe8cb65af9139b275810a9ec2c4c56a8b66938d23aa90e5d4d7270aefa6ba",
       "reader_lines": 732,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "LovaszVT/receipt.json",
-      "source_sha256": "6affabac03d38d329b24ddf961583e109b0583a61b901cd91b08fbea70d07518",
+      "source_sha256": "673aea23fead041a2b966a6284f4269bb3520e6886e66bcb31a43a7a98451ac1",
       "source_lines": 6013,
-      "reader_sha256": "998dafe4cc88e0f346ce70c18491e15196855f807991d176138ab98abbf3e6e3",
+      "reader_sha256": "787834a242489d85c65608bc481c56ec71da01c30ef9d757743f621e049f3611",
       "reader_lines": 5180,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
@@ -74,9 +82,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "14327d4ed7dcdd016c1bc07e31ddf679dd3b9706ccfa80821bbfb8de0dd7aebc",
+      "source_sha256": "c44885bd3a41ec94421fc8f7a9a777fd4689180d0b7ab75cb9cdd5663fc3e800",
       "source_lines": 375,
-      "reader_sha256": "acbb2a64ed8194fc3dca429c623dfd55c57d030ccd1321de4944dd1b4c7b73e1",
+      "reader_sha256": "29a40799a63dd30b879d43d63e0bbe63b45ef9622d8889a723ccecf08206462f",
       "reader_lines": 372,
       "summary": "standalone reader metadata export; claim counts taken from the audit receipt"
     },

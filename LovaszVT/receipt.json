@@ -427,7 +427,7 @@
         "claim_id": "U1",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "The reported workflow enumerates inverse-closed connection sets across 28 groups, deduplicates up to graph isomorphism and adds six non-Cayley graphs. Completeness depends on published per-order counts. The census then needs endpoint and cycle counts, including subset searches on up to 2^14 states of visited vertices per fixed start before accounting for endpoints. The ledger reports that the combined enumeration and counts exceed practical kernel proof-term and memory budgets with native evaluation disabled. No verified catalogue or aggregate comparison is present. LovaszVT.linePetersen_undirected_hamCycle_card_eq_160 covers one graph."
+        "outside_lean_barrier": "Enumerating all 263 non-isomorphic Cayley graphs across the 28 finite groups of orders 1 <= n <= 15 with graph-isomorphism deduplication, appending and certifying the 6 non-Cayley vertex-transitive graphs plus catalogue completeness (which the external workflow checks against published OEIS counts A006799, A006800, and A185959), and running exact Hamiltonian cycle and path counts across 214 connected d >= 3 graphs (including Held-Karp dynamic programming over up to 2^14 vertex subsets on 202 non-complete graphs) exceeds practical pure-kernel Lean 4 proof-term and memory budgets with native_decide disabled. Lean certifies only individual witnesses such as LovaszVT.petersen_not_hamiltonian and LovaszVT.linePetersen_undirected_hamCycle_card_eq_160, not the complete 269-graph census or global minimality across order 15."
       }
     ]
   },
