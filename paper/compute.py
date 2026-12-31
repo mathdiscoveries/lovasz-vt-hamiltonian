@@ -10,7 +10,7 @@ Independently computes and verifies:
   2. Propositions 24-26 constructive clique-replacement witnesses B_14, G_17, G_26,
      plus exact enumeration of all 84 spanning 2-factors of Coxeter (all 14+14).
   3. Lemma 27 involution counts, finite tests of the Theorem 32 congruences,
-     and the separate generalized Petersen census in Section 5.1.
+     and the separate parameter counts for generalized Petersen graphs in Section 5.1.
   4. COMPLETE exhaustive 1 <= n <= 15 vertex-transitive census (all 28 finite
      groups of order <= 15 plus the 6 non-Cayley VT graphs = 269 VT graphs,
      verified per order against OEIS A006799, A006800, A185959), exact cycle and
@@ -219,7 +219,13 @@ def verify_s5_involutions():
 
 
 def verify_gp_collision_census():
-    """Verify FGW vs Alspach collision for 0 <= m <= 2000 and cubic GP pairs 3 <= n <= 15."""
+    """Check the arithmetic collision in Theorem 32 for 0 <= m <= 2000.
+
+    For 3 <= n <= 15 and 1 <= k < n/2, count parameter pairs satisfying
+    the Frucht-Graver-Watkins vertex-transitivity criterion and pairs
+    in Alspach's non-Hamiltonian family. Neither loop constructs graphs
+    or identifies isomorphic presentations.
+    """
     coll_m = []
     for m in range(2001):
         n = 6 * m + 5
@@ -230,22 +236,17 @@ def verify_gp_collision_census():
             coll_m.append(m)
     assert coll_m == [0]
 
-    total = vt = cay = nonham = noncay_vt = 0
+    total = vt = nonham = 0
     for n in range(3, 16):
         for k in range(1, (n + 1) // 2):
             total += 1
             is_vt = (n == 10 and k == 2) or ((k * k) % n in (1, n - 1))
-            is_cay = ((k * k) % n == 1)
             is_nonham = (n % 6 == 5) and (k in (2, (n - 1) // 2))
             if is_vt:
                 vt += 1
-            if is_cay:
-                cay += 1
             if is_nonham:
                 nonham += 1
-            if is_vt and not is_cay:
-                noncay_vt += 1
-    return total, vt, cay, nonham, noncay_vt
+    return total, vt, nonham
 
 
 def is_connected(adj):
@@ -1199,17 +1200,15 @@ def main():
     emit('g26_healed_cyc', g26_cyc)
     emit('coxeter_2factors', cox_2f)
 
-    # 4. S_5 involutions and GP collision census
+    # 4. S_5 involutions, GP congruences and parameter counts
     invs, trans, dtrans = verify_s5_involutions()
     emit('s5_involutions', invs)
     emit('s5_transpositions', trans)
     emit('s5_double_transpositions', dtrans)
-    gp_total, gp_vt, gp_cay, gp_nonham, gp_noncay_vt = verify_gp_collision_census()
+    gp_total, gp_vt, gp_nonham = verify_gp_collision_census()
     emit('gp_pairs_total', gp_total)
     emit('gp_vt_pairs', gp_vt)
-    emit('gp_cay_pairs', gp_cay)
     emit('gp_nonham_pairs', gp_nonham)
-    emit('gp_noncay_vt', gp_noncay_vt)
 
     # 5. All 6 non-Cayley VT profiles (n <= 15) + path counts by neighbor pair on L(P_10)
     noncay = build_noncayley_vt_le15()
@@ -1284,6 +1283,8 @@ def main():
     assert census['n15_dge8_cayley_count'] == 22
     assert census['n15_dge8_cayley_min'] == 9318240
 
+    for n in (7, 9, 11, 13):
+        emit(f'min_pos_{n}', census['min_pos_by_n'][n])
     emit('groups_le15_count', census['groups_total'])
     emit('eligible_dge3_total', census['eligible_dge3_total'])
     emit('vt_total', census['vt_tot'])
@@ -1318,7 +1319,8 @@ def main():
     )
     em.check('unique_equality_1125', eq_points_new == [(1125, 75, 5)])
     em.check('healing_witnesses_and_coxeter', kb14_v == 70 and g17_cyc == 68 and g26_cyc == 130 and cox_2f == 84)
-    em.check('s5_and_gp_collision', invs == 25 and gp_total == 49)
+    em.check('s5_and_gp_collision', invs == 25 and
+             (gp_total, gp_vt, gp_nonham) == (49, 20, 3))
     em.check('named_circulants_and_extremizers',
              circ_counts == {(1, 2): 325, (3, 5): 390, (1, 5): 397, (1, 6): 561, (1, 4): 568, (1, 3): 866}
              and (m8_cyc, gp51_cyc, m10_cyc, gp71_cyc, m14_cyc) == (5, 5, 8, 7, 10))

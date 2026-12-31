@@ -250,7 +250,7 @@ def make_discovery_architecture(outpath, dpi=300):
     label(2.30, 2.76, 'Consequence', 10.4, 'white', True)
     rows = [
         ('Two-hit separators', '3c⁵ ≥ 5n³'),
-        ('Cubic triangle truncation', 'Longest cycles and paths triple'),
+        ('Cubic triangle truncation', 'Longest cycle and path orders triple'),
         ('Spanning Eulerian subgraphs', 'Clique healing for connected VT d ≥ 4'),
         ('Hamiltonian path counts', '160 Hamiltonian cycles on L(P₁₀)'),
     ]
@@ -273,7 +273,7 @@ def make_discovery_architecture(outpath, dpi=300):
     label(x0 + 0.10, 0.91, '1/35  External certificate', 10.4, DARK_GOLD,
           True)
     label(x0 + 0.10, 0.56, 'Proposition 35 counts 269')
-    label(x0 + 0.10, 0.24, 'graphs of orders 1 to 15.')
+    label(x0 + 0.10, 0.24, 'VT graphs of orders 1 to 15.')
     fig.savefig(outpath, dpi=dpi)
     plt.close(fig)
     return {'figsize_in': (width, height),

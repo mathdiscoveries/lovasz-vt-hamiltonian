@@ -740,24 +740,6 @@
       "tex": "7",
       "word": "seven"
     },
-    "gp_cay_pairs": {
-      "auxiliary": false,
-      "key": "gp_cay_pairs",
-      "note": "",
-      "ratio": null,
-      "raw": "16",
-      "tex": "16",
-      "word": "sixteen"
-    },
-    "gp_noncay_vt": {
-      "auxiliary": false,
-      "key": "gp_noncay_vt",
-      "note": "",
-      "ratio": null,
-      "raw": "4",
-      "tex": "4",
-      "word": "four"
-    },
     "gp_nonham_pairs": {
       "auxiliary": false,
       "key": "gp_nonham_pairs",
@@ -919,6 +901,42 @@
       "raw": "5",
       "tex": "5",
       "word": "five"
+    },
+    "min_pos_11": {
+      "auxiliary": false,
+      "key": "min_pos_11",
+      "note": "",
+      "ratio": null,
+      "raw": "79",
+      "tex": "79",
+      "word": "seventy-nine"
+    },
+    "min_pos_13": {
+      "auxiliary": false,
+      "key": "min_pos_13",
+      "note": "",
+      "ratio": null,
+      "raw": "158",
+      "tex": "158",
+      "word": "one hundred fifty-eight"
+    },
+    "min_pos_7": {
+      "auxiliary": false,
+      "key": "min_pos_7",
+      "note": "",
+      "ratio": null,
+      "raw": "23",
+      "tex": "23",
+      "word": "twenty-three"
+    },
+    "min_pos_9": {
+      "auxiliary": false,
+      "key": "min_pos_9",
+      "note": "",
+      "ratio": null,
+      "raw": "41",
+      "tex": "41",
+      "word": "forty-one"
     },
     "mz25_cross_n": {
       "auxiliary": false,
