@@ -122,8 +122,8 @@ def inverse_orders(mode):
         while t > threshold:
             m += 1
             threshold = last_height(m)
-        # For k >= m, floor(t^2/k) decreases. For k < m the cut bound
-        # increases. Only the two adjacent integers and the outer n=t matter.
+        # From m onward floor(t^2/k) is nonincreasing. The cut bound
+        # below m is largest at m-1, which is admissible only if m > 3.
         largest = max(t, t*t // m)
         if m > 3:
             largest = max(largest, cut_bound(m - 1, t))

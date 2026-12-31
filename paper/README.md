@@ -30,6 +30,7 @@ The Python import scan found matplotlib, numpy.
 Left out, because the drawing script runs but does not write it the same again: `figures/figures.out`. No statement of the paper rests on it.
 
 These files belong to the edition 2026-12-30-v9 of the paper.
+<!-- edition folder 2026-12-30-v10 -->
 
 ## Checksums
 
