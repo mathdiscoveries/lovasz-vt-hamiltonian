@@ -13,12 +13,12 @@ Independently computes and verifies:
      and the separate generalized Petersen census in Section 5.1.
   4. COMPLETE exhaustive 1 <= n <= 15 vertex-transitive census (all 28 finite
      groups of order <= 15 plus the 6 non-Cayley VT graphs = 269 VT graphs,
-     verified per order against OEIS A006799, A006800, A185959), exact Held-Karp
-     cycle and (0 -> u) path multiplicities across all 214 connected d >= 3 VT
+     verified per order against OEIS A006799, A006800, A185959), exact cycle and
+     (0 -> u) path counts by formula or Held-Karp for all 214 connected d >= 3 VT
      graphs through n = 15 (including all 43 connected d >= 3 graphs at n = 15:
      7 of degree 4, 12 of degree 6, and 24 of degree >= 8; and all 6 named
      4-regular circulants verified individually without sorting), H*-connectedness,
-     and exact per-order extremizers (M_8 = 5, GP(5,1) = 5 vs M_10 = 8,
+     and per-order minima with selected examples (M_8 = 5, GP(5,1) = 5 vs M_10 = 8,
      GP(7,1) = 7 vs M_14 = 10, L(P_10) = 160 vs Ci_15(1,2) = 325).
 
 The two integer envelopes are inverted at successive heights to locate their
@@ -462,7 +462,7 @@ def dense_endpoint_counts(adj):
 
 
 def count_ham_cycles_and_paths_hk(adj):
-    """Exact Held-Karp DP returning (undirected_ham_cycles, paths_from_0_dict)."""
+    """Count cycles and paths from 0 by formula on complete graphs, else by Held-Karp for n >= 3."""
     n = len(adj)
     if n <= 2:
         return 0, {}
@@ -903,7 +903,7 @@ def verify_coxeter_2factors():
 
 
 def verify_complete_census_1_to_15(noncay_list):
-    """Execute complete exhaustive 1 <= n <= 15 VT census (28 groups, 269 graphs) and Held-Karp checks."""
+    """Execute complete exhaustive 1 <= n <= 15 VT census (28 groups, 269 graphs) with formulas and Held-Karp."""
     noncay_by_n = {}
     for name, n, adj in noncay_list:
         noncay_by_n.setdefault(n, []).append((name, adj))
@@ -950,7 +950,7 @@ def verify_complete_census_1_to_15(noncay_list):
                 # Connected 2-regular graph is C_n (Hamiltonian, 1 cycle).
                 ham_tot += 1
                 continue
-            # Connected d >= 3: exact Held-Karp cycle and (0 -> u) path counts.
+            # Connected d >= 3: cycle and (0 -> u) path counts by formula or Held-Karp.
             eligible_dge3_total += 1
             cyc, paths = count_ham_cycles_and_paths_hk(adj)
             if cyc > 0:
@@ -1038,7 +1038,7 @@ def verify_small_extremizers():
 
 
 def verify_lp_d4_orbits(lp_adj):
-    """Independently verify D_4 orbit decomposition 160 = 2*32 + 4*24 on L(P_10)."""
+    """Count paths for all six neighbor pairs by adjacency in L(P_10) minus 0."""
     nbrs0 = [v for v in range(15) if (lp_adj[0] >> v) & 1]
     assert len(nbrs0) == 4
     rem_nodes = [v for v in range(15) if v != 0]
@@ -1211,7 +1211,7 @@ def main():
     emit('gp_nonham_pairs', gp_nonham)
     emit('gp_noncay_vt', gp_noncay_vt)
 
-    # 5. All 6 non-Cayley VT profiles (n <= 15) + D_4 orbit verification on L(P_10)
+    # 5. All 6 non-Cayley VT profiles (n <= 15) + path counts by neighbor pair on L(P_10)
     noncay = build_noncayley_vt_le15()
     nc_stats = {}
     for name, n, adj in noncay:

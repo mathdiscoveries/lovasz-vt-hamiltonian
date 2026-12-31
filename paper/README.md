@@ -14,11 +14,11 @@ Programs may also serve as cross-checks. A cross-check repeats a result establis
 
 | Statement | Proof and assumptions | Program and role |
 | --- | --- | --- |
-| Proposition 35: Exhaustive 1 <= n <= 15 vertex-transitive census (269 graphs) and n = 15 cycle minimum | The full claim relies on a certificate. Standalone deterministic Python census and Held-Karp verification in compute.py enumerating all 269 VT graphs across 1 <= n <= 15 (matching OEIS A006799, A006800, and A185959), all connected d >= 3 cycle and path counts including all 43 connected d >= 3 graphs at n = 15, and all 6 non-Cayley VT profiles (external_compute_scale barrier). | `paper/compute.py` (Standalone self-contained deterministic Python verifier discharging Proposition 35 (complete 1 <= n <= 15 census of 269 VT graphs, n = 15 global minimum, H\*-connectedness, and GP census).) |
+| Proposition 35: Exhaustive 1 <= n <= 15 vertex-transitive census (269 graphs) and n = 15 cycle minimum | The full claim relies on a certificate. Standalone deterministic Python census using complete-graph formulas and Held-Karp in compute.py enumerating all 269 VT graphs across 1 <= n <= 15 (matching OEIS A006799, A006800, and A185959), cycle and path counts for connected d >= 3 VT graphs including all 43 such graphs at n = 15, and all 6 non-Cayley VT profiles (external_compute_scale barrier). | `paper/compute.py` (Standalone self-contained deterministic Python verifier discharging Proposition 35 (complete 1 <= n <= 15 census of 269 VT graphs, n = 15 global minimum, H\*-connectedness, and GP census).) |
 
 The paper lists these external checks.
 
-- `paper/compute.py` checks the hypothesis Complete standalone deterministic census of all 269 finite vertex-transitive graphs across 1 <= n <= 15 (all 28 finite groups of order <= 15 plus the 6 non-Cayley VT graphs, verified per order against OEIS A006799, A006800, and A185959), exact Held-Karp cycle and (0 -> u) path multiplicity verification across all 214 connected d >= 3 VT graphs for 4 <= n <= 15 (including all 43 connected d >= 3 VT graphs at n = 15: 7 of degree 4, 12 of degree 6, and 24 of degree >= 8, confirming L(P_10) uniquely attains the global minimum 160 cycles versus runner-up Ci_15(1,2) at 325 and all 22 d >= 8 Cayley graphs at >= 9,318,240), H\*-connectedness across 4 <= n <= 15 (d >= 3) with P_10 as sole exception, small-order extremizers (M_8=5, GP(5,1)=5 vs M_10=8, GP(7,1)=7 vs M_14=10), exact Coxeter 84 spanning 2-factors of type (14,14), and all 49 cubic GP(n,k) pairs for 3 <= n <= 15.
+- `paper/compute.py` checks the hypothesis Complete standalone deterministic census of all 269 finite vertex-transitive graphs across 1 <= n <= 15 (all 28 finite groups of order <= 15 plus the 6 non-Cayley VT graphs, verified per order against OEIS A006799, A006800, and A185959), exact cycle and (0 -> u) path counts by complete-graph formulas (12 graphs) and Held-Karp (202 graphs) across all 214 connected d >= 3 VT graphs for 4 <= n <= 15 (including all 43 connected d >= 3 VT graphs at n = 15: 7 of degree 4, 12 of degree 6, and 24 of degree >= 8, confirming L(P_10) uniquely attains the global minimum 160 cycles versus runner-up Ci_15(1,2) at 325 and all 22 d >= 8 Cayley graphs at >= 9,318,240), H\*-connectedness across 4 <= n <= 15 (d >= 3) with P_10 as sole exception, small-order extremizers (M_8=5, GP(5,1)=5 vs M_10=8, GP(7,1)=7 vs M_14=10), exact Coxeter 84 spanning 2-factors of type (14,14), and all 49 cubic GP(n,k) pairs for 3 <= n <= 15.
 
 ## How to run
 
@@ -29,8 +29,8 @@ The Python import scan found matplotlib, numpy.
 
 Left out, because the drawing script runs but does not write it the same again: `figures/figures.out`. No statement of the paper rests on it.
 
-These files belong to the edition 2026-12-30-v9 of the paper.
-<!-- edition folder 2026-12-30-v10 -->
+These files belong to the edition 2026-12-31-v10 of the paper.
+<!-- edition folder 2026-12-31-v11 -->
 
 ## Checksums
 
